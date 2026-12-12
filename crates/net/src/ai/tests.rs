@@ -52,6 +52,15 @@ fn a_chat_completion_is_asked_and_its_text_taken() {
     assert_eq!(body["messages"][0]["role"], "system");
     assert_eq!(body["messages"][1]["content"], "<<<TEXT>>> hi");
     assert_eq!(body["stream"], false);
+    assert_eq!(body["reasoning_effort"], "none", "a server on this computer is asked not to think first");
+    assert_eq!(body["max_tokens"], 50 + THINKING_ROOM);
+}
+
+/// A model that thought till it ran out of room says so, in words to act on.
+#[test]
+fn a_model_that_ran_out_of_room_thinking_says_so() {
+    let (base, _) = serve(200, r#"{"choices":[{"finish_reason":"length","message":{"content":"","reasoning":"Thinking..."}}]}"#);
+    assert!(chat(&AiServer { url: base, model: "m".into() }, None, &ask()).unwrap_err().contains("used all its room thinking"));
 }
 
 #[test]
