@@ -156,6 +156,7 @@ impl Session {
             organisation: std::sync::Arc::default(),
             org: crate::policy::Effective::default(),
             update: UpdateCheck::NotAsked,
+            ai: Default::default(),
         };
         if let Some(store) = s.store.clone() {
             match store.load_doc(RULES_DOC) {

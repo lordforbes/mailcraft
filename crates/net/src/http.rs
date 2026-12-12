@@ -302,6 +302,16 @@ pub fn get(url: &str, max: usize) -> Result<Response> {
     send(&Request::get(url, max))
 }
 
+/// Send a request that may take long to be answered (an AI server writing its answer): up to
+/// `wait` between the bytes of the answer, not the usual minute. No redirects are followed.
+pub fn send_waiting(req: &Request, wait: std::time::Duration) -> Result<Response> {
+    use stream::Timeouts;
+    let url = Url::parse(&req.url)?;
+    let mut s = connect(&url, false)?;
+    s.set_read_timeout(Some(wait))?;
+    exchange(&mut s, req, &url)
+}
+
 /// A connection to `url`'s server: to the internet only when `public_only`
 /// ([`stream::tcp_public`]), and through TLS for `https`.
 fn connect(url: &Url, public_only: bool) -> Result<Stream> {

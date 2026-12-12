@@ -3,10 +3,12 @@
 use super::invite::AnsweredInvites;
 use super::*;
 
+mod ai;
 mod columns;
 mod ignored;
 mod look;
 
+pub use ai::{AiPrefs, AiPrompt};
 pub use columns::{COLUMN_WIDTH, ListColumn, ListColumns};
 pub use ignored::IgnoredIds;
 pub use look::{ACCENTS, NORMAL_TEXT, TEXT_SIZE_RANGE, TEXT_SIZES, accent_code, accent_rgb, text_size_step};
@@ -198,6 +200,9 @@ pub struct Prefs {
     /// ISO week numbers beside the calendar's weeks.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub calendar_week_numbers: bool,
+    /// The assistant's server and prompts (File › Options › AI).
+    #[serde(skip_serializing_if = "AiPrefs::is_unset")]
+    pub ai: AiPrefs,
     /// The weekday the calendar's weeks start on (issue #444, Outlook's First day of week): 0
     /// Monday … 6 Sunday. The months, the week views, the date pickers and "this week" (the
     /// message list's, the To-Do Bar's and a search's) go from it.
@@ -601,6 +606,7 @@ impl Default for Prefs {
             schedule_work_hours: false,
             calendar_months: 1,
             calendar_week_numbers: false,
+            ai: Default::default(),
             first_day: 0,
             work_time: mailcraft_model::pim::work_hours::WorkPeriod::default(),
             day_hours: BTreeMap::new(),

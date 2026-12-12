@@ -86,6 +86,12 @@ pub enum Event {
         op: Op,
         error: String,
     },
+    /// The AI server's answer to [`crate::Job::Ai`] with this ticket, or why there is none.
+    AiAnswered {
+        ticket: u64,
+        text: Option<String>,
+        error: Option<String>,
+    },
     /// MailCraft's recent releases (newest first), or why they couldn't be had.
     Releases {
         releases: Vec<Release>,

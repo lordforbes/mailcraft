@@ -165,6 +165,8 @@ pub(super) async fn job(sh: &Rcs, id: &str, j: Job) {
         | Job::DavPassword { .. }
         | Job::Remember { .. }
         | Job::CheckUpdates
+        | Job::Ai { .. }
+        | Job::AiKey { .. }
         | Job::StopSearch
         | Job::Remove { .. }
         | Job::FetchUrl { .. }

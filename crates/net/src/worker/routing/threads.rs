@@ -117,6 +117,36 @@ impl Pool {
         }
     }
 
+    /// Ask the assistant's AI server on a thread of its own (an answer may take minutes), with
+    /// its key from the keychain.
+    pub(super) fn ask_ai(&mut self, ticket: u64, server: mailcraft_model::ai::AiServer, chat: mailcraft_model::ai::AiChat) {
+        let sink = self.sink.clone();
+        let key = self.creds.get_secret(&crate::ai::key_account(), crate::ai::KEY_SECRET);
+        let spawned = std::thread::Builder::new().name("mail-ai".into()).spawn(move || {
+            let e = match crate::ai::chat(&server, key.as_deref(), &chat) {
+                Ok(text) => Event::AiAnswered { ticket, text: Some(text), error: None },
+                Err(e) => Event::AiAnswered { ticket, text: None, error: Some(e) },
+            };
+            sink.emit(e);
+        });
+        if let Err(e) = spawned {
+            self.sink.emit(Event::AiAnswered { ticket, text: None, error: Some(e.to_string()) });
+        }
+    }
+
+    /// Keep the AI server's key in the keychain, or forget it.
+    pub(super) fn keep_ai_key(&mut self, key: Option<mailcraft_model::job::Secret>) {
+        let account = crate::ai::key_account();
+        match key.filter(|k| !k.0.trim().is_empty()) {
+            Some(k) => {
+                if let Err(e) = self.creds.set_secret(&account, crate::ai::KEY_SECRET, k.0.trim()) {
+                    self.sink.not_kept("", "the AI server's key", &e);
+                }
+            }
+            None => self.creds.delete_secret(&account, crate::ai::KEY_SECRET),
+        }
+    }
+
     /// Read a calendar subscribed to by its link (issue #7) on a thread of its own: the link the
     /// user gave (their network's too: a calendar server at home), HTTPS never left for HTTP.
     pub(super) fn fetch_calendar(&mut self, account: String, calendar: String, url: String, etag: String, modified: String) {

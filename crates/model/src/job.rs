@@ -216,6 +216,12 @@ pub enum Job {
     /// Ask where MailCraft is published for its recent releases (File › About › Check for
     /// updates); answered by [`Event::Releases`].
     CheckUpdates,
+    /// Ask the assistant's AI server (File › Options › AI); answered by [`Event::AiAnswered`]
+    /// with the same ticket. Its key, if it has one, is the network layer's to read from the
+    /// keychain.
+    Ai { ticket: u64, server: crate::ai::AiServer, chat: crate::ai::AiChat },
+    /// Keep the AI server's key in the system keychain, or forget it (`None`).
+    AiKey { key: Option<Secret> },
     /// Ask the account's server which addresses its mail is sent from (issue #81: a JMAP
     /// server keeps them, as identities). Answered by [`Event::IdentitiesFound`].
     FindIdentities { account: String },
@@ -443,6 +449,8 @@ impl Job {
             | Job::WorkOffline { .. }
             | Job::SetSync { .. }
             | Job::CheckUpdates
+            | Job::Ai { .. }
+            | Job::AiKey { .. }
             | Job::StopSearch
             | Job::CheckRevocation { .. }
             | Job::FindHeldKeys { .. } => "",

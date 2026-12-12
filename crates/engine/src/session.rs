@@ -51,7 +51,7 @@ use changing::keys_by_account;
 pub(crate) use changing::{DraftFollowUp, MOVED_IN_MAX, MovedIn, ReplyWatch, sound_drafts, sound_watches};
 #[cfg(test)]
 pub(crate) use opening::source_lines;
-pub use opening::{BodyWork, PreparedBody, SOURCE_SHOWN, SourceView, Toward};
+pub use opening::{AiAsk, AiOutcome, AiState, AiTask, BodyWork, PreparedBody, SOURCE_SHOWN, SourceView, Toward};
 pub use photos::card_photo;
 pub use searching::{
     IndexPass, PersonActivity, PersonFile, PersonLink, PersonMeeting, PersonPeer, PersonThread, SearchProgress, SearchScope, SearchStats, SearchWork,
@@ -77,9 +77,9 @@ pub use mailboxes::{ARRANGE_HEADINGS, Arrange, ListFilter, PINNED_HEADING, ROW_A
 pub use opening::SenderMarks;
 pub use organize::{junk, quick_steps, search_folders, server_rules};
 pub use prefs::{
-    ACCENTS, AGENTS_ALWAYS_MAX, AgreedWork, COLUMN_WIDTH, CtrlEnter, DICTIONARY_MAX, DayHours, FolderDensity, ListColumn, ListColumns, NORMAL_TEXT,
-    NotesOrder, OpenGroups, Prefs, ReadInPane, ReadingPane, SenderAddresses, StartIn, TEXT_SIZE_RANGE, TEXT_SIZES, accent_code, accent_rgb,
-    dictionary_word, text_size_step,
+    ACCENTS, AGENTS_ALWAYS_MAX, AgreedWork, AiPrefs, AiPrompt, COLUMN_WIDTH, CtrlEnter, DICTIONARY_MAX, DayHours, FolderDensity, ListColumn,
+    ListColumns, NORMAL_TEXT, NotesOrder, OpenGroups, Prefs, ReadInPane, ReadingPane, SenderAddresses, StartIn, TEXT_SIZE_RANGE, TEXT_SIZES,
+    accent_code, accent_rgb, dictionary_word, text_size_step,
 };
 pub mod pim;
 pub use pim::invite;
@@ -613,6 +613,8 @@ pub struct Session {
     pub org: crate::policy::Effective,
     /// File › About's update check.
     pub update: UpdateCheck,
+    /// The assistant's requests this run and what came of them.
+    pub ai: AiState,
 }
 
 const NOTICE_MAX: usize = 50;

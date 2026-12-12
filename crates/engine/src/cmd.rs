@@ -97,12 +97,13 @@ fn set_module(s: &mut Session, module: crate::Module) -> CmdResult {
 }
 
 mod accounts;
+mod ai;
 mod compose;
 pub use compose::insert_picture_at;
 mod data_files;
 mod files;
-pub(crate) use files::message_preview;
 pub use files::{is_mail_file, is_message_file};
+pub(crate) use files::{message_preview, shown_text};
 mod home;
 mod meetings;
 mod navigation;
@@ -134,6 +135,7 @@ pub fn registry() -> Registry {
     all.extend(data_files::commands());
     all.extend(signatures::commands());
     all.extend(templates::commands());
+    all.extend(ai::commands());
     Registry::new(all)
 }
 

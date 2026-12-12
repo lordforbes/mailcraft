@@ -231,7 +231,7 @@ pub(crate) fn message_preview(s: &mut Session, name: &str, bytes: &[u8]) -> CmdR
 
 /// A message's words as plain text: formatted mail without the marks its plain form has (`**`),
 /// and beside a link's words, when they say something else, where it really goes.
-fn shown_text(m: &mailcraft_mime::Parsed) -> String {
+pub(crate) fn shown_text(m: &mailcraft_mime::Parsed) -> String {
     if m.rich.is_empty() {
         return m.text.clone();
     }

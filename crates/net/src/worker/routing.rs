@@ -39,6 +39,8 @@ impl Pool {
             Job::Index { account, folders } => self.indexer.ask(&self.store, &self.sink, account, folders),
             Job::StopIndex { account } => self.indexer.stop(&account),
             Job::CheckUpdates => self.check_updates(),
+            Job::Ai { ticket, server, chat } => self.ask_ai(ticket, server, chat),
+            Job::AiKey { key } => self.keep_ai_key(key),
             Job::SignIn { account } => self.sign_in(account),
             Job::AllowDirectory { account } => self.allow_directory(account),
             Job::Discover { email, rules } => self.discover(email, rules),
