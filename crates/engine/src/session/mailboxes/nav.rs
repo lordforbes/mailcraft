@@ -315,6 +315,12 @@ impl Session {
         if !self.prefs.conversations {
             return Vec::new();
         }
+        self.conversation_of(key)
+    }
+
+    /// The conversation a message is in, whether or not the list is grouped by conversation:
+    /// what the assistant reads when asked about a conversation.
+    pub(crate) fn conversation_of(&self, key: &MessageKey) -> Vec<MessageKey> {
         let Some(i) = self.index_of(key) else { return Vec::new() };
         let members = |t: &Thread| -> Vec<MessageKey> { t.messages.iter().filter_map(|&j| self.list.get(j).map(|m| m.key.clone())).collect() };
         if let Some(t) = self.thread_at(i) {

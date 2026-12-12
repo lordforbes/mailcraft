@@ -46,7 +46,7 @@ impl Session {
     /// the assistant is given it: oldest first, downloaded ones only, encrypted ones left out.
     /// Those not downloaded yet are asked for.
     fn ai_conversation(&mut self, key: &MessageKey) -> Result<Vec<MailText>, CmdError> {
-        let mut keys = self.thread_of(key);
+        let mut keys = self.conversation_of(key);
         if keys.is_empty() {
             keys.push(key.clone());
         }

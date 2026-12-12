@@ -112,3 +112,18 @@ fn the_panel_over_the_message_and_reply_with_this() {
     assert!(c.body.starts_with("Thursday works, thanks.\n"), "{:?}", c.body.chars().take(60).collect::<String>());
     assert!(c.subject.to_lowercase().starts_with("re"), "{}", c.subject);
 }
+
+#[test]
+fn the_whole_conversation_is_summarised_with_conversation_view_off() {
+    let mut s = sample_session("ai-thread");
+    s.prefs.conversations = false;
+    s.run("ai.setServer", &json!({"url": "http://localhost:11434", "model": "m"})).unwrap();
+    let first = s.list.iter().find(|m| m.subject == "Storyboard review on Thursday").unwrap().key.clone();
+    let reply = s.list.iter().find(|m| m.subject == "Re: Storyboard review on Thursday").unwrap().key.clone();
+    s.run("ai.summarize", &json!({"key": first.to_id()})).unwrap();
+    let sent = asked(&mut s);
+    let chat = &sent[0].2;
+    let store = s.store.as_ref().unwrap();
+    assert!(store.has_body(&first) && store.has_body(&reply));
+    assert!(chat.user.contains("Re: Storyboard review on Thursday"), "the reply is part of it: {}", chat.user);
+}
