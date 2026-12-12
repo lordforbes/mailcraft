@@ -146,6 +146,17 @@ pub(crate) struct TextSelection {
     cur: Option<(egui::Id, Doc)>,
     /// The main window's message text had the keyboard last frame: its keys aren't the list's.
     pub(crate) keys: bool,
+    /// The assistant in the text's menu (Ask AI), when one is set up.
+    pub(crate) ai: AiOffer,
+}
+
+/// Ask AI in the text's menu: offered (with the person's prompts' names) by the reading pane,
+/// and what was asked (the text selected, and the prompt's name; none: explain it), for the
+/// reading pane to send.
+#[derive(Default)]
+pub(crate) struct AiOffer {
+    pub(crate) prompts: Option<Vec<String>>,
+    pub(crate) asked: Option<(String, Option<String>)>,
 }
 
 impl TextSelection {
@@ -679,7 +690,7 @@ pub(crate) fn finish(st: &mut UiState, ui: &mut Ui, whole: Option<&str>) {
     if d.dragging || d.runs.iter().any(|r| !r.link && r.response.hovered()) {
         ctx.set_cursor_icon(egui::CursorIcon::Text);
     }
-    menu(&mut d, ui, id, rect, whole);
+    menu(&mut d, ui, id, rect, whole, &mut st.text_selection.ai);
     paint(&d, ui);
     if let Some(doc) = d.document.clone() {
         reader::tell(&d, ui, &doc);
@@ -700,7 +711,7 @@ pub(crate) fn finish(st: &mut UiState, ui: &mut Ui, whole: Option<&str>) {
 /// A right-click in the text: its menu, as Outlook's reading pane has (issue #302): Copy what's
 /// selected, and Select all. A right-click leaves the selection as it is. Not on a picture or a
 /// right-to-left line, which have menus of their own.
-fn menu(d: &mut Doc, ui: &mut Ui, id: egui::Id, rect: Rect, whole: Option<&str>) {
+fn menu(d: &mut Doc, ui: &mut Ui, id: egui::Id, rect: Rect, whole: Option<&str>, ai: &mut AiOffer) {
     let right = d.runs.iter().filter(|r| !r.own_menu).map(|r| &r.response).chain(&d.links).chain(&d.under).any(Response::secondary_clicked);
     // Where the menu comes from: over the runs, but taking no click or drag from them.
     let anchor = ui.interact(rect, id.with("text-menu"), Sense::hover());
@@ -713,6 +724,24 @@ fn menu(d: &mut Doc, ui: &mut Ui, id: egui::Id, rect: Rect, whole: Option<&str>)
         if ui.button(tl!("Select all")).clicked() {
             (d.anchor, d.head, d.active) = (Some(Mark::START), Some(Mark::END), true);
             ui.close();
+        }
+        // The assistant: the text selected explained, or one of the person's prompts run on it.
+        if let Some(prompts) = &ai.prompts
+            && d.selection().is_some()
+        {
+            ui.separator();
+            crate::menus::submenu(ui, tl!("Ask AI"), |ui| {
+                if ui.button(tl!("Explain")).clicked() {
+                    ai.asked = Some((d.text(whole), None));
+                    ui.close();
+                }
+                for name in prompts {
+                    if ui.button(name).clicked() {
+                        ai.asked = Some((d.text(whole), Some(name.clone())));
+                        ui.close();
+                    }
+                }
+            });
         }
     });
 }

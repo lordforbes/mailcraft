@@ -1,6 +1,8 @@
 //! The changes the ribbon and the shortcuts ask for (bold, a size, a list, a link...), and how
 //! each is applied to the selection or to what's typed next.
 
+use mailcraft_engine::model::ai::WordEdit;
+
 use super::*;
 
 /// A change the ribbon or a shortcut asks for.
@@ -127,4 +129,43 @@ pub(crate) fn apply(ed: &mut Editor, c: &mut Compose, op: Op) {
         _ => {}
     }
     c.plain = false;
+}
+
+/// The assistant's writing tools' changes made in the message (File › Options › AI): `original`,
+/// the text that was sent, starts at character `at` of the message's text, and each edit names
+/// bytes of it and what they become. Only the words that change are replaced, each taking the
+/// look of the first character it replaces, so formatting, links and pictures around them stay;
+/// all of it one step to undo. `false`, and nothing changed, when the text there is no longer
+/// what was sent (it was edited while the server worked).
+pub(crate) fn apply_word_edits(ctx: &egui::Context, ed: &mut Editor, c: &mut Compose, at: usize, original: &str, edits: &[WordEdit]) -> bool {
+    let len = original.chars().count();
+    let now: String = c.body.chars().skip(at).take(len).collect();
+    if now != original || edits.is_empty() {
+        return now == original;
+    }
+    // Each edit's characters in the message, from bytes of what was sent.
+    let char_at = |byte: usize| original.get(..byte).map(|s| s.chars().count());
+    let mut changes: Vec<(Range<usize>, &str)> = Vec::new();
+    for e in edits {
+        let (Some(a), Some(b)) = (char_at(e.start), char_at(e.end)) else { return false };
+        changes.push((at + a..at + b, e.with.as_str()));
+    }
+    c.styles.fit(&c.body);
+    ed.remember(c, ed.sel.end);
+    // From the end, so the characters of those before stay where they were.
+    for (range, with) in changes.iter().rev() {
+        let style = if range.is_empty() { typing_style(&c.body, &c.styles, range.start) } else { c.styles.style(range.start) };
+        let old = c.body.clone();
+        let byte = |i: usize| old.char_indices().nth(i).map_or(old.len(), |(b, _)| b);
+        c.body.replace_range(byte(range.start)..byte(range.end), with);
+        c.styles.edit_at(&old, &c.body, &style, Some(range.start + with.chars().count()));
+    }
+    // The cursor after the last change, where the earlier ones moved it to.
+    let moved: isize = changes.iter().rev().skip(1).map(|(r, w)| w.chars().count() as isize - r.len() as isize).sum();
+    let end = changes.last().map_or(at, |(r, w)| usize::try_from(r.start as isize + moved).unwrap_or(at) + w.chars().count());
+    let end = end.min(c.body.chars().count());
+    ed.sel = end..end;
+    ed.typing = None;
+    set_selection(ctx, body_id(c), end..end);
+    true
 }

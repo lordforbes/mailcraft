@@ -2501,3 +2501,41 @@ count	occurrences	회
 	{n} items	항목 {n}개
 	{n} unread	읽지 않음 {n}개
 	{n} selected	{n}개 선택됨
+# The assistant (File › Options › AI).
+	A key is kept in the system keychain. Type another to change it.	키가 시스템 키체인에 보관되어 있습니다. 바꾸려면 다른 키를 입력하세요.
+	A message here tries to give instructions to an AI. Check anything it asks for before acting on it.	여기 있는 메시지가 AI에게 지시를 내리려 합니다. 행동하기 전에 요청하는 내용을 확인하세요.
+	A reply you could send	보낼 수 있는 답장
+	AI	AI
+	Add prompt	프롬프트 추가
+	As the server names it, such as llama3.2	서버에서 부르는 이름(예: llama3.2)
+	Ask AI	AI에게 묻기
+	Asking the AI server…	AI 서버에 묻는 중…
+	Delete prompt	프롬프트 삭제
+	Each has a name for the menus and what it asks for, such as Shorter: Make it shorter, keeping what matters. They're in the writing tools and in Ask AI.	각 프롬프트에는 메뉴에 표시할 이름과 요청 내용이 있습니다(예: 짧게: 중요한 내용은 남기고 짧게 줄여 주세요). 글쓰기 도구와 AI에게 묻기에 표시됩니다.
+	Explain	설명
+	Forget the key	키 지우기
+	Forget the server, its model and its key	서버, 모델, 키 지우기
+	Key	키
+	Model	모델
+	Only for a server that asks for one. It's kept in the system keychain.	키를 요구하는 서버에만 필요합니다. 시스템 키체인에 보관됩니다.
+	Pick a reply to start from	시작할 답장 선택
+	Proofread	교정
+	Reply with this	이것으로 답장
+	Server address	서버 주소
+	Spelling, grammar and punctuation, nothing else	맞춤법, 문법, 문장 부호만
+	Such as http://localhost:11434 for Ollama, or http://localhost:1234/v1 for LM Studio	예: Ollama는 http://localhost:11434, LM Studio는 http://localhost:1234/v1
+	Suggest replies	답장 제안
+	Summarize conversation	대화 요약
+	Summarize conversations, suggest replies, explain text and help with what you write, with an AI server you set up. Any server with the OpenAI chat API works, such as Ollama or LM Studio on this computer, or a hosted one with its key. Nothing is sent until you use one of these, and the server gets only what you use it on.	직접 설정한 AI 서버로 대화를 요약하고, 답장을 제안하고, 텍스트를 설명하고, 글쓰기를 돕습니다. 이 컴퓨터의 Ollama나 LM Studio, 키를 사용하는 호스팅 서버 등 OpenAI 채팅 API를 지원하는 서버라면 무엇이든 사용할 수 있습니다. 이 기능을 사용하기 전까지는 아무것도 보내지 않으며, 서버는 기능을 사용한 내용만 받습니다.
+	Summarized from the newest messages: {count} older ones left out.	최신 메시지로 요약했습니다. 이전 메시지 {count}개는 제외했습니다.
+	The AI server couldn't answer: {error}	AI 서버가 응답하지 못했습니다: {error}
+	The AI server is working on your text…	AI 서버가 텍스트를 처리하는 중…
+	The AI server suggested no replies.	AI 서버가 제안한 답장이 없습니다.
+	The summary has these, and the messages don't. Don't trust them:	요약에 메시지에 없는 다음 내용이 있습니다. 믿지 마세요:
+	The writing tools couldn't change your text: {error}	글쓰기 도구가 텍스트를 바꾸지 못했습니다: {error}
+	What it asks for	요청 내용
+	What to do next	다음에 할 일
+	Writing tools	글쓰기 도구
+	Written by AI	AI가 작성함
+	Your prompts	내 프롬프트
+	the text changed while the AI server worked on it, so it was left as it is	AI 서버가 작업하는 동안 텍스트가 바뀌어 그대로 두었습니다

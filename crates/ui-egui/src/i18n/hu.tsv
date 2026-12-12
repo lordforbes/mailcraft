@@ -2502,3 +2502,41 @@ count	occurrences	előfordulás
 	{n} items	{n} elem
 	{n} unread	{n} olvasatlan
 	{n} selected	{n} kijelölve
+# The assistant (File › Options › AI).
+	A key is kept in the system keychain. Type another to change it.	A rendszer kulcskarikájában egy kulcs van tárolva. A módosításához írjon be egy másikat.
+	A message here tries to give instructions to an AI. Check anything it asks for before acting on it.	Az itteni üzenetek egyike utasításokat próbál adni egy MI-nek. Mielőtt bármit tenne, ellenőrizze, mit kér.
+	A reply you could send	Egy válasz, amelyet elküldhet
+	AI	MI
+	Add prompt	Utasítás hozzáadása
+	As the server names it, such as llama3.2	Ahogy a kiszolgáló nevezi, például llama3.2
+	Ask AI	Kérdezze az MI-t
+	Asking the AI server…	Az MI-kiszolgáló kérdezése…
+	Delete prompt	Utasítás törlése
+	Each has a name for the menus and what it asks for, such as Shorter: Make it shorter, keeping what matters. They're in the writing tools and in Ask AI.	Mindegyiknek van egy neve a menükben és egy kérése, például Rövidebb: Rövidítsd le, a lényeget megtartva. Az íráseszközökben és a Kérdezze az MI-t menüben jelennek meg.
+	Explain	Magyarázat
+	Forget the key	Kulcs elfelejtése
+	Forget the server, its model and its key	A kiszolgáló, a modell és a kulcs elfelejtése
+	Key	Kulcs
+	Model	Modell
+	Only for a server that asks for one. It's kept in the system keychain.	Csak olyan kiszolgálóhoz, amely kér ilyet. A rendszer kulcskarikájában tárolódik.
+	Pick a reply to start from	Válasszon egy választ kiindulásnak
+	Proofread	Korrektúra
+	Reply with this	Válasz ezzel
+	Server address	Kiszolgáló címe
+	Spelling, grammar and punctuation, nothing else	Helyesírás, nyelvtan és írásjelek, semmi más
+	Such as http://localhost:11434 for Ollama, or http://localhost:1234/v1 for LM Studio	Például http://localhost:11434 az Ollamához, vagy http://localhost:1234/v1 az LM Studióhoz
+	Suggest replies	Válaszok javaslata
+	Summarize conversation	Beszélgetés összefoglalása
+	Summarize conversations, suggest replies, explain text and help with what you write, with an AI server you set up. Any server with the OpenAI chat API works, such as Ollama or LM Studio on this computer, or a hosted one with its key. Nothing is sent until you use one of these, and the server gets only what you use it on.	Beszélgetések összefoglalása, válaszjavaslatok, szövegek magyarázata és segítség az írásban egy Ön által beállított MI-kiszolgálóval. Bármely kiszolgáló megfelel, amely rendelkezik az OpenAI csevegési API-jával, például az Ollama vagy az LM Studio ezen a számítógépen, vagy egy távoli kiszolgáló a kulcsával. Semmi sem kerül elküldésre, amíg nem használja valamelyik funkciót, és a kiszolgáló csak azt kapja meg, amire használja.
+	Summarized from the newest messages: {count} older ones left out.	A legújabb üzenetekből összefoglalva: {count} régebbi kimaradt.
+	The AI server couldn't answer: {error}	Az MI-kiszolgáló nem tudott válaszolni: {error}
+	The AI server is working on your text…	Az MI-kiszolgáló dolgozik a szövegén…
+	The AI server suggested no replies.	Az MI-kiszolgáló nem javasolt választ.
+	The summary has these, and the messages don't. Don't trust them:	Az összefoglalóban ezek szerepelnek, az üzenetekben nem. Ne bízzon bennük:
+	The writing tools couldn't change your text: {error}	Az íráseszközök nem tudták módosítani a szövegét: {error}
+	What it asks for	Mit kér
+	What to do next	A következő teendő
+	Writing tools	Íráseszközök
+	Written by AI	MI által írva
+	Your prompts	Saját utasítások
+	the text changed while the AI server worked on it, so it was left as it is	a szöveg megváltozott, miközben az MI-kiszolgáló dolgozott rajta, ezért változatlanul maradt

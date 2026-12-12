@@ -408,7 +408,7 @@ fn editor_frame(ctx: &egui::Context, ed: &mut Editor, c: &mut Compose) -> Vec<eg
     let raw = egui::RawInput { screen_rect: Some(Rect::from_min_size(egui::Pos2::ZERO, vec2(1000.0, 800.0))), ..Default::default() };
     let mut acts = Vec::new();
     let mut out = ctx.run_ui(raw, |ui| {
-        ribbon(ui, &t, ed, c, (&[], &[]), &clock, &mut acts);
+        ribbon(ui, &t, ed, c, (&[], &[], None), &clock, &mut acts);
         egui::ScrollArea::vertical().auto_shrink(false).id_salt("compose-body").show(ui, |ui| body(ui, &t, ed, c, None, &mut acts));
     });
     out.textures_delta.clear();
@@ -763,4 +763,37 @@ fn the_link_dialog_reads_from_the_right_in_hebrew() {
         assert_eq!(ok.center().x > cancel.center().x, rtl == crate::dialogs::MAIN_FIRST, "{lang}: the system's order: {ok:?} {cancel:?}");
     }
     crate::i18n::set_current(crate::i18n::Lang::EN);
+}
+
+/// The assistant's writing tools: only the words that change are replaced, the bold around them
+/// stays, each new word takes its old one's look, it's one step to undo, and text changed since
+/// it was sent is left as it is.
+#[test]
+fn the_writing_tools_change_only_their_words() {
+    let ctx = egui::Context::default();
+    let original = "Thank you for teh bundle, I will reveiw it.";
+    let mut c = Compose { body: format!("{original}\n\n-- \nSam"), ..Default::default() };
+    c.styles = Styles::plain(&c.body);
+    // "bundle" bold, "teh" italic.
+    c.styles.restyle(&c.body, 18..24, |s| Style { bold: true, ..s.clone() });
+    c.styles.restyle(&c.body, 14..17, |s| Style { italic: true, ..s.clone() });
+    let mut ed = Editor::new(c.id);
+    let edits = mailcraft_engine::model::ai::word_edits(original, "Thank you for the bundle, I will review it.");
+    assert!(apply_word_edits(&ctx, &mut ed, &mut c, 0, original, &edits));
+    assert_eq!(c.body, "Thank you for the bundle, I will review it.\n\n-- \nSam");
+    assert!(c.styles.style(14).italic && !c.styles.style(18).italic, "the new word has its old one's look");
+    assert!(c.styles.style(18).bold && c.styles.style(23).bold && !c.styles.style(25).bold, "the bold word stays bold");
+    undo(&mut ed, &mut c, &ctx, false);
+    assert_eq!(c.body, format!("{original}\n\n-- \nSam"), "one step to undo");
+    // Changed meanwhile: nothing is made.
+    c.body = c.body.replace("bundle", "files");
+    c.styles = Styles::plain(&c.body);
+    assert!(!apply_word_edits(&ctx, &mut ed, &mut c, 0, original, &edits));
+    assert!(c.body.contains("teh files"));
+    // A part from its middle: its characters are counted from where it starts.
+    let mut c = Compose { body: "Héllo. Teh end.".into(), ..Default::default() };
+    c.styles = Styles::plain(&c.body);
+    let part = "Teh end.";
+    assert!(apply_word_edits(&ctx, &mut ed, &mut c, 7, part, &mailcraft_engine::model::ai::word_edits(part, "The end.")));
+    assert_eq!(c.body, "Héllo. The end.");
 }

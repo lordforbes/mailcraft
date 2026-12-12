@@ -2497,3 +2497,41 @@ count	occurrences	פעמים
 	{n} items	{n} פריטים
 	{n} unread	{n} שלא נקראו
 	{n} selected	{n} נבחרו
+# The assistant (File › Options › AI).
+	A key is kept in the system keychain. Type another to change it.	מפתח שמור במחזיק המפתחות של המערכת. הקלד מפתח אחר כדי להחליף אותו.
+	A message here tries to give instructions to an AI. Check anything it asks for before acting on it.	הודעה כאן מנסה לתת הוראות לבינה מלאכותית. בדוק כל דבר שהיא מבקשת לפני שתפעל.
+	A reply you could send	תשובה שאפשר לשלוח
+	AI	בינה מלאכותית
+	Add prompt	הוספת הנחיה
+	As the server names it, such as llama3.2	כפי שהשרת קורא לו, למשל llama3.2
+	Ask AI	שאל את הבינה המלאכותית
+	Asking the AI server…	פונה לשרת הבינה המלאכותית…
+	Delete prompt	מחיקת הנחיה
+	Each has a name for the menus and what it asks for, such as Shorter: Make it shorter, keeping what matters. They're in the writing tools and in Ask AI.	לכל אחת יש שם לתפריטים ומה שהיא מבקשת, למשל קצר יותר: קצר את זה ושמור על העיקר. הן מופיעות בכלי הכתיבה ובשאל את הבינה המלאכותית.
+	Explain	הסבר
+	Forget the key	שכח את המפתח
+	Forget the server, its model and its key	שכח את השרת, המודל והמפתח
+	Key	מפתח
+	Model	מודל
+	Only for a server that asks for one. It's kept in the system keychain.	רק לשרת שדורש מפתח. הוא נשמר במחזיק המפתחות של המערכת.
+	Pick a reply to start from	בחר תשובה להתחיל ממנה
+	Proofread	הגהה
+	Reply with this	השב עם זה
+	Server address	כתובת השרת
+	Spelling, grammar and punctuation, nothing else	איות, דקדוק ופיסוק, לא יותר
+	Such as http://localhost:11434 for Ollama, or http://localhost:1234/v1 for LM Studio	למשל http://localhost:11434 עבור Ollama, או http://localhost:1234/v1 עבור LM Studio
+	Suggest replies	הצעת תשובות
+	Summarize conversation	סיכום השיחה
+	Summarize conversations, suggest replies, explain text and help with what you write, with an AI server you set up. Any server with the OpenAI chat API works, such as Ollama or LM Studio on this computer, or a hosted one with its key. Nothing is sent until you use one of these, and the server gets only what you use it on.	סכם שיחות, קבל הצעות לתשובות, הסברים לטקסט ועזרה בכתיבה, באמצעות שרת בינה מלאכותית שתגדיר. כל שרת עם ממשק הצ'אט של OpenAI מתאים, כמו Ollama או LM Studio במחשב הזה, או שרת מתארח עם המפתח שלו. שום דבר לא נשלח עד שתשתמש באחת מהאפשרויות האלה, והשרת מקבל רק את מה שאתה משתמש בה עליו.
+	Summarized from the newest messages: {count} older ones left out.	סוכם מההודעות החדשות ביותר: {count} ישנות יותר הושמטו.
+	The AI server couldn't answer: {error}	שרת הבינה המלאכותית לא הצליח לענות: {error}
+	The AI server is working on your text…	שרת הבינה המלאכותית עובד על הטקסט שלך…
+	The AI server suggested no replies.	שרת הבינה המלאכותית לא הציע תשובות.
+	The summary has these, and the messages don't. Don't trust them:	בסיכום יש את אלה, ובהודעות אין. אל תסמוך עליהם:
+	The writing tools couldn't change your text: {error}	כלי הכתיבה לא הצליחו לשנות את הטקסט שלך: {error}
+	What it asks for	מה היא מבקשת
+	What to do next	מה לעשות עכשיו
+	Writing tools	כלי כתיבה
+	Written by AI	נכתב על ידי בינה מלאכותית
+	Your prompts	ההנחיות שלך
+	the text changed while the AI server worked on it, so it was left as it is	הטקסט השתנה בזמן ששרת הבינה המלאכותית עבד עליו, לכן הוא נשאר כפי שהיה

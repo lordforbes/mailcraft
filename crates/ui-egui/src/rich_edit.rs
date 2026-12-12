@@ -40,7 +40,7 @@ use links::*;
 pub(crate) use mention::refresh as refresh_mentions;
 #[cfg(test)]
 pub(crate) use mention::{put as mention, query as mention_at};
-pub(crate) use ops::{Op, apply};
+pub(crate) use ops::{Op, apply, apply_word_edits};
 #[cfg(test)]
 pub(crate) use pictures::FIT_WIDTH;
 pub(crate) use pictures::{fitted_width, own_line, own_size, web_loaded};

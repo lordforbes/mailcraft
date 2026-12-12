@@ -2510,3 +2510,41 @@ count	occurrences	次
 	{n} items	{n} 個項目
 	{n} unread	{n} 封未讀
 	{n} selected	已選取 {n} 項
+# The assistant (File › Options › AI).
+	A key is kept in the system keychain. Type another to change it.	已有金鑰儲存在系統鑰匙圈中。輸入其他金鑰即可變更。
+	A message here tries to give instructions to an AI. Check anything it asks for before acting on it.	這裡的一封郵件試圖向 AI 下達指令。採取行動前，請先確認它要求的內容。
+	A reply you could send	可以傳送的回覆
+	AI	AI
+	Add prompt	新增提示詞
+	As the server names it, such as llama3.2	使用伺服器上的名稱，例如 llama3.2
+	Ask AI	詢問 AI
+	Asking the AI server…	正在詢問 AI 伺服器…
+	Delete prompt	刪除提示詞
+	Each has a name for the menus and what it asks for, such as Shorter: Make it shorter, keeping what matters. They're in the writing tools and in Ask AI.	每個提示詞都有顯示在選單中的名稱與要求內容，例如「更短：保留重點並縮短」。它們會出現在寫作工具和「詢問 AI」中。
+	Explain	解釋
+	Forget the key	忘記金鑰
+	Forget the server, its model and its key	忘記伺服器、模型和金鑰
+	Key	金鑰
+	Model	模型
+	Only for a server that asks for one. It's kept in the system keychain.	僅適用於需要金鑰的伺服器。金鑰會儲存在系統鑰匙圈中。
+	Pick a reply to start from	選擇一則回覆作為開頭
+	Proofread	校對
+	Reply with this	以此回覆
+	Server address	伺服器位址
+	Spelling, grammar and punctuation, nothing else	僅拼字、文法和標點
+	Such as http://localhost:11434 for Ollama, or http://localhost:1234/v1 for LM Studio	例如 Ollama 為 http://localhost:11434，LM Studio 為 http://localhost:1234/v1
+	Suggest replies	建議回覆
+	Summarize conversation	摘要對話
+	Summarize conversations, suggest replies, explain text and help with what you write, with an AI server you set up. Any server with the OpenAI chat API works, such as Ollama or LM Studio on this computer, or a hosted one with its key. Nothing is sent until you use one of these, and the server gets only what you use it on.	透過你設定的 AI 伺服器摘要對話、建議回覆、解釋文字並協助寫作。任何支援 OpenAI 聊天 API 的伺服器都可以使用，例如這台電腦上的 Ollama 或 LM Studio，或使用金鑰的代管伺服器。在你使用這些功能前不會傳送任何內容，伺服器也只會收到你使用功能的那部分內容。
+	Summarized from the newest messages: {count} older ones left out.	依據最新的郵件摘要：略過 {count} 封較早的郵件。
+	The AI server couldn't answer: {error}	AI 伺服器無法回答：{error}
+	The AI server is working on your text…	AI 伺服器正在處理你的文字…
+	The AI server suggested no replies.	AI 伺服器沒有建議回覆。
+	The summary has these, and the messages don't. Don't trust them:	摘要中有郵件裡沒有的下列內容，請勿信任：
+	The writing tools couldn't change your text: {error}	寫作工具無法變更你的文字：{error}
+	What it asks for	要求內容
+	What to do next	接下來要做的事
+	Writing tools	寫作工具
+	Written by AI	由 AI 撰寫
+	Your prompts	你的提示詞
+	the text changed while the AI server worked on it, so it was left as it is	AI 伺服器處理期間文字已變更，因此維持原樣

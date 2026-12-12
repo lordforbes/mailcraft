@@ -150,6 +150,11 @@ fn message(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action
     let t = st.tokens;
     let Some(r) = s.reading.clone() else { return };
     let summary = s.summary(&r.key).cloned();
+    // Ask AI in the text's menu, once the assistant is set up; what was asked there, sent.
+    st.text_selection.ai.prompts = s.prefs.ai.server().is_set().then(|| s.prefs.ai.prompts.iter().map(|p| p.name.clone()).collect());
+    if let Some((text, prompt)) = st.text_selection.ai.asked.take() {
+        acts.push(Action::Run("ai.ask", json!({"text": text, "prompt": prompt, "key": r.key.to_id()})));
+    }
     // Being read and parsed on the reading lane (a frame or a few): its subject and a spinner.
     let getting_ready = s.body_waiting(&r.key);
     // A chip clicked a moment ago: its preview, unless that click became a double-click.
@@ -203,6 +208,7 @@ fn message(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action
             if pinned.is_some() {
                 let below_edge = ui.cursor().top();
                 header::header(s, st, ui, &o, header::Part::Scrolled, acts);
+                body::assistant_panel(s, &t, ui, &r.key, acts);
                 message_text(s, st, ui, &o, shown_formatted(s, st, &r.key, p), Some(below_edge), acts);
                 return;
             }
@@ -235,6 +241,7 @@ fn message(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action
                 attachment_preview(s, st, ui, &r.key, p, a, acts);
                 return;
             }
+            body::assistant_panel(s, &t, ui, &r.key, acts);
             message_text(s, st, ui, &o, formatted, None, acts);
         });
     });

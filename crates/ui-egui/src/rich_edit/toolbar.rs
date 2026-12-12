@@ -104,13 +104,14 @@ pub(super) fn color_button(
 /// The Message ribbon: font size, bold / italic / underline / strikethrough, colours, lists,
 /// alignment, indent, clear formatting; then names, files, links, pictures, the signature, the
 /// date and time, and the word count. `signatures` are the sending account's, by name (its
-/// Signature menu).
+/// Signature menu); `ai`, the names of the person's prompts while the assistant is set up (its
+/// writing tools).
 pub(crate) fn ribbon(
     ui: &mut Ui,
     t: &Tokens,
     ed: &mut Editor,
     c: &mut Compose,
-    (signatures, templates): (&[String], &[mailcraft_engine::Template]),
+    (signatures, templates, ai): (&[String], &[mailcraft_engine::Template], Option<&[String]>),
     clock: &Clock,
     acts: &mut Vec<Action>,
 ) {
@@ -155,6 +156,12 @@ pub(crate) fn ribbon(
                 crate::menus::drop_down(&r)
                     .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
                     .show(|ui| template_menu(ui, c, templates, &sel, &mut ops, acts));
+            }
+            // The assistant's writing tools (File › Options › AI): the selection, or the message
+            // above its signature, proofread or run through one of the person's prompts.
+            if let Some(prompts) = ai {
+                let r = crate::widgets::menu_tool_button(ui, Icon::Edit, "Writing tools", t, !c.sending);
+                crate::menus::drop_down(&r).show(|ui| writing_menu(ui, c, prompts, &sel, acts));
             }
             // The rest, used less: Check Names, the date and time, the word count; in a narrow
             // pane the formatting left out and the files too.
@@ -205,6 +212,29 @@ pub(crate) fn ribbon(
     });
     link_dialog(ui, t, ed, c);
     apply_ops(ui.ctx(), ed, c, ops);
+}
+
+/// The writing tools' menu: Proofread, and the person's prompts. What they work on is the text
+/// selected, or the message above its signature; the changes come back into it.
+fn writing_menu(ui: &mut Ui, c: &Compose, prompts: &[String], sel: &Range<usize>, acts: &mut Vec<Action>) {
+    let (at, text): (usize, String) = if sel.is_empty() {
+        let end = c.signature_at().unwrap_or(c.body.len());
+        (0, c.body.get(..end).unwrap_or(&c.body).to_string())
+    } else {
+        (sel.start, c.body.chars().skip(sel.start).take(sel.len()).collect())
+    };
+    let mut ask =
+        |prompt: Option<&str>| acts.push(Action::Run("ai.write", serde_json::json!({"text": text, "prompt": prompt, "compose": c.id, "at": at})));
+    if ui.button(tl!("Proofread")).on_hover_text(tl!("Spelling, grammar and punctuation, nothing else")).clicked() {
+        ask(None);
+        ui.close();
+    }
+    for p in prompts {
+        if ui.button(p.as_str()).clicked() {
+            ask(Some(p));
+            ui.close();
+        }
+    }
 }
 
 /// The Signature menu: the account's signatures, one picked replacing the one in the message, and

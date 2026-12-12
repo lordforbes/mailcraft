@@ -2515,3 +2515,41 @@ count	occurrences	повторений
 	{n} items	Элементов: {n}
 	{n} unread	Непрочитанных: {n}
 	{n} selected	Выбрано: {n}
+# The assistant (File › Options › AI).
+	A key is kept in the system keychain. Type another to change it.	Ключ хранится в связке ключей системы. Введите другой, чтобы заменить его.
+	A message here tries to give instructions to an AI. Check anything it asks for before acting on it.	Одно из писем здесь пытается давать указания ИИ. Проверьте всё, о чём оно просит, прежде чем действовать.
+	A reply you could send	Ответ, который можно отправить
+	AI	ИИ
+	Add prompt	Добавить запрос
+	As the server names it, such as llama3.2	Как его называет сервер, например llama3.2
+	Ask AI	Спросить ИИ
+	Asking the AI server…	Запрос к серверу ИИ…
+	Delete prompt	Удалить запрос
+	Each has a name for the menus and what it asks for, such as Shorter: Make it shorter, keeping what matters. They're in the writing tools and in Ask AI.	У каждого есть имя для меню и текст запроса, например «Короче: Сделай короче, сохранив главное». Они есть в инструментах письма и в «Спросить ИИ».
+	Explain	Объяснить
+	Forget the key	Забыть ключ
+	Forget the server, its model and its key	Забыть сервер, его модель и ключ
+	Key	Ключ
+	Model	Модель
+	Only for a server that asks for one. It's kept in the system keychain.	Только для сервера, который его требует. Хранится в связке ключей системы.
+	Pick a reply to start from	Выберите ответ, с которого начать
+	Proofread	Проверить текст
+	Reply with this	Ответить этим
+	Server address	Адрес сервера
+	Spelling, grammar and punctuation, nothing else	Орфография, грамматика и пунктуация, ничего больше
+	Such as http://localhost:11434 for Ollama, or http://localhost:1234/v1 for LM Studio	Например, http://localhost:11434 для Ollama или http://localhost:1234/v1 для LM Studio
+	Suggest replies	Предложить ответы
+	Summarize conversation	Кратко изложить переписку
+	Summarize conversations, suggest replies, explain text and help with what you write, with an AI server you set up. Any server with the OpenAI chat API works, such as Ollama or LM Studio on this computer, or a hosted one with its key. Nothing is sent until you use one of these, and the server gets only what you use it on.	Краткое изложение переписки, варианты ответов, объяснение текста и помощь в написании с помощью сервера ИИ, который вы настроите. Подойдёт любой сервер с API чата OpenAI, например Ollama или LM Studio на этом компьютере или размещённый сервер со своим ключом. Ничего не отправляется, пока вы не воспользуетесь одной из этих функций, и сервер получает только то, к чему вы её применяете.
+	Summarized from the newest messages: {count} older ones left out.	Изложено по самым новым письмам: более старые ({count}) пропущены.
+	The AI server couldn't answer: {error}	Сервер ИИ не смог ответить: {error}
+	The AI server is working on your text…	Сервер ИИ работает над вашим текстом…
+	The AI server suggested no replies.	Сервер ИИ не предложил ответов.
+	The summary has these, and the messages don't. Don't trust them:	В изложении есть это, а в письмах нет. Не доверяйте этому:
+	The writing tools couldn't change your text: {error}	Инструменты письма не смогли изменить ваш текст: {error}
+	What it asks for	Текст запроса
+	What to do next	Что сделать дальше
+	Writing tools	Инструменты письма
+	Written by AI	Написано ИИ
+	Your prompts	Ваши запросы
+	the text changed while the AI server worked on it, so it was left as it is	текст изменился, пока сервер ИИ работал над ним, поэтому он оставлен как был

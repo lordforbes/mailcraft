@@ -93,7 +93,9 @@ impl Session {
         let key = self.ai_key(key)?;
         let mails = self.ai_conversation(&key)?;
         let (chat, left_out) = ai::summary_request(&server, &mails);
-        Ok(self.ai_send(server, chat, AiTask::Summary { key, mails, left_out }))
+        let t = self.ai_send(server, chat, AiTask::Summary { key: key.clone(), mails, left_out });
+        self.ai.panel = Some((key, t));
+        Ok(t)
     }
 
     /// Suggest replies to the conversation of `key` (default: the message shown).
@@ -102,27 +104,102 @@ impl Session {
         let key = self.ai_key(key)?;
         let mails = self.ai_conversation(&key)?;
         let chat = ai::replies_request(&server, &mails);
-        Ok(self.ai_send(server, chat, AiTask::Replies { key }))
+        let t = self.ai_send(server, chat, AiTask::Replies { key: key.clone() });
+        self.ai.panel = Some((key, t));
+        Ok(t)
     }
 
-    /// Explain text the person picked, or run one of their prompts on it.
-    pub fn ai_ask(&mut self, text: &str, prompt: Option<&str>) -> Result<u64, CmdError> {
+    /// Explain text the person picked, or run one of their prompts on it; the answer shown over
+    /// the message `key` it was picked in, if any.
+    pub fn ai_ask(&mut self, text: &str, prompt: Option<&str>, key: Option<MessageKey>) -> Result<u64, CmdError> {
         let server = self.ai_server()?;
         if text.trim().is_empty() {
             return Err(CmdError::Params("select some text first".into()));
         }
         let chat = ai::ask_request(&server, text, prompt);
-        Ok(self.ai_send(server, chat, AiTask::Ask))
+        let t = self.ai_send(server, chat, AiTask::Ask);
+        if let Some(key) = key {
+            self.ai.panel = Some((key, t));
+        }
+        Ok(t)
     }
 
-    /// Proofread the person's text, or run one of their prompts on it.
-    pub fn ai_write(&mut self, text: &str, how: Writing) -> Result<u64, CmdError> {
+    /// The request shown over the message `key` in the reading pane, with its ticket.
+    pub fn ai_panel(&self, key: &MessageKey) -> Option<(u64, &AiAsk)> {
+        let (k, t) = self.ai.panel.as_ref()?;
+        (k == key).then(|| self.ai.asks.get(t).map(|a| (*t, a))).flatten()
+    }
+
+    /// Close the assistant's panel over the message.
+    pub fn ai_close_panel(&mut self) {
+        self.ai.panel = None;
+    }
+
+    /// Reply to the message shown with `text` (a summary's proposed reply, or a suggested one)
+    /// to edit: written over the quoted message, as the person's own words.
+    pub fn ai_reply_with(&mut self, text: &str) -> crate::CmdResult {
+        let text = text.trim();
+        if text.is_empty() {
+            return Err(CmdError::Params("there's no reply to start from".into()));
+        }
+        let r = self.reply_compose(mailcraft_mime::ReplyMode::Reply)?;
+        let c = self.compose.as_mut().ok_or_else(|| CmdError::Failed("the reply couldn't be opened".into()))?;
+        let words = format!("{text}\n");
+        let styles = mailcraft_mime::rich::Styles::plain(&words);
+        c.styles.fit(&c.body);
+        mailcraft_mime::rich::splice(&mut c.body, &mut c.styles, 0..0, &words, &styles);
+        Ok(r)
+    }
+
+    /// Proofread the person's text, or run one of their prompts on it: `into` the message being
+    /// written it's from and the character it starts at, for the answer to go back there.
+    pub fn ai_write(&mut self, text: &str, how: Writing, into: Option<(u64, usize)>) -> Result<u64, CmdError> {
         let server = self.ai_server()?;
         if text.trim().is_empty() {
             return Err(CmdError::Params("there's no text to work on".into()));
         }
         let chat = ai::writing_request(&server, text, how);
-        Ok(self.ai_send(server, chat, AiTask::Write { text: text.to_string() }))
+        Ok(self.ai_send(server, chat, AiTask::Write { text: text.to_string(), into }))
+    }
+
+    /// The writing tools' newest request for message `compose` still to show (being answered,
+    /// or failed), with its ticket.
+    pub fn ai_writing(&self, compose: u64) -> Option<(u64, &AiOutcome)> {
+        self.ai
+            .asks
+            .iter()
+            .rev()
+            .find(|(_, a)| {
+                matches!(a.task, AiTask::Write { into: Some((id, _)), .. } if id == compose)
+                    && matches!(a.outcome, AiOutcome::Asking | AiOutcome::Failed { .. })
+            })
+            .map(|(t, a)| (*t, &a.outcome))
+    }
+
+    /// A rewrite for message `compose` that's come, taken to be made: where its text starts in
+    /// the message (a character), the text that was sent, and the word changes.
+    pub fn ai_take_rewrite(&mut self, compose: u64) -> Option<(usize, String, Vec<mailcraft_model::ai::WordEdit>)> {
+        let ticket = self.ai.asks.iter().find_map(|(t, a)| match (&a.task, &a.outcome) {
+            (AiTask::Write { into: Some((id, _)), .. }, AiOutcome::Rewritten { .. }) if *id == compose => Some(*t),
+            _ => None,
+        })?;
+        let ask = self.ai.asks.remove(&ticket)?;
+        match (ask.task, ask.outcome) {
+            (AiTask::Write { text, into: Some((_, at)) }, AiOutcome::Rewritten { edits, .. }) => Some((at, text, edits)),
+            _ => None,
+        }
+    }
+
+    /// A rewrite that couldn't be made (the text changed meanwhile): said, in place of it.
+    pub fn ai_rewrite_failed(&mut self, compose: u64, error: &str) {
+        self.ai.next = self.ai.next.saturating_add(1);
+        let task = AiTask::Write { text: String::new(), into: Some((compose, 0)) };
+        self.ai.asks.insert(self.ai.next, AiAsk { task, outcome: AiOutcome::Failed { error: error.to_string() } });
+    }
+
+    /// Forget a request (its failure seen).
+    pub fn ai_dismiss(&mut self, ticket: u64) {
+        self.ai.asks.remove(&ticket);
     }
 
     /// What came of a request, if it's one of those kept.
@@ -138,7 +215,7 @@ impl Session {
             (Some(t), AiTask::Summary { mails, left_out, .. }) => AiOutcome::Summary { summary: ai::read_summary(&t, mails, *left_out) },
             (Some(t), AiTask::Replies { .. }) => AiOutcome::Replies { replies: ai::read_replies(&t) },
             (Some(t), AiTask::Ask) => AiOutcome::Answer { text: ai::plain(&t) },
-            (Some(t), AiTask::Write { text }) => {
+            (Some(t), AiTask::Write { text, .. }) => {
                 let new = rewritten(&t);
                 AiOutcome::Rewritten { edits: ai::word_edits(text, &new), text: new }
             }

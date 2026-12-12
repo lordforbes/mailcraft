@@ -17,8 +17,9 @@ pub enum AiTask {
     Replies { key: MessageKey },
     /// Selected text explained, or a prompt run on it.
     Ask,
-    /// The person's text proofread or rewritten: `text` is what was sent.
-    Write { text: String },
+    /// The person's text proofread or rewritten: `text` is what was sent, and `into` the message
+    /// being written it's from (its id) and where in its text it starts (a character).
+    Write { text: String, into: Option<(u64, usize)> },
 }
 
 /// What came of a request.
@@ -68,4 +69,6 @@ pub struct AiAsk {
 pub struct AiState {
     pub(crate) next: u64,
     pub asks: BTreeMap<u64, AiAsk>,
+    /// The request shown in the reading pane over a message: the message, and its ticket.
+    pub panel: Option<(MessageKey, u64)>,
 }

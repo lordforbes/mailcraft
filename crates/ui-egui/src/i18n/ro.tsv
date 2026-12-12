@@ -2501,3 +2501,41 @@ count	occurrences	apariții
 	{n} items	Elemente: {n}
 	{n} unread	Necitite: {n}
 	{n} selected	Selectate: {n}
+# The assistant (File › Options › AI).
+	A key is kept in the system keychain. Type another to change it.	O cheie este păstrată în portcheiul sistemului. Tastați alta pentru a o schimba.
+	A message here tries to give instructions to an AI. Check anything it asks for before acting on it.	Un mesaj de aici încearcă să dea instrucțiuni unei IA. Verificați tot ce cere înainte de a acționa.
+	A reply you could send	Un răspuns pe care l-ați putea trimite
+	AI	IA
+	Add prompt	Adaugă o solicitare
+	As the server names it, such as llama3.2	Așa cum îl numește serverul, de exemplu llama3.2
+	Ask AI	Întreabă IA
+	Asking the AI server…	Se întreabă serverul IA…
+	Delete prompt	Șterge solicitarea
+	Each has a name for the menus and what it asks for, such as Shorter: Make it shorter, keeping what matters. They're in the writing tools and in Ask AI.	Fiecare are un nume pentru meniuri și ce cere, de exemplu Mai scurt: Scurtează textul, păstrând ce contează. Apar în instrumentele de scriere și în Întreabă IA.
+	Explain	Explică
+	Forget the key	Uită cheia
+	Forget the server, its model and its key	Uită serverul, modelul și cheia
+	Key	Cheie
+	Model	Model
+	Only for a server that asks for one. It's kept in the system keychain.	Doar pentru un server care cere una. Este păstrată în portcheiul sistemului.
+	Pick a reply to start from	Alegeți un răspuns de la care să porniți
+	Proofread	Corectură
+	Reply with this	Răspunde cu acesta
+	Server address	Adresa serverului
+	Spelling, grammar and punctuation, nothing else	Ortografie, gramatică și punctuație, nimic altceva
+	Such as http://localhost:11434 for Ollama, or http://localhost:1234/v1 for LM Studio	De exemplu http://localhost:11434 pentru Ollama sau http://localhost:1234/v1 pentru LM Studio
+	Suggest replies	Sugerează răspunsuri
+	Summarize conversation	Rezumă conversația
+	Summarize conversations, suggest replies, explain text and help with what you write, with an AI server you set up. Any server with the OpenAI chat API works, such as Ollama or LM Studio on this computer, or a hosted one with its key. Nothing is sent until you use one of these, and the server gets only what you use it on.	Rezumați conversații, primiți sugestii de răspuns, explicații pentru texte și ajutor la scris, cu un server IA configurat de dvs. Funcționează orice server cu API-ul de chat OpenAI, cum ar fi Ollama sau LM Studio pe acest computer, sau unul găzduit, cu cheia lui. Nu se trimite nimic până nu folosiți una dintre aceste funcții, iar serverul primește doar ce folosiți cu ea.
+	Summarized from the newest messages: {count} older ones left out.	Rezumat din cele mai noi mesaje: {count} mai vechi au fost omise.
+	The AI server couldn't answer: {error}	Serverul IA nu a putut răspunde: {error}
+	The AI server is working on your text…	Serverul IA lucrează la textul dvs.…
+	The AI server suggested no replies.	Serverul IA nu a sugerat răspunsuri.
+	The summary has these, and the messages don't. Don't trust them:	Rezumatul conține acestea, iar mesajele nu. Nu aveți încredere în ele:
+	The writing tools couldn't change your text: {error}	Instrumentele de scriere nu au putut modifica textul: {error}
+	What it asks for	Ce cere
+	What to do next	Ce aveți de făcut mai departe
+	Writing tools	Instrumente de scriere
+	Written by AI	Scris de IA
+	Your prompts	Solicitările dvs.
+	the text changed while the AI server worked on it, so it was left as it is	textul s-a schimbat în timp ce serverul IA lucra la el, așa că a rămas neschimbat

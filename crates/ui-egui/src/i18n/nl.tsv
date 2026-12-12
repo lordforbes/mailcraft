@@ -2497,3 +2497,41 @@ count	occurrences	keer
 	{n} items	{n} items
 	{n} unread	{n} ongelezen
 	{n} selected	{n} geselecteerd
+# The assistant (File › Options › AI).
+	A key is kept in the system keychain. Type another to change it.	Er is een sleutel bewaard in de sleutelhanger van het systeem. Typ een andere om hem te wijzigen.
+	A message here tries to give instructions to an AI. Check anything it asks for before acting on it.	Een bericht hier probeert een AI instructies te geven. Controleer alles wat het vraagt voordat je ernaar handelt.
+	A reply you could send	Een antwoord dat je zou kunnen sturen
+	AI	AI
+	Add prompt	Prompt toevoegen
+	As the server names it, such as llama3.2	Zoals de server het noemt, bijvoorbeeld llama3.2
+	Ask AI	AI vragen
+	Asking the AI server…	De AI-server wordt gevraagd…
+	Delete prompt	Prompt verwijderen
+	Each has a name for the menus and what it asks for, such as Shorter: Make it shorter, keeping what matters. They're in the writing tools and in Ask AI.	Elk heeft een naam voor de menu's en wat het vraagt, bijvoorbeeld Korter: Maak het korter en houd wat ertoe doet. Ze staan in de schrijfhulpmiddelen en onder AI vragen.
+	Explain	Uitleggen
+	Forget the key	Sleutel vergeten
+	Forget the server, its model and its key	Server, model en sleutel vergeten
+	Key	Sleutel
+	Model	Model
+	Only for a server that asks for one. It's kept in the system keychain.	Alleen voor een server die erom vraagt. Hij wordt bewaard in de sleutelhanger van het systeem.
+	Pick a reply to start from	Kies een antwoord om mee te beginnen
+	Proofread	Nakijken
+	Reply with this	Hiermee antwoorden
+	Server address	Serveradres
+	Spelling, grammar and punctuation, nothing else	Spelling, grammatica en interpunctie, verder niets
+	Such as http://localhost:11434 for Ollama, or http://localhost:1234/v1 for LM Studio	Bijvoorbeeld http://localhost:11434 voor Ollama, of http://localhost:1234/v1 voor LM Studio
+	Suggest replies	Antwoorden voorstellen
+	Summarize conversation	Gesprek samenvatten
+	Summarize conversations, suggest replies, explain text and help with what you write, with an AI server you set up. Any server with the OpenAI chat API works, such as Ollama or LM Studio on this computer, or a hosted one with its key. Nothing is sent until you use one of these, and the server gets only what you use it on.	Vat gesprekken samen, krijg voorgestelde antwoorden, laat tekst uitleggen en krijg hulp bij het schrijven, met een AI-server die je zelf instelt. Elke server met de chat-API van OpenAI werkt, zoals Ollama of LM Studio op deze computer, of een gehoste met zijn sleutel. Er wordt niets verstuurd totdat je een van deze functies gebruikt, en de server krijgt alleen waar je hem voor gebruikt.
+	Summarized from the newest messages: {count} older ones left out.	Samengevat uit de nieuwste berichten: {count} oudere weggelaten.
+	The AI server couldn't answer: {error}	De AI-server kon niet antwoorden: {error}
+	The AI server is working on your text…	De AI-server werkt aan je tekst…
+	The AI server suggested no replies.	De AI-server heeft geen antwoorden voorgesteld.
+	The summary has these, and the messages don't. Don't trust them:	De samenvatting bevat dit, de berichten niet. Vertrouw het niet:
+	The writing tools couldn't change your text: {error}	De schrijfhulpmiddelen konden je tekst niet wijzigen: {error}
+	What it asks for	Wat het vraagt
+	What to do next	Wat je nu moet doen
+	Writing tools	Schrijfhulpmiddelen
+	Written by AI	Geschreven door AI
+	Your prompts	Je prompts
+	the text changed while the AI server worked on it, so it was left as it is	de tekst is gewijzigd terwijl de AI-server eraan werkte, dus hij is gelaten zoals hij was

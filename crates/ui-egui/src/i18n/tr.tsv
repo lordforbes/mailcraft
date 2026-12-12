@@ -2502,3 +2502,41 @@ count	occurrences	kez
 	{n} items	{n} öğe
 	{n} unread	{n} okunmamış
 	{n} selected	{n} seçili
+# The assistant (File › Options › AI).
+	A key is kept in the system keychain. Type another to change it.	Sistem anahtar zincirinde bir anahtar saklanıyor. Değiştirmek için başka bir anahtar yazın.
+	A message here tries to give instructions to an AI. Check anything it asks for before acting on it.	Buradaki bir ileti bir yapay zekâya talimat vermeye çalışıyor. Harekete geçmeden önce istediği her şeyi kontrol edin.
+	A reply you could send	Gönderebileceğiniz bir yanıt
+	AI	Yapay zekâ
+	Add prompt	İstem ekle
+	As the server names it, such as llama3.2	Sunucunun verdiği adla, örneğin llama3.2
+	Ask AI	Yapay zekâya sor
+	Asking the AI server…	Yapay zekâ sunucusuna soruluyor…
+	Delete prompt	İstemi sil
+	Each has a name for the menus and what it asks for, such as Shorter: Make it shorter, keeping what matters. They're in the writing tools and in Ask AI.	Her birinin menülerde görünen bir adı ve ne istediği vardır; örneğin Daha kısa: Önemli olanı koruyarak kısalt. Yazma araçlarında ve Yapay zekâya sor menüsünde yer alırlar.
+	Explain	Açıkla
+	Forget the key	Anahtarı unut
+	Forget the server, its model and its key	Sunucuyu, modelini ve anahtarını unut
+	Key	Anahtar
+	Model	Model
+	Only for a server that asks for one. It's kept in the system keychain.	Yalnızca anahtar isteyen bir sunucu için. Sistem anahtar zincirinde saklanır.
+	Pick a reply to start from	Başlangıç için bir yanıt seçin
+	Proofread	Yazım denetimi
+	Reply with this	Bununla yanıtla
+	Server address	Sunucu adresi
+	Spelling, grammar and punctuation, nothing else	Yazım, dil bilgisi ve noktalama, başka bir şey değil
+	Such as http://localhost:11434 for Ollama, or http://localhost:1234/v1 for LM Studio	Örneğin Ollama için http://localhost:11434 veya LM Studio için http://localhost:1234/v1
+	Suggest replies	Yanıt öner
+	Summarize conversation	Konuşmayı özetle
+	Summarize conversations, suggest replies, explain text and help with what you write, with an AI server you set up. Any server with the OpenAI chat API works, such as Ollama or LM Studio on this computer, or a hosted one with its key. Nothing is sent until you use one of these, and the server gets only what you use it on.	Ayarladığınız bir yapay zekâ sunucusuyla konuşmaları özetleyin, yanıt önerileri alın, metinleri açıklatın ve yazarken yardım alın. OpenAI sohbet API'sine sahip her sunucu çalışır; örneğin bu bilgisayardaki Ollama veya LM Studio ya da anahtarıyla barındırılan bir sunucu. Bu özelliklerden birini kullanana kadar hiçbir şey gönderilmez ve sunucu yalnızca özelliği kullandığınız içeriği alır.
+	Summarized from the newest messages: {count} older ones left out.	En yeni iletilerden özetlendi: daha eski {count} ileti dışarıda bırakıldı.
+	The AI server couldn't answer: {error}	Yapay zekâ sunucusu yanıt veremedi: {error}
+	The AI server is working on your text…	Yapay zekâ sunucusu metniniz üzerinde çalışıyor…
+	The AI server suggested no replies.	Yapay zekâ sunucusu yanıt önermedi.
+	The summary has these, and the messages don't. Don't trust them:	Özette iletilerde olmayan şunlar var. Bunlara güvenmeyin:
+	The writing tools couldn't change your text: {error}	Yazma araçları metninizi değiştiremedi: {error}
+	What it asks for	Ne istediği
+	What to do next	Sırada ne yapılacak
+	Writing tools	Yazma araçları
+	Written by AI	Yapay zekâ tarafından yazıldı
+	Your prompts	İstemleriniz
+	the text changed while the AI server worked on it, so it was left as it is	yapay zekâ sunucusu üzerinde çalışırken metin değişti, bu yüzden olduğu gibi bırakıldı

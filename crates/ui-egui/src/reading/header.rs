@@ -418,6 +418,18 @@ fn message_actions(s: &Session, st: &UiState, ui: &mut Ui, o: &Open<'_>, acts: &
             acts.push(Action::SaveMessage);
             ui.close();
         }
+        // The assistant (File › Options › AI), once a server is set up.
+        if s.prefs.ai.server().is_set() {
+            ui.separator();
+            if ui.button(tl!("Summarize conversation")).clicked() {
+                acts.push(Action::Run("ai.summarize", json!({"key": r.key.to_id()})));
+                ui.close();
+            }
+            if ui.button(tl!("Suggest replies")).clicked() {
+                acts.push(Action::Run("ai.suggestReplies", json!({"key": r.key.to_id()})));
+                ui.close();
+            }
+        }
         ui.separator();
         if ui.button(tl!("Reply with meeting")).clicked() {
             acts.push(Action::Dialog(crate::Dialog::meeting_from(s, p)));

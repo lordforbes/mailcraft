@@ -132,6 +132,10 @@ struct Form {
     /// The groups among its recipients, as its account's server said, and how many people are in
     /// each (issue #321): their addresses in lower case.
     groups: std::collections::HashMap<String, usize>,
+    /// The names of the person's prompts while the assistant is set up (the writing tools).
+    ai_prompts: Option<Vec<String>>,
+    /// The writing tools' request for the message, being answered or failed, with its ticket.
+    ai_status: Option<(u64, mailcraft_engine::AiOutcome)>,
 }
 
 /// What the form needs from the session (computed before the form borrows the message).
@@ -158,7 +162,25 @@ fn form(s: &mut Session, st: &mut UiState, in_window: bool) -> Form {
         .unwrap_or_default();
     let groups = s.recipient_group_sizes();
     let templates = s.templates();
-    Form { in_window, accounts, suggestions, clock, can_delay, has_cert, has_pgp, blocked, blocked_text, reach, signatures, templates, groups }
+    let ai_prompts = s.prefs.ai.server().is_set().then(|| s.prefs.ai.prompts.iter().map(|p| p.name.clone()).collect());
+    let ai_status = s.compose.as_ref().and_then(|c| s.ai_writing(c.id)).map(|(t, o)| (t, o.clone()));
+    Form {
+        in_window,
+        accounts,
+        suggestions,
+        clock,
+        can_delay,
+        has_cert,
+        has_pgp,
+        blocked,
+        blocked_text,
+        reach,
+        signatures,
+        templates,
+        groups,
+        ai_prompts,
+        ai_status,
+    }
 }
 
 /// The message being written, in a window of its own. Whether Esc was pressed to close it
@@ -224,6 +246,12 @@ pub(super) fn compose(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut
     let page_ink = light_page.then(|| theme::Tokens::light().text);
     ed.page_ink = page_ink;
     let c = &mut taken;
+    // The writing tools' changes, come from the AI server: made in the text, one step to undo.
+    if let Some((at, original, edits)) = s.ai_take_rewrite(c.id)
+        && !rich_edit::apply_word_edits(ui.ctx(), &mut ed, c, at, &original, &edits)
+    {
+        s.ai_rewrite_failed(c.id, tl!("the text changed while the AI server worked on it, so it was left as it is"));
+    }
     let mut quote_eds = std::mem::take(&mut st.quote_editors);
     // The block of the quoted original with the cursor, while there is one: the ribbon works on it.
     let quote_cell = st.quote_focus.filter(|(id, _)| *id == c.id && c.quote.is_some()).map(|(_, n)| n);
@@ -247,13 +275,14 @@ pub(super) fn compose(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut
                 let on_quote = quote_cell.and_then(|n| {
                     super::quote::with_cell(c, &mut quote_eds, n, |c, ed| {
                         ed.page_ink = page_ink;
-                        rich_edit::ribbon(ui, &t, ed, c, (&f.signatures, &f.templates), &f.clock, acts)
+                        rich_edit::ribbon(ui, &t, ed, c, (&f.signatures, &f.templates, f.ai_prompts.as_deref()), &f.clock, acts)
                     })
                 });
                 if on_quote.is_none() {
-                    rich_edit::ribbon(ui, &t, &mut ed, c, (&f.signatures, &f.templates), &f.clock, acts);
+                    rich_edit::ribbon(ui, &t, &mut ed, c, (&f.signatures, &f.templates, f.ai_prompts.as_deref()), &f.clock, acts);
                 }
             });
+            writing_status(ui, &t, &f, acts);
             ui.add_space(4.0);
             options::options_row(ui, &t, c, &f, acts);
             if let Some(b) = f.blocked {
@@ -353,6 +382,26 @@ fn compose_body(
     }
     // The original, as it came, under the text: changed where it stands.
     super::quote::show(s, st, ui, c, quote_eds, acts);
+}
+
+/// The writing tools at work on the message, or why they couldn't change it.
+fn writing_status(ui: &mut Ui, t: &Tokens, f: &Form, acts: &mut Vec<Action>) {
+    let Some((ticket, outcome)) = &f.ai_status else { return };
+    ui.add_space(4.0);
+    ui.horizontal(|ui| match outcome {
+        mailcraft_engine::AiOutcome::Failed { error } => {
+            let (r, _) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::hover());
+            icons::paint(ui.painter(), r, Icon::Warning, t.warn);
+            ui.label(tf!("The writing tools couldn't change your text: {error}", error = error));
+            if widgets::tiny_icon_button(ui, Icon::Close, tl!("Close"), t).clicked() {
+                acts.push(Action::Run("ai.dismiss", json!({"ticket": ticket})));
+            }
+        }
+        _ => {
+            ui.spinner();
+            ui.label(RichText::new(tl!("The AI server is working on your text…")).color(t.dim));
+        }
+    });
 }
 
 /// The other messages being written, each a click away.

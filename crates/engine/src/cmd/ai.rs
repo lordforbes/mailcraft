@@ -37,15 +37,29 @@ pub(super) fn commands() -> Vec<CommandSpec> {
             .params(r#"{"key"?: string (a message of the conversation; the one shown when left out)}"#),
         CommandSpec::new("ai.ask", "Ask AI", "Reading pane › AI", |s, v| {
             let prompt = prompt_named(s, p::str(v, "prompt"))?;
-            ticket(s.ai_ask(p::req_str(v, "text")?, prompt.as_deref()))
+            ticket(s.ai_ask(p::req_str(v, "text")?, prompt.as_deref(), parse_key(v)))
         })
-        .params(r#"{"text": string (the text selected), "prompt"?: string (the name of one of your prompts; explained when left out)}"#),
+        .params(r#"{"text": string (the text selected), "prompt"?: string (the name of one of your prompts; explained when left out), "key"?: string (the message it was selected in: the answer is shown over it)}"#),
+        CommandSpec::new("ai.replyWith", "Reply with this", "Reading pane › AI", |s, v| s.ai_reply_with(p::req_str(v, "text")?))
+            .params(r#"{"text": string (the reply to start from, to edit)}"#),
+        CommandSpec::new("ai.closePanel", "Close", "Reading pane › AI", |s, _| {
+            s.ai_close_panel();
+            Ok(json!({}))
+        }),
         CommandSpec::new("ai.write", "Writing tools", "Message › AI", |s, v| {
             let prompt = prompt_named(s, p::str(v, "prompt"))?;
             let how = prompt.as_deref().map_or(Writing::Proofread, Writing::Prompt);
-            ticket(s.ai_write(p::req_str(v, "text")?, how))
+            let into = p::u64(v, "compose").map(|id| (id, p::u64(v, "at").and_then(|n| usize::try_from(n).ok()).unwrap_or(0)));
+            ticket(s.ai_write(p::req_str(v, "text")?, how, into))
         })
-        .params(r#"{"text": string (what's being written, or the part selected), "prompt"?: string (the name of one of your prompts; proofread when left out)}"#),
+        .params(
+            r#"{"text": string (what's being written, or the part selected), "prompt"?: string (the name of one of your prompts; proofread when left out), "compose"?: number (the message being written it's from: the changes go back into it), "at"?: number (the character of its text it starts at)}"#,
+        ),
+        CommandSpec::new("ai.dismiss", "Close", "Message › AI", |s, v| {
+            s.ai_dismiss(p::u64(v, "ticket").ok_or_else(|| CmdError::Params("say which request (its ticket)".into()))?);
+            Ok(json!({}))
+        })
+        .params(r#"{"ticket": number}"#),
         CommandSpec::new("ai.result", "AI result", "Reading pane › AI", |s, v| {
             let t = p::u64(v, "ticket").ok_or_else(|| CmdError::Params("say which request (its ticket)".into()))?;
             let outcome = s.ai_outcome(t).ok_or_else(|| CmdError::Params("no such request (it may have been forgotten)".into()))?;

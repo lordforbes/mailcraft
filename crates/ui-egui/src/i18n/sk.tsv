@@ -2516,3 +2516,41 @@ count	occurrences	opakovaní
 	{n} items	Položky: {n}
 	{n} unread	Neprečítané: {n}
 	{n} selected	Vybrané: {n}
+# The assistant (File › Options › AI).
+	A key is kept in the system keychain. Type another to change it.	V kľúčenke systému je uložený kľúč. Ak ho chcete zmeniť, zadajte iný.
+	A message here tries to give instructions to an AI. Check anything it asks for before acting on it.	Jedna zo správ sa tu pokúša dávať pokyny umelej inteligencii. Skôr ako niečo urobíte, overte si, čo žiada.
+	A reply you could send	Odpoveď, ktorú môžete poslať
+	AI	AI
+	Add prompt	Pridať výzvu
+	As the server names it, such as llama3.2	Ako ho nazýva server, napríklad llama3.2
+	Ask AI	Opýtať sa AI
+	Asking the AI server…	Pýtam sa servera AI…
+	Delete prompt	Odstrániť výzvu
+	Each has a name for the menus and what it asks for, such as Shorter: Make it shorter, keeping what matters. They're in the writing tools and in Ask AI.	Každá má názov pre ponuky a to, o čo žiada, napríklad Kratšie: Skráť to a zachovaj podstatné. Nájdete ich v nástrojoch na písanie a v ponuke Opýtať sa AI.
+	Explain	Vysvetliť
+	Forget the key	Zabudnúť kľúč
+	Forget the server, its model and its key	Zabudnúť server, jeho model a kľúč
+	Key	Kľúč
+	Model	Model
+	Only for a server that asks for one. It's kept in the system keychain.	Len pre server, ktorý ho vyžaduje. Ukladá sa do kľúčenky systému.
+	Pick a reply to start from	Vyberte odpoveď, z ktorej chcete vyjsť
+	Proofread	Korektúra
+	Reply with this	Odpovedať týmto
+	Server address	Adresa servera
+	Spelling, grammar and punctuation, nothing else	Pravopis, gramatika a interpunkcia, nič iné
+	Such as http://localhost:11434 for Ollama, or http://localhost:1234/v1 for LM Studio	Napríklad http://localhost:11434 pre Ollama alebo http://localhost:1234/v1 pre LM Studio
+	Suggest replies	Navrhnúť odpovede
+	Summarize conversation	Zhrnúť konverzáciu
+	Summarize conversations, suggest replies, explain text and help with what you write, with an AI server you set up. Any server with the OpenAI chat API works, such as Ollama or LM Studio on this computer, or a hosted one with its key. Nothing is sent until you use one of these, and the server gets only what you use it on.	Zhrňte konverzácie, nechajte si navrhnúť odpovede, vysvetliť text a pomôcť s písaním pomocou servera AI, ktorý si nastavíte. Funguje každý server s rozhraním chatu OpenAI, napríklad Ollama alebo LM Studio na tomto počítači, alebo hostovaný server s kľúčom. Nič sa neodošle, kým niektorú z týchto funkcií nepoužijete, a server dostane len to, na čo ju použijete.
+	Summarized from the newest messages: {count} older ones left out.	Zhrnuté z najnovších správ: vynechaných starších správ: {count}.
+	The AI server couldn't answer: {error}	Server AI nemohol odpovedať: {error}
+	The AI server is working on your text…	Server AI pracuje na vašom texte…
+	The AI server suggested no replies.	Server AI nenavrhol žiadne odpovede.
+	The summary has these, and the messages don't. Don't trust them:	Zhrnutie obsahuje toto, správy nie. Nedôverujte tomu:
+	The writing tools couldn't change your text: {error}	Nástroje na písanie nemohli zmeniť váš text: {error}
+	What it asks for	O čo žiada
+	What to do next	Čo urobiť ďalej
+	Writing tools	Nástroje na písanie
+	Written by AI	Napísala AI
+	Your prompts	Vaše výzvy
+	the text changed while the AI server worked on it, so it was left as it is	text sa zmenil, kým na ňom server AI pracoval, preto zostal nezmenený

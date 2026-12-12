@@ -2507,3 +2507,41 @@ count	occurrences	次
 	{n} items	{n} 个项目
 	{n} unread	{n} 封未读
 	{n} selected	已选择 {n} 项
+# The assistant (File › Options › AI).
+	A key is kept in the system keychain. Type another to change it.	已有密钥保存在系统钥匙串中。输入新的密钥即可更改。
+	A message here tries to give instructions to an AI. Check anything it asks for before acting on it.	这里的一封邮件试图向 AI 下达指令。在采取行动前，请先核实它要求的任何内容。
+	A reply you could send	可以发送的回复
+	AI	AI
+	Add prompt	添加提示词
+	As the server names it, such as llama3.2	使用服务器上的名称，例如 llama3.2
+	Ask AI	询问 AI
+	Asking the AI server…	正在询问 AI 服务器…
+	Delete prompt	删除提示词
+	Each has a name for the menus and what it asks for, such as Shorter: Make it shorter, keeping what matters. They're in the writing tools and in Ask AI.	每个提示词都有显示在菜单中的名称和具体要求，例如“更短：在保留要点的前提下缩短”。它们会出现在写作工具和“询问 AI”中。
+	Explain	解释
+	Forget the key	忘记密钥
+	Forget the server, its model and its key	忘记服务器、模型和密钥
+	Key	密钥
+	Model	模型
+	Only for a server that asks for one. It's kept in the system keychain.	仅用于需要密钥的服务器。密钥保存在系统钥匙串中。
+	Pick a reply to start from	选择一条回复作为开头
+	Proofread	校对
+	Reply with this	用此回复
+	Server address	服务器地址
+	Spelling, grammar and punctuation, nothing else	仅拼写、语法和标点
+	Such as http://localhost:11434 for Ollama, or http://localhost:1234/v1 for LM Studio	例如 Ollama 为 http://localhost:11434，LM Studio 为 http://localhost:1234/v1
+	Suggest replies	建议回复
+	Summarize conversation	总结会话
+	Summarize conversations, suggest replies, explain text and help with what you write, with an AI server you set up. Any server with the OpenAI chat API works, such as Ollama or LM Studio on this computer, or a hosted one with its key. Nothing is sent until you use one of these, and the server gets only what you use it on.	借助你设置的 AI 服务器总结会话、建议回复、解释文本并帮助写作。任何支持 OpenAI 聊天 API 的服务器都可以，例如本机上的 Ollama 或 LM Studio，或使用密钥的托管服务器。在你使用这些功能之前不会发送任何内容，服务器也只会收到你使用功能的那部分内容。
+	Summarized from the newest messages: {count} older ones left out.	根据最新的邮件总结：省略了 {count} 封较早的邮件。
+	The AI server couldn't answer: {error}	AI 服务器无法回答：{error}
+	The AI server is working on your text…	AI 服务器正在处理你的文本…
+	The AI server suggested no replies.	AI 服务器没有建议回复。
+	The summary has these, and the messages don't. Don't trust them:	总结中包含邮件里没有的以下内容，请勿信任：
+	The writing tools couldn't change your text: {error}	写作工具无法更改你的文本：{error}
+	What it asks for	具体要求
+	What to do next	下一步要做的事
+	Writing tools	写作工具
+	Written by AI	由 AI 撰写
+	Your prompts	你的提示词
+	the text changed while the AI server worked on it, so it was left as it is	在 AI 服务器处理期间文本已更改，因此保持原样

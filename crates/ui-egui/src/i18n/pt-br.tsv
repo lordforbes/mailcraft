@@ -2502,3 +2502,41 @@ count	occurrences	ocorrências
 	{n} items	{n} itens
 	{n} unread	{n} não lidos
 	{n} selected	{n} selecionados
+# The assistant (File › Options › AI).
+	A key is kept in the system keychain. Type another to change it.	Há uma chave guardada nas chaves do sistema. Digite outra para trocá-la.
+	A message here tries to give instructions to an AI. Check anything it asks for before acting on it.	Uma mensagem aqui tenta dar instruções a uma IA. Confira tudo o que ela pede antes de fazer qualquer coisa.
+	A reply you could send	Uma resposta que você poderia enviar
+	AI	IA
+	Add prompt	Adicionar comando
+	As the server names it, such as llama3.2	Como o servidor o chama, por exemplo llama3.2
+	Ask AI	Perguntar à IA
+	Asking the AI server…	Perguntando ao servidor de IA…
+	Delete prompt	Excluir comando
+	Each has a name for the menus and what it asks for, such as Shorter: Make it shorter, keeping what matters. They're in the writing tools and in Ask AI.	Cada um tem um nome para os menus e o que pede, por exemplo Mais curto: Deixe mais curto, mantendo o que importa. Eles aparecem nas ferramentas de escrita e em Perguntar à IA.
+	Explain	Explicar
+	Forget the key	Esquecer a chave
+	Forget the server, its model and its key	Esquecer o servidor, o modelo e a chave
+	Key	Chave
+	Model	Modelo
+	Only for a server that asks for one. It's kept in the system keychain.	Só para um servidor que peça uma. Ela fica guardada nas chaves do sistema.
+	Pick a reply to start from	Escolha uma resposta para começar
+	Proofread	Revisar
+	Reply with this	Responder com isto
+	Server address	Endereço do servidor
+	Spelling, grammar and punctuation, nothing else	Ortografia, gramática e pontuação, nada mais
+	Such as http://localhost:11434 for Ollama, or http://localhost:1234/v1 for LM Studio	Por exemplo http://localhost:11434 para o Ollama, ou http://localhost:1234/v1 para o LM Studio
+	Suggest replies	Sugerir respostas
+	Summarize conversation	Resumir conversa
+	Summarize conversations, suggest replies, explain text and help with what you write, with an AI server you set up. Any server with the OpenAI chat API works, such as Ollama or LM Studio on this computer, or a hosted one with its key. Nothing is sent until you use one of these, and the server gets only what you use it on.	Resuma conversas, receba sugestões de resposta, peça explicações de textos e ajuda para escrever, com um servidor de IA que você configura. Funciona qualquer servidor com a API de chat da OpenAI, como o Ollama ou o LM Studio neste computador, ou um hospedado com a chave dele. Nada é enviado até você usar um desses recursos, e o servidor recebe só aquilo em que você o usa.
+	Summarized from the newest messages: {count} older ones left out.	Resumido a partir das mensagens mais recentes: {count} mais antigas ficaram de fora.
+	The AI server couldn't answer: {error}	O servidor de IA não conseguiu responder: {error}
+	The AI server is working on your text…	O servidor de IA está trabalhando no seu texto…
+	The AI server suggested no replies.	O servidor de IA não sugeriu respostas.
+	The summary has these, and the messages don't. Don't trust them:	O resumo tem isto, e as mensagens não. Não confie:
+	The writing tools couldn't change your text: {error}	As ferramentas de escrita não conseguiram alterar seu texto: {error}
+	What it asks for	O que ele pede
+	What to do next	O que fazer a seguir
+	Writing tools	Ferramentas de escrita
+	Written by AI	Escrito por IA
+	Your prompts	Seus comandos
+	the text changed while the AI server worked on it, so it was left as it is	o texto mudou enquanto o servidor de IA trabalhava nele, então foi deixado como estava

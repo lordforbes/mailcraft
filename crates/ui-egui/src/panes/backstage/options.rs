@@ -6,6 +6,7 @@ use super::*;
 const APP_RGB: [u8; 3] = [theme::APP_COLOR.r(), theme::APP_COLOR.g(), theme::APP_COLOR.b()];
 
 mod agents;
+mod assistant;
 mod calendar;
 mod general;
 mod inbox;
@@ -23,11 +24,13 @@ pub enum Section {
     Calendar,
     DataFiles,
     Safety,
+    Assistant,
     Agents,
 }
 
 impl Section {
-    pub const ALL: [Section; 6] = [Section::General, Section::Mail, Section::Calendar, Section::DataFiles, Section::Safety, Section::Agents];
+    pub const ALL: [Section; 7] =
+        [Section::General, Section::Mail, Section::Calendar, Section::DataFiles, Section::Safety, Section::Assistant, Section::Agents];
 
     pub fn label(self) -> &'static str {
         match self {
@@ -36,6 +39,7 @@ impl Section {
             Section::Calendar => "Calendar",
             Section::DataFiles => "Data files",
             Section::Safety => "Privacy and safety",
+            Section::Assistant => "AI",
             Section::Agents => "AI agents",
         }
     }
@@ -64,6 +68,7 @@ fn cards(section: Section) -> &'static [Card] {
             |s, st, ui, acts| safety::senders(s, &st.tokens, ui, acts),
             |s, st, ui, acts| safety::privacy(s, &st.tokens, ui, acts),
         ],
+        Section::Assistant => &[|s, st, ui, acts| assistant::assistant(s, &st.tokens, ui, acts)],
         Section::Agents => &[|s, st, ui, acts| agents::agents(s, &st.tokens, ui, acts)],
     }
 }

@@ -94,3 +94,21 @@ fn the_writing_tools_change_only_the_words_that_change() {
     s.run("ai.setServer", &json!({"url": "http://localhost:11434", "model": "m", "key": ""})).unwrap();
     assert!(s.take_jobs().iter().any(|j| matches!(j, Job::AiKey { key: None })));
 }
+
+#[test]
+fn the_panel_over_the_message_and_reply_with_this() {
+    let mut s = sample_session("ai-panel");
+    s.run("ai.setServer", &json!({"url": "http://localhost:11434", "model": "m"})).unwrap();
+    let m = s.list.iter().find(|m| s.store.as_ref().unwrap().has_body(&m.key)).unwrap().clone();
+    s.run("list.open", &json!({"key": m.key.to_id()})).unwrap();
+    let t = s.run("ai.summarize", &json!({})).unwrap()["ticket"].as_u64().unwrap();
+    assert_eq!(s.ai_panel(&m.key).map(|(n, _)| n), Some(t), "shown over the message it's about");
+    let picked = s.run("ai.ask", &json!({"text": "words", "key": m.key.to_id()})).unwrap()["ticket"].as_u64().unwrap();
+    assert_eq!(s.ai_panel(&m.key).map(|(n, _)| n), Some(picked), "the newest request is shown");
+    s.run("ai.closePanel", &json!({})).unwrap();
+    assert!(s.ai_panel(&m.key).is_none());
+    s.run("ai.replyWith", &json!({"text": "Thursday works, thanks."})).unwrap();
+    let c = s.compose.as_ref().expect("a reply is being written");
+    assert!(c.body.starts_with("Thursday works, thanks.\n"), "{:?}", c.body.chars().take(60).collect::<String>());
+    assert!(c.subject.to_lowercase().starts_with("re"), "{}", c.subject);
+}

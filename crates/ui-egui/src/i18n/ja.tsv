@@ -2498,3 +2498,41 @@ count	occurrences	回
 	{n} items	{n} 件のアイテム
 	{n} unread	未読 {n} 件
 	{n} selected	{n} 件を選択
+# The assistant (File › Options › AI).
+	A key is kept in the system keychain. Type another to change it.	キーはシステムのキーチェーンに保管されています。変更するには別のキーを入力してください。
+	A message here tries to give instructions to an AI. Check anything it asks for before acting on it.	ここにあるメッセージは AI に指示を与えようとしています。行動する前に、求められている内容を確認してください。
+	A reply you could send	送信できる返信
+	AI	AI
+	Add prompt	プロンプトを追加
+	As the server names it, such as llama3.2	サーバーでの名前 (例: llama3.2)
+	Ask AI	AI に質問
+	Asking the AI server…	AI サーバーに問い合わせています…
+	Delete prompt	プロンプトを削除
+	Each has a name for the menus and what it asks for, such as Shorter: Make it shorter, keeping what matters. They're in the writing tools and in Ask AI.	それぞれにメニューに表示する名前と依頼内容があります。例: 短く: 要点を残して短くしてください。文章作成ツールと「AI に質問」に表示されます。
+	Explain	説明
+	Forget the key	キーを削除
+	Forget the server, its model and its key	サーバー、モデル、キーを削除
+	Key	キー
+	Model	モデル
+	Only for a server that asks for one. It's kept in the system keychain.	キーを求めるサーバーの場合のみ。システムのキーチェーンに保管されます。
+	Pick a reply to start from	元にする返信を選択
+	Proofread	校正
+	Reply with this	これで返信
+	Server address	サーバーのアドレス
+	Spelling, grammar and punctuation, nothing else	スペル、文法、句読点のみ
+	Such as http://localhost:11434 for Ollama, or http://localhost:1234/v1 for LM Studio	例: Ollama は http://localhost:11434、LM Studio は http://localhost:1234/v1
+	Suggest replies	返信を提案
+	Summarize conversation	会話を要約
+	Summarize conversations, suggest replies, explain text and help with what you write, with an AI server you set up. Any server with the OpenAI chat API works, such as Ollama or LM Studio on this computer, or a hosted one with its key. Nothing is sent until you use one of these, and the server gets only what you use it on.	設定した AI サーバーで、会話の要約、返信の提案、テキストの説明、文章作成の手助けを行います。OpenAI のチャット API を備えたサーバーであれば、このコンピューター上の Ollama や LM Studio、キーを使うホスト型サーバーなど、どれでも使えます。これらの機能を使うまで何も送信されず、サーバーには機能を使った対象だけが送られます。
+	Summarized from the newest messages: {count} older ones left out.	最新のメッセージから要約しました: 古いメッセージ {count} 件は含まれていません。
+	The AI server couldn't answer: {error}	AI サーバーが応答できませんでした: {error}
+	The AI server is working on your text…	AI サーバーがテキストを処理しています…
+	The AI server suggested no replies.	AI サーバーは返信を提案しませんでした。
+	The summary has these, and the messages don't. Don't trust them:	要約には、メッセージにない次の内容が含まれています。信用しないでください:
+	The writing tools couldn't change your text: {error}	文章作成ツールでテキストを変更できませんでした: {error}
+	What it asks for	依頼内容
+	What to do next	次にすること
+	Writing tools	文章作成ツール
+	Written by AI	AI が作成
+	Your prompts	自分のプロンプト
+	the text changed while the AI server worked on it, so it was left as it is	AI サーバーの処理中にテキストが変更されたため、そのままにしました
