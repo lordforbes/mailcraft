@@ -10,11 +10,12 @@ use super::*;
 struct Draft {
     url: String,
     model: String,
+    language: String,
     key: String,
     name: String,
     prompt: String,
-    /// The saved address and model it started from: changed elsewhere, it starts again.
-    from: (String, String),
+    /// The saved address, model and language it started from: changed elsewhere, it starts again.
+    from: (String, String, String),
 }
 
 pub(super) fn assistant(s: &Session, t: &Tokens, ui: &mut Ui, acts: &mut Vec<Action>) {
@@ -25,8 +26,10 @@ pub(super) fn assistant(s: &Session, t: &Tokens, ui: &mut Ui, acts: &mut Vec<Act
         let id = egui::Id::unique("options-ai-draft");
         let a = &s.prefs.ai;
         let mut d: Draft = ui.data(|m| m.get_temp(id)).unwrap_or_default();
-        if d.from != (a.url.clone(), a.model.clone()) {
-            (d.url, d.model, d.from) = (a.url.clone(), a.model.clone(), (a.url.clone(), a.model.clone()));
+        let saved = (a.url.clone(), a.model.clone(), a.language.clone());
+        if d.from != saved {
+            (d.url, d.model, d.language) = saved.clone();
+            d.from = saved;
         }
         let address = tl!("Such as http://localhost:11434 for Ollama, or http://localhost:1234/v1 for LM Studio");
         setting(ui, t, true, tl!("Server address"), Some(address), |ui| {
@@ -34,6 +37,11 @@ pub(super) fn assistant(s: &Session, t: &Tokens, ui: &mut Ui, acts: &mut Vec<Act
         });
         setting(ui, t, false, tl!("Model"), Some(tl!("As the server names it, such as llama3.2")), |ui| {
             ui.add(crate::widgets::line_edit(&mut d.model).desired_width(320.0));
+        });
+        let language =
+            tl!("What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.");
+        setting(ui, t, false, tl!("Language"), Some(language), |ui| {
+            ui.add(crate::widgets::line_edit(&mut d.language).hint_text(mailcraft_engine::model::ai::DEFAULT_LANGUAGE).desired_width(320.0));
         });
         let key_about = if a.has_key {
             tl!("A key is kept in the system keychain. Type another to change it.")
@@ -46,9 +54,9 @@ pub(super) fn assistant(s: &Session, t: &Tokens, ui: &mut Ui, acts: &mut Vec<Act
         });
         ui.add_space(crate::sizes::GAP_S);
         ui.horizontal(|ui| {
-            let changed = d.url.trim() != a.url || d.model.trim() != a.model || !d.key.trim().is_empty();
+            let changed = d.url.trim() != a.url || d.model.trim() != a.model || d.language.trim() != a.language || !d.key.trim().is_empty();
             if ui.add_enabled(changed, egui::Button::new(tl!("Save"))).clicked() {
-                let mut v = json!({"url": d.url.trim(), "model": d.model.trim()});
+                let mut v = json!({"url": d.url.trim(), "model": d.model.trim(), "language": d.language.trim()});
                 if !d.key.trim().is_empty() {
                     v["key"] = json!(d.key.trim());
                 }

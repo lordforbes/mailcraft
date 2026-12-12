@@ -16,9 +16,12 @@ pub(super) fn commands() -> Vec<CommandSpec> {
         }),
         CommandSpec::new("ai.setServer", "Set AI server", "File › Options › AI", |s, v| {
             s.ai_set_server(p::str(v, "url").unwrap_or_default(), p::str(v, "model").unwrap_or_default(), p::str(v, "key"));
+            if let Some(language) = p::str(v, "language") {
+                s.ai_set_language(language);
+            }
             Ok(json!({"set": s.prefs.ai.server().is_set(), "hasKey": s.prefs.ai.has_key}))
         })
-        .params(r#"{"url": string (its address, such as http://localhost:11434 for Ollama; "" for none), "model": string, "key"?: string (kept in the system keychain; "" forgets it)}"#),
+        .params(r#"{"url": string (its address, such as http://localhost:11434 for Ollama; "" for none), "model": string, "key"?: string (kept in the system keychain; "" forgets it), "language"?: string (what it writes in, such as British English; "" for that)}"#),
         CommandSpec::new("ai.setPrompts", "Set AI prompts", "File › Options › AI", |s, v| {
             let prompts = v
                 .get("prompts")

@@ -42,7 +42,7 @@ fn ask() -> AiChat {
 #[test]
 fn a_chat_completion_is_asked_and_its_text_taken() {
     let (base, seen) = serve(200, r#"{"choices":[{"message":{"role":"assistant","content":"<think>hmm</think>Hello there."}}]}"#);
-    let server = AiServer { url: base, model: "llama3.2".into() };
+    let server = AiServer { url: base, model: "llama3.2".into(), ..Default::default() };
     assert_eq!(chat(&server, Some("sk-local"), &ask()).unwrap(), "Hello there.");
     let seen = seen.lock().unwrap().clone();
     assert!(seen.starts_with("POST /v1/chat/completions "), "{seen}");
@@ -60,23 +60,26 @@ fn a_chat_completion_is_asked_and_its_text_taken() {
 #[test]
 fn a_model_that_ran_out_of_room_thinking_says_so() {
     let (base, _) = serve(200, r#"{"choices":[{"finish_reason":"length","message":{"content":"","reasoning":"Thinking..."}}]}"#);
-    assert!(chat(&AiServer { url: base, model: "m".into() }, None, &ask()).unwrap_err().contains("used all its room thinking"));
+    assert!(chat(&AiServer { url: base, model: "m".into(), ..Default::default() }, None, &ask()).unwrap_err().contains("used all its room thinking"));
 }
 
 #[test]
 fn refusals_are_said_in_words() {
     let (base, _) = serve(401, r#"{"error":{"message":"bad key"}}"#);
-    assert_eq!(chat(&AiServer { url: base, model: "m".into() }, Some("x"), &ask()).unwrap_err(), "the AI server refused the key");
+    assert_eq!(
+        chat(&AiServer { url: base, model: "m".into(), ..Default::default() }, Some("x"), &ask()).unwrap_err(),
+        "the AI server refused the key"
+    );
     let (base, _) = serve(404, "{}");
-    assert!(chat(&AiServer { url: base, model: "nope".into() }, None, &ask()).unwrap_err().contains("no model nope"));
+    assert!(chat(&AiServer { url: base, model: "nope".into(), ..Default::default() }, None, &ask()).unwrap_err().contains("no model nope"));
     let (base, _) = serve(200, r#"{"choices":[]}"#);
-    assert_eq!(chat(&AiServer { url: base, model: "m".into() }, None, &ask()).unwrap_err(), "the AI server gave no answer");
+    assert_eq!(chat(&AiServer { url: base, model: "m".into(), ..Default::default() }, None, &ask()).unwrap_err(), "the AI server gave no answer");
     assert_eq!(chat(&AiServer::default(), None, &ask()).unwrap_err(), "no AI server is set up");
 }
 
 #[test]
 fn a_key_never_goes_unencrypted_to_a_server_elsewhere() {
-    let elsewhere = AiServer { url: "http://ai.example.com/v1".into(), model: "m".into() };
+    let elsewhere = AiServer { url: "http://ai.example.com/v1".into(), model: "m".into(), ..Default::default() };
     assert!(chat(&elsewhere, Some("sk-secret"), &ask()).unwrap_err().contains("only sent over HTTPS"));
 }
 
@@ -94,7 +97,8 @@ fn thinking_is_left_out() {
 #[ignore = "asks the AI server named by MAILCRAFT_AI_URL and MAILCRAFT_AI_MODEL"]
 fn a_real_server_summarises_a_made_up_conversation() {
     use mailcraft_model::ai::{MailText, read_summary, summary_request};
-    let server = AiServer { url: std::env::var("MAILCRAFT_AI_URL").unwrap(), model: std::env::var("MAILCRAFT_AI_MODEL").unwrap() };
+    let server =
+        AiServer { url: std::env::var("MAILCRAFT_AI_URL").unwrap(), model: std::env::var("MAILCRAFT_AI_MODEL").unwrap(), ..Default::default() };
     let key = std::env::var("MAILCRAFT_AI_KEY").ok();
     let mails = [
         MailText {

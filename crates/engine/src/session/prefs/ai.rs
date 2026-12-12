@@ -11,6 +11,9 @@ pub struct AiPrefs {
     /// The server's address and model; empty, there is none.
     pub url: String,
     pub model: String,
+    /// The language it writes in; empty, British English (`ai::DEFAULT_LANGUAGE`).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub language: String,
     /// A key was given for it (kept in the keychain, where the window can't read it back).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub has_key: bool,
@@ -33,6 +36,6 @@ impl AiPrefs {
     }
 
     pub fn server(&self) -> AiServer {
-        AiServer { url: self.url.trim().to_string(), model: self.model.trim().to_string() }
+        AiServer { url: self.url.trim().to_string(), model: self.model.trim().to_string(), language: self.language.trim().to_string() }
     }
 }

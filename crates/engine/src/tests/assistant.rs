@@ -127,3 +127,17 @@ fn the_whole_conversation_is_summarised_with_conversation_view_off() {
     assert!(store.has_body(&first) && store.has_body(&reply));
     assert!(chat.user.contains("Re: Storyboard review on Thursday"), "the reply is part of it: {}", chat.user);
 }
+
+#[test]
+fn the_assistant_writes_british_english_unless_told_otherwise() {
+    let mut s = sample_session("ai-language");
+    s.run("ai.setServer", &json!({"url": "http://localhost:11434", "model": "m"})).unwrap();
+    assert!(!serde_json::to_string(&s.prefs).unwrap().contains("language"), "the default isn't saved");
+    s.run("ai.ask", &json!({"text": "res judicata"})).unwrap();
+    assert!(asked(&mut s)[0].2.system.contains("Write in British English"));
+    s.run("ai.setServer", &json!({"url": "http://localhost:11434", "model": "m", "language": "Deutsch"})).unwrap();
+    s.run("ai.ask", &json!({"text": "res judicata"})).unwrap();
+    assert!(asked(&mut s)[0].2.system.contains("Write in Deutsch"));
+    s.run("ai.setServer", &json!({"url": "http://localhost:11434", "model": "m"})).unwrap();
+    assert_eq!(s.prefs.ai.language, "Deutsch", "saving the server keeps the language");
+}

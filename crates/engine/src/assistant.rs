@@ -240,6 +240,11 @@ impl Session {
         }
     }
 
+    /// The language the assistant writes in (empty: British English).
+    pub fn ai_set_language(&mut self, language: &str) {
+        self.prefs.ai.language = language.lines().next().unwrap_or_default().trim().chars().take(60).collect();
+    }
+
     /// Keep the person's prompts, in this order (those without a name or a prompt left out).
     pub fn ai_set_prompts(&mut self, prompts: Vec<AiPrompt>) {
         self.prefs.ai.prompts = prompts
