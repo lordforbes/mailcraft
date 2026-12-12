@@ -1,5 +1,5 @@
 //! An in-memory JMAP server (RFC 8620/8621, the parts MailCraft uses) on localhost, for tests:
-//! the session, `Mailbox/get|set`, `Email/query|get|set|import`, `Identity/get`,
+//! the session, `Mailbox/get|set`, `Email/query|get|set|import|changes`, `Identity/get`,
 //! `EmailSubmission/set`, back-references, blob download and upload, Basic authentication, and
 //! CORS for web pages (so the browser app can be tried against it: see
 //! `serve_for_the_browser`).
@@ -62,6 +62,13 @@ pub struct Data {
     pub violations: Vec<String>,
     /// Emails `Email/set` won't destroy (`forbidden`), as in a mailbox the user may only read.
     pub keep: Vec<String>,
+    /// The server has no `Email/changes` (`unknownMethod`), as one that predates it.
+    pub no_changes: bool,
+    /// The most changes one `Email/changes` says (otherwise as the client asks).
+    pub max_changes: Option<usize>,
+    /// What each `Email` state stood for: every email's mailboxes and keywords then. Taken by
+    /// comparing, so a test that changes `emails` directly has its change said too.
+    snapshots: Vec<BTreeMap<String, String>>,
     next: u32,
 }
 
@@ -201,6 +208,7 @@ impl Data {
             "Mailbox/set" => self.mailbox_set(name, args),
             "Email/query" => self.email_query(name, args),
             "Email/get" => self.email_get(name, ids(args, earlier)),
+            "Email/changes" => self.email_changes(name, args),
             "Email/set" => self.email_set(name, args),
             "Email/import" => self.email_import(name, args),
             "Quota/get" => self.quota_get(name),

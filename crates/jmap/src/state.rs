@@ -20,6 +20,10 @@ pub struct State {
     /// in its folder since the last ask.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub deltas: BTreeMap<String, String>,
+    /// JMAP: the account's `Email` state when each folder (by path) was last brought up to
+    /// date, so the next sync asks only what changed since (`Email/changes`).
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub email_states: BTreeMap<String, String>,
     /// The server refused a delta query on this run: its folders are listed whole.
     #[serde(skip)]
     pub delta_refused: bool,

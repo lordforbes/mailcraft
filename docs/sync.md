@@ -107,6 +107,15 @@ messages with strings get stable numbers in their place, used as UIDs under UIDV
   `Email/set` and `EmailSubmission/set`. The server pushes changes over an event stream; without
   one, MailCraft checks every 2 minutes. The client is async over an `Http` trait, so the
   browser uses it too.
+  - A folder's first sync lists its newest window (`Email/query`). The account's `Email` state,
+    asked just before and kept in `jmap.json` by folder, then says what changed since at the next
+    (`Email/changes`, `jmap/src/changes.rs`): a folder nothing touched isn't listed again, and the
+    messages made, changed or destroyed anywhere are looked up once (`Email/get` of their keywords
+    and mailboxes) to see which came into the folder, left it or changed. New mail past the window
+    lets the oldest go, as a listing would.
+  - It is listed whole again when the server can't say (`cannotCalculateChanges`, no
+    `Email/changes`, more than 200 rounds of `hasMoreChanges`), when the window kept changes, and
+    after its cache is emptied.
 - **Microsoft Graph** (`crates/net/src/exchange/graph.rs`) serves Exchange Online accounts
   without IMAP.
   - It signs in with OAuth and asks for ids that don't change when a message moves.

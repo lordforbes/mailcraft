@@ -9,6 +9,7 @@ use mailcraft_store::Store;
 use super::*;
 use crate::waiting::{eventually, until};
 
+mod changes;
 mod subject;
 
 /// A JMAP folder kept no more than the server's `maxObjectsInGet` (100 here) whatever it was

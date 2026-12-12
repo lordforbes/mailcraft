@@ -58,14 +58,15 @@ impl Data {
         (name.into(), answer)
     }
 
-    pub(super) fn email_get(&self, name: &str, want: Option<Vec<String>>) -> (String, Value) {
+    pub(super) fn email_get(&mut self, name: &str, want: Option<Vec<String>>) -> (String, Value) {
         let want = want.unwrap_or_default();
         // As a server refuses more than its maxObjectsInGet (RFC 8620 §5.1).
         if want.len() > MAX_GET {
             return ("error".into(), json!({"type": "requestTooLarge"}));
         }
         let list: Vec<Value> = want.iter().filter_map(|id| self.email(id)).map(|e| self.email_json(e)).collect();
-        (name.into(), json!({"accountId": ACCOUNT, "state": "s", "list": list}))
+        let state = self.email_state();
+        (name.into(), json!({"accountId": ACCOUNT, "state": state, "list": list}))
     }
 
     /// `Email/set`: keywords and mailboxes patched on or off, emails destroyed.
@@ -115,5 +116,57 @@ impl Data {
             created.insert(k, json!({"id": id, "blobId": blob}));
         }
         (name.into(), json!({"accountId": ACCOUNT, "created": created}))
+    }
+
+    /// Every email's mailboxes and keywords now.
+    fn snapshot(&self) -> BTreeMap<String, String> {
+        self.emails.iter().map(|e| (e.id.clone(), format!("{:?} {:?}", e.mailboxes, e.keywords))).collect()
+    }
+
+    /// The `Email` state now: the last one, if nothing changed since, else a new one.
+    pub(super) fn email_state(&mut self) -> String {
+        let now = self.snapshot();
+        if self.snapshots.last() != Some(&now) {
+            self.snapshots.push(now);
+        }
+        format!("e{}", self.snapshots.len() - 1)
+    }
+
+    /// `Email/changes` (RFC 8620 §5.2): what was made, changed and destroyed since a state, at
+    /// most `maxChanges` of them (a state part of the way then, and `hasMoreChanges`).
+    pub(super) fn email_changes(&mut self, name: &str, args: &Value) -> (String, Value) {
+        if self.no_changes {
+            return ("error".into(), json!({"type": "unknownMethod"}));
+        }
+        let since = args["sinceState"].as_str().and_then(|s| s.strip_prefix('e')).and_then(|n| n.parse::<usize>().ok());
+        let Some(old) = since.and_then(|n| self.snapshots.get(n)).cloned() else {
+            return ("error".into(), json!({"type": "cannotCalculateChanges"}));
+        };
+        let now = self.snapshot();
+        let mut said: Vec<(&str, String)> = Vec::new();
+        said.extend(now.keys().filter(|id| !old.contains_key(*id)).map(|id| ("created", id.clone())));
+        said.extend(now.iter().filter(|(id, v)| old.get(*id).is_some_and(|o| o != *v)).map(|(id, _)| ("updated", id.clone())));
+        said.extend(old.keys().filter(|id| !now.contains_key(*id)).map(|id| ("destroyed", id.clone())));
+        let limit = args["maxChanges"].as_u64().map_or(usize::MAX, |m| m as usize).min(self.max_changes.unwrap_or(usize::MAX)).max(1);
+        let more = said.len() > limit;
+        said.truncate(limit);
+        let state = if more {
+            // A state part of the way: the old one with these changes made.
+            let mut part = old.clone();
+            for (kind, id) in &said {
+                match now.get(id) {
+                    Some(v) if *kind != "destroyed" => part.insert(id.clone(), v.clone()),
+                    _ => part.remove(id),
+                };
+            }
+            self.snapshots.push(part);
+            format!("e{}", self.snapshots.len() - 1)
+        } else {
+            self.email_state()
+        };
+        let of = |k: &str| said.iter().filter(|(kind, _)| *kind == k).map(|(_, id)| id.clone()).collect::<Vec<_>>();
+        let answer = json!({"accountId": ACCOUNT, "oldState": args["sinceState"], "newState": state, "hasMoreChanges": more,
+                            "created": of("created"), "updated": of("updated"), "destroyed": of("destroyed")});
+        (name.into(), answer)
     }
 }

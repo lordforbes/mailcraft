@@ -112,5 +112,7 @@ pub fn name_special(found: &mut [(Folder, String)], boxes: &[Mailbox]) {
 pub async fn list_folders<H: Http>(c: &Client<H>, st: &mut State, account: &str) -> Result<Vec<Folder>> {
     let found = folders(account, &c.mailboxes().await?);
     st.mailboxes = found.iter().map(|(f, id)| (f.path.clone(), id.clone())).collect();
+    // A folder gone or renamed: its path's state goes with it.
+    st.email_states.retain(|path, _| st.mailboxes.contains_key(path));
     Ok(found.into_iter().map(|(f, _)| f).collect())
 }

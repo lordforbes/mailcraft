@@ -22,7 +22,7 @@
 pub mod sse;
 pub mod url;
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use mailcraft_mime as mime;
 use mailcraft_model::{Flag, Flags, Folder, FolderRole, MessageKey, Op, SharedSummary, Summary, sort_newest_first, utf7};
@@ -32,6 +32,7 @@ use serde_json::{Map, Value, json};
 
 pub use url::{Url, pct};
 
+mod changes;
 mod client;
 mod mailboxes;
 mod replace;

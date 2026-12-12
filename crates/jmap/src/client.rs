@@ -170,7 +170,7 @@ impl<H: Http> Client<H> {
         Ok(out)
     }
 
-    async fn mail(&self, calls: Vec<(&str, Value)>) -> Result<Vec<Value>> {
+    pub(super) async fn mail(&self, calls: Vec<(&str, Value)>) -> Result<Vec<Value>> {
         self.call(&[CORE, MAIL], calls).await
     }
 
@@ -223,7 +223,7 @@ impl<H: Http> Client<H> {
     }
 
     /// How many messages to ask for in one `Email/get`.
-    fn get_chunk(&self) -> usize {
+    pub(super) fn get_chunk(&self) -> usize {
         self.max_get.clamp(1, GET_CHUNK)
     }
 
