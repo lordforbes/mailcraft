@@ -82,6 +82,13 @@ impl Session {
         Ok(found.into_iter().map(|(_, m)| m).collect())
     }
 
+    /// Whose mailbox `key` is in, as the server is told: the account's name and address.
+    fn ai_whose(&self, key: &MessageKey) -> String {
+        self.account(&key.account)
+            .map(|a| format!("{} <{}>", a.config.name.trim(), a.config.email.trim()).trim_start_matches(" <>").trim().to_string())
+            .unwrap_or_default()
+    }
+
     /// The message a request is about: the one given, or the one shown.
     fn ai_key(&self, key: Option<MessageKey>) -> Result<MessageKey, CmdError> {
         key.or_else(|| self.reading.as_ref().map(|r| r.key.clone())).ok_or_else(|| CmdError::Disabled("open a message first".into()))
@@ -92,7 +99,7 @@ impl Session {
         let server = self.ai_server()?;
         let key = self.ai_key(key)?;
         let mails = self.ai_conversation(&key)?;
-        let (chat, left_out) = ai::summary_request(&server, &mails);
+        let (chat, left_out) = ai::summary_request(&server, &mails, &self.ai_whose(&key));
         let t = self.ai_send(server, chat, AiTask::Summary { key: key.clone(), mails, left_out });
         self.ai.panel = Some((key, t));
         Ok(t)
@@ -103,7 +110,7 @@ impl Session {
         let server = self.ai_server()?;
         let key = self.ai_key(key)?;
         let mails = self.ai_conversation(&key)?;
-        let chat = ai::replies_request(&server, &mails);
+        let chat = ai::replies_request(&server, &mails, &self.ai_whose(&key));
         let t = self.ai_send(server, chat, AiTask::Replies { key: key.clone() });
         self.ai.panel = Some((key, t));
         Ok(t)
