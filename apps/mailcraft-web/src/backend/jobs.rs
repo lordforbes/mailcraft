@@ -167,6 +167,10 @@ pub(super) async fn job(sh: &Rcs, id: &str, j: Job) {
         | Job::CheckUpdates
         | Job::Ai { .. }
         | Job::AiKey { .. }
+        | Job::MattersLookup { .. }
+        | Job::FileToMatter { .. }
+        | Job::ListMatters { .. }
+        | Job::LinkerPassword { .. }
         | Job::StopSearch
         | Job::Remove { .. }
         | Job::FetchUrl { .. }
