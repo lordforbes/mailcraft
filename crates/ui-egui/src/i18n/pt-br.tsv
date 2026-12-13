@@ -2541,3 +2541,38 @@ count	occurrences	ocorrências
 	Your prompts	Seus comandos
 	the text changed while the AI server worked on it, so it was left as it is	o texto mudou enquanto o servidor de IA trabalhava nele, então foi deixado como estava
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	Em que ele escreve, com a ortografia dele, como British English ou Deutsch. E-mails em outro idioma são respondidos nesse idioma.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	Há uma senha guardada nas chaves do sistema. Digite outra para mudá-la.
+	Couldn't file to {matter}: {error}	Não foi possível arquivar em {matter}: {error}
+	Couldn't take it off {matter}: {error}	Não foi possível tirar de {matter}: {error}
+	File to matter	Arquivar no processo
+	File to {matter}	Arquivar em {matter}
+	Filed to {matter}. Its conversation follows.	Arquivado em {matter}. A conversa vai junto.
+	Forget the linker and its password	Esquecer o vinculador e a senha
+	Forget the password	Esquecer a senha
+	It's kept in the system keychain.	Ela fica guardada nas chaves do sistema.
+	Known contact · not on a matter yet	Contato conhecido · ainda sem processo
+	Linker address	Endereço do vinculador
+	Looking up matters…	Procurando processos…
+	Matter number, such as M-1042	Número do processo, como M-1042
+	Matters	Processos
+	Matters unavailable: {error}	Processos indisponíveis: {error}
+	No matters match	Nenhum processo corresponde
+	Privileged	Sigiloso
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Mostra em quais processos do escritório cada mensagem está e arquiva mensagens em processos, com o vinculador do Deskwork. Para contas JMAP. Nada é perguntado até uma mensagem ser exibida, e o vinculador recebe só o id da mensagem e o processo.
+	Such as https://deskwork-linker.example	Como https://deskwork-linker.example
+	Take this message off {matter}	Tirar esta mensagem de {matter}
+	Taken off {matter}.	Tirada de {matter}.
+	The linker hasn't got this message	O vinculador não tem esta mensagem
+	Unknown sender · needs review	Remetente desconhecido · revisar
+	User	Usuário
+	Who signs in to the linker; empty, deskwork	Quem entra no vinculador; vazio: deskwork
+	filed by hand	arquivado à mão
+	filed by hand by {who}	arquivado à mão por {who}
+	filed by its app	arquivado pelo próprio app
+	linked	vinculado
+	linked by Legwork	vinculado pelo Legwork
+	matched by address	correspondência por endereço
+	matched by sender address	correspondência pelo endereço do remetente
+	matter number in the subject	número do processo no assunto
+	same conversation	mesma conversa

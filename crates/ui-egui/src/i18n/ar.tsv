@@ -2545,3 +2545,38 @@ count	occurrences	مرات
 	Your prompts	موجّهاتك
 	the text changed while the AI server worked on it, so it was left as it is	تغيّر النص بينما كان خادم الذكاء الاصطناعي يعمل عليه، لذا تُرك كما هو
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	اللغة التي يكتب بها، بإملائها، مثل الإنجليزية البريطانية أو Deutsch. يُرَدّ على البريد المكتوب بلغة أخرى بتلك اللغة.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	كلمة مرور محفوظة في سلسلة مفاتيح النظام. اكتب غيرها لتغييرها.
+	Couldn't file to {matter}: {error}	تعذّر الحفظ في {matter}: {error}
+	Couldn't take it off {matter}: {error}	تعذّرت الإزالة من {matter}: {error}
+	File to matter	حفظ في قضية
+	File to {matter}	حفظ في {matter}
+	Filed to {matter}. Its conversation follows.	حُفظت في {matter}. تتبعها محادثتها.
+	Forget the linker and its password	نسيان الرابط وكلمة مروره
+	Forget the password	نسيان كلمة المرور
+	It's kept in the system keychain.	تُحفظ في سلسلة مفاتيح النظام.
+	Known contact · not on a matter yet	جهة اتصال معروفة · ليست في قضية بعد
+	Linker address	عنوان الرابط
+	Looking up matters…	جارٍ البحث عن القضايا…
+	Matter number, such as M-1042	رقم القضية، مثل M-1042
+	Matters	القضايا
+	Matters unavailable: {error}	القضايا غير متاحة: {error}
+	No matters match	لا توجد قضايا مطابقة
+	Privileged	سرّية
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	يعرض القضايا التي تخص كل رسالة في المكتب، ويحفظ الرسائل في القضايا، عبر رابط Deskwork. لحسابات JMAP. لا يُسأل شيء حتى تُعرض رسالة، ولا يتلقى الرابط إلا معرّف الرسالة والقضية.
+	Such as https://deskwork-linker.example	مثل https://deskwork-linker.example
+	Take this message off {matter}	إزالة هذه الرسالة من {matter}
+	Taken off {matter}.	أُزيلت من {matter}.
+	The linker hasn't got this message	ليست هذه الرسالة لدى الرابط
+	Unknown sender · needs review	مرسل غير معروف · تحتاج مراجعة
+	User	المستخدم
+	Who signs in to the linker; empty, deskwork	من يسجّل الدخول إلى الرابط؛ إن تُرك فارغًا: deskwork
+	filed by hand	حُفظت يدويًا
+	filed by hand by {who}	حفظها يدويًا {who}
+	filed by its app	حفظها تطبيقها
+	linked	مرتبطة
+	linked by Legwork	ربطها Legwork
+	matched by address	مطابقة بالعنوان
+	matched by sender address	مطابقة بعنوان المرسل
+	matter number in the subject	رقم القضية في الموضوع
+	same conversation	المحادثة نفسها

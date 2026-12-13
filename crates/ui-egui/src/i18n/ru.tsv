@@ -2554,3 +2554,38 @@ count	occurrences	повторений
 	Your prompts	Ваши запросы
 	the text changed while the AI server worked on it, so it was left as it is	текст изменился, пока сервер ИИ работал над ним, поэтому он оставлен как был
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	На каком языке он пишет, с его орфографией, например British English или Deutsch. На письма на другом языке он отвечает на этом языке.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	Пароль хранится в связке ключей системы. Введите другой, чтобы изменить его.
+	Couldn't file to {matter}: {error}	Не удалось подшить к {matter}: {error}
+	Couldn't take it off {matter}: {error}	Не удалось убрать из {matter}: {error}
+	File to matter	Подшить к делу
+	File to {matter}	Подшить к {matter}
+	Filed to {matter}. Its conversation follows.	Подшито к {matter}. Переписка следует за ним.
+	Forget the linker and its password	Забыть связыватель и его пароль
+	Forget the password	Забыть пароль
+	It's kept in the system keychain.	Он хранится в связке ключей системы.
+	Known contact · not on a matter yet	Известный контакт · пока ни в одном деле
+	Linker address	Адрес связывателя
+	Looking up matters…	Поиск дел…
+	Matter number, such as M-1042	Номер дела, например M-1042
+	Matters	Дела
+	Matters unavailable: {error}	Дела недоступны: {error}
+	No matters match	Подходящих дел нет
+	Privileged	Конфиденциальное
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Показывает, к каким делам фирмы относится каждое письмо, и подшивает письма к делам через связыватель Deskwork. Для учётных записей JMAP. Ничего не запрашивается, пока письмо не показано, а связыватель получает только id письма и дело.
+	Such as https://deskwork-linker.example	Например, https://deskwork-linker.example
+	Take this message off {matter}	Убрать это письмо из {matter}
+	Taken off {matter}.	Убрано из {matter}.
+	The linker hasn't got this message	У связывателя нет этого письма
+	Unknown sender · needs review	Неизвестный отправитель · требует проверки
+	User	Пользователь
+	Who signs in to the linker; empty, deskwork	Кто входит в связыватель; пусто — deskwork
+	filed by hand	подшито вручную
+	filed by hand by {who}	подшито вручную: {who}
+	filed by its app	подшито своим приложением
+	linked	связано
+	linked by Legwork	связано Legwork
+	matched by address	совпадение по адресу
+	matched by sender address	совпадение по адресу отправителя
+	matter number in the subject	номер дела в теме
+	same conversation	та же переписка

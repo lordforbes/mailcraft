@@ -208,6 +208,7 @@ fn message(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action
             if pinned.is_some() {
                 let below_edge = ui.cursor().top();
                 header::header(s, st, ui, &o, header::Part::Scrolled, acts);
+                body::matters_row(s, &t, ui, &r.key, acts);
                 body::assistant_panel(s, &t, ui, &r.key, acts);
                 message_text(s, st, ui, &o, shown_formatted(s, st, &r.key, p), Some(below_edge), acts);
                 return;
@@ -241,6 +242,7 @@ fn message(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action
                 attachment_preview(s, st, ui, &r.key, p, a, acts);
                 return;
             }
+            body::matters_row(s, &t, ui, &r.key, acts);
             body::assistant_panel(s, &t, ui, &r.key, acts);
             message_text(s, st, ui, &o, formatted, None, acts);
         });

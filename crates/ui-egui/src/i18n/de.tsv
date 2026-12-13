@@ -2541,3 +2541,38 @@ count	occurrences	Terminen
 	Your prompts	Ihre Prompts
 	the text changed while the AI server worked on it, so it was left as it is	der Text hat sich geändert, während der KI-Server daran gearbeitet hat, daher wurde er unverändert gelassen
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	Worin sie schreibt, mit ihrer Rechtschreibung, etwa Deutsch oder British English. Mails in einer anderen Sprache werden in dieser Sprache beantwortet.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	Ein Passwort ist im Schlüsselbund des Systems gespeichert. Geben Sie ein anderes ein, um es zu ändern.
+	Couldn't file to {matter}: {error}	Ablegen in {matter} nicht möglich: {error}
+	Couldn't take it off {matter}: {error}	Entfernen aus {matter} nicht möglich: {error}
+	File to matter	In Akte ablegen
+	File to {matter}	In {matter} ablegen
+	Filed to {matter}. Its conversation follows.	In {matter} abgelegt. Die Unterhaltung folgt.
+	Forget the linker and its password	Linker und Passwort vergessen
+	Forget the password	Passwort vergessen
+	It's kept in the system keychain.	Es wird im Schlüsselbund des Systems gespeichert.
+	Known contact · not on a matter yet	Bekannter Kontakt · noch keiner Akte zugeordnet
+	Linker address	Adresse des Linkers
+	Looking up matters…	Akten werden gesucht…
+	Matter number, such as M-1042	Aktenzeichen, etwa M-1042
+	Matters	Akten
+	Matters unavailable: {error}	Akten nicht verfügbar: {error}
+	No matters match	Keine passenden Akten
+	Privileged	Vertraulich
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Zeigt mit dem Deskwork-Linker, zu welchen Akten der Kanzlei jede Nachricht gehört, und legt Nachrichten in Akten ab. Für JMAP-Konten. Gefragt wird erst, wenn eine Nachricht angezeigt wird, und der Linker erhält nur die ID der Nachricht und die Akte.
+	Such as https://deskwork-linker.example	Etwa https://deskwork-linker.example
+	Take this message off {matter}	Diese Nachricht aus {matter} entfernen
+	Taken off {matter}.	Aus {matter} entfernt.
+	The linker hasn't got this message	Der Linker kennt diese Nachricht nicht
+	Unknown sender · needs review	Unbekannter Absender · zu prüfen
+	User	Benutzer
+	Who signs in to the linker; empty, deskwork	Wer sich beim Linker anmeldet; leer: deskwork
+	filed by hand	von Hand abgelegt
+	filed by hand by {who}	von Hand abgelegt von {who}
+	filed by its app	von ihrer App abgelegt
+	linked	verknüpft
+	linked by Legwork	von Legwork verknüpft
+	matched by address	über eine Adresse zugeordnet
+	matched by sender address	über die Absenderadresse zugeordnet
+	matter number in the subject	Aktenzeichen im Betreff
+	same conversation	dieselbe Unterhaltung

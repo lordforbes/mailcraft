@@ -2536,3 +2536,38 @@ count	occurrences	פעמים
 	Your prompts	ההנחיות שלך
 	the text changed while the AI server worked on it, so it was left as it is	הטקסט השתנה בזמן ששרת הבינה המלאכותית עבד עליו, לכן הוא נשאר כפי שהיה
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	השפה שבה הוא כותב, באיות שלה, כמו British English או Deutsch. על דואר בשפה אחרת עונים באותה שפה.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	סיסמה שמורה במחזיק המפתחות של המערכת. הקלד אחרת כדי לשנות אותה.
+	Couldn't file to {matter}: {error}	לא ניתן לתייק ב-{matter}: {error}
+	Couldn't take it off {matter}: {error}	לא ניתן להוציא מ-{matter}: {error}
+	File to matter	תיוק בתיק
+	File to {matter}	תיוק ב-{matter}
+	Filed to {matter}. Its conversation follows.	תויק ב-{matter}. השיחה שלו עוברת איתו.
+	Forget the linker and its password	שכח את המקשר ואת הסיסמה שלו
+	Forget the password	שכח את הסיסמה
+	It's kept in the system keychain.	היא נשמרת במחזיק המפתחות של המערכת.
+	Known contact · not on a matter yet	איש קשר מוכר · עדיין לא בתיק
+	Linker address	כתובת המקשר
+	Looking up matters…	מחפש תיקים…
+	Matter number, such as M-1042	מספר תיק, כמו M-1042
+	Matters	תיקים
+	Matters unavailable: {error}	התיקים אינם זמינים: {error}
+	No matters match	אין תיקים תואמים
+	Privileged	חסוי
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	מראה באילו תיקים של המשרד נמצאת כל הודעה, ומתייק הודעות בתיקים, בעזרת המקשר של Deskwork. לחשבונות JMAP. דבר אינו נשאל עד שהודעה מוצגת, והמקשר מקבל רק את מזהה ההודעה ואת התיק.
+	Such as https://deskwork-linker.example	כמו https://deskwork-linker.example
+	Take this message off {matter}	הוצא את ההודעה מ-{matter}
+	Taken off {matter}.	הוצא מ-{matter}.
+	The linker hasn't got this message	ההודעה הזו אינה אצל המקשר
+	Unknown sender · needs review	שולח לא מוכר · דרוש עיון
+	User	משתמש
+	Who signs in to the linker; empty, deskwork	מי נכנס למקשר; ריק: deskwork
+	filed by hand	תויק ידנית
+	filed by hand by {who}	תויק ידנית על ידי {who}
+	filed by its app	תויק על ידי האפליקציה שלו
+	linked	מקושר
+	linked by Legwork	קושר על ידי Legwork
+	matched by address	הותאם לפי כתובת
+	matched by sender address	הותאם לפי כתובת השולח
+	matter number in the subject	מספר תיק בנושא
+	same conversation	אותה שיחה

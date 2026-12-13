@@ -11,6 +11,7 @@ mod calendar;
 mod general;
 mod inbox;
 mod mail;
+mod matters;
 mod safety;
 pub(super) use agents::log as agents_log;
 
@@ -24,13 +25,22 @@ pub enum Section {
     Calendar,
     DataFiles,
     Safety,
+    Matters,
     Assistant,
     Agents,
 }
 
 impl Section {
-    pub const ALL: [Section; 7] =
-        [Section::General, Section::Mail, Section::Calendar, Section::DataFiles, Section::Safety, Section::Assistant, Section::Agents];
+    pub const ALL: [Section; 8] = [
+        Section::General,
+        Section::Mail,
+        Section::Calendar,
+        Section::DataFiles,
+        Section::Safety,
+        Section::Matters,
+        Section::Assistant,
+        Section::Agents,
+    ];
 
     pub fn label(self) -> &'static str {
         match self {
@@ -39,6 +49,7 @@ impl Section {
             Section::Calendar => "Calendar",
             Section::DataFiles => "Data files",
             Section::Safety => "Privacy and safety",
+            Section::Matters => "Matters",
             Section::Assistant => "AI",
             Section::Agents => "AI agents",
         }
@@ -68,6 +79,7 @@ fn cards(section: Section) -> &'static [Card] {
             |s, st, ui, acts| safety::senders(s, &st.tokens, ui, acts),
             |s, st, ui, acts| safety::privacy(s, &st.tokens, ui, acts),
         ],
+        Section::Matters => &[|s, st, ui, acts| matters::matters(s, &st.tokens, ui, acts)],
         Section::Assistant => &[|s, st, ui, acts| assistant::assistant(s, &st.tokens, ui, acts)],
         Section::Agents => &[|s, st, ui, acts| agents::agents(s, &st.tokens, ui, acts)],
     }

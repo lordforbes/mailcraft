@@ -2537,3 +2537,38 @@ count	occurrences	回
 	Your prompts	自分のプロンプト
 	the text changed while the AI server worked on it, so it was left as it is	AI サーバーの処理中にテキストが変更されたため、そのままにしました
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	書く言語とそのつづり(British English や Deutsch など)。別の言語のメールにはその言語で答えます。
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	パスワードはシステムのキーチェーンに保存されています。変更するには別のパスワードを入力します。
+	Couldn't file to {matter}: {error}	{matter} にファイルできませんでした: {error}
+	Couldn't take it off {matter}: {error}	{matter} から外せませんでした: {error}
+	File to matter	案件にファイル
+	File to {matter}	{matter} にファイル
+	Filed to {matter}. Its conversation follows.	{matter} にファイルしました。会話も一緒に移ります。
+	Forget the linker and its password	リンカーとパスワードを削除
+	Forget the password	パスワードを削除
+	It's kept in the system keychain.	システムのキーチェーンに保存されます。
+	Known contact · not on a matter yet	既知の連絡先 · まだ案件なし
+	Linker address	リンカーのアドレス
+	Looking up matters…	案件を検索中…
+	Matter number, such as M-1042	案件番号 (M-1042 など)
+	Matters	案件
+	Matters unavailable: {error}	案件を取得できません: {error}
+	No matters match	一致する案件はありません
+	Privileged	秘匿
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Deskwork リンカーで、各メッセージが事務所のどの案件に属するかを表示し、メッセージを案件にファイルします。JMAP アカウント用です。メッセージが表示されるまで何も問い合わせず、リンカーに渡るのはメッセージの ID と案件だけです。
+	Such as https://deskwork-linker.example	例: https://deskwork-linker.example
+	Take this message off {matter}	このメッセージを {matter} から外す
+	Taken off {matter}.	{matter} から外しました。
+	The linker hasn't got this message	リンカーにはこのメッセージがありません
+	Unknown sender · needs review	不明な差出人 · 要確認
+	User	ユーザー
+	Who signs in to the linker; empty, deskwork	リンカーにサインインするユーザー (空なら deskwork)
+	filed by hand	手動でファイル
+	filed by hand by {who}	{who} が手動でファイル
+	filed by its app	アプリがファイル
+	linked	リンク済み
+	linked by Legwork	Legwork がリンク
+	matched by address	アドレスで一致
+	matched by sender address	差出人アドレスで一致
+	matter number in the subject	件名の案件番号
+	same conversation	同じ会話

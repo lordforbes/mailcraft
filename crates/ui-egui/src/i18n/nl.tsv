@@ -2536,3 +2536,38 @@ count	occurrences	keer
 	Your prompts	Je prompts
 	the text changed while the AI server worked on it, so it was left as it is	de tekst is gewijzigd terwijl de AI-server eraan werkte, dus hij is gelaten zoals hij was
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	Waarin het schrijft, met de spelling ervan, zoals British English of Deutsch. Mail in een andere taal wordt in die taal beantwoord.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	Er staat een wachtwoord in de sleutelhanger van het systeem. Typ een ander om het te wijzigen.
+	Couldn't file to {matter}: {error}	Kon niet opbergen in {matter}: {error}
+	Couldn't take it off {matter}: {error}	Kon niet uit {matter} halen: {error}
+	File to matter	Opbergen in dossier
+	File to {matter}	Opbergen in {matter}
+	Filed to {matter}. Its conversation follows.	Opgeborgen in {matter}. Het gesprek volgt.
+	Forget the linker and its password	Linker en wachtwoord vergeten
+	Forget the password	Wachtwoord vergeten
+	It's kept in the system keychain.	Het wordt bewaard in de sleutelhanger van het systeem.
+	Known contact · not on a matter yet	Bekend contact · nog niet in een dossier
+	Linker address	Adres van de linker
+	Looking up matters…	Dossiers opzoeken…
+	Matter number, such as M-1042	Dossiernummer, zoals M-1042
+	Matters	Dossiers
+	Matters unavailable: {error}	Dossiers niet beschikbaar: {error}
+	No matters match	Geen dossiers gevonden
+	Privileged	Vertrouwelijk
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Toont in welke dossiers van het kantoor elk bericht zit en bergt berichten op in dossiers, met de Deskwork-linker. Voor JMAP-accounts. Er wordt niets gevraagd tot een bericht wordt getoond, en de linker krijgt alleen de id van het bericht en het dossier.
+	Such as https://deskwork-linker.example	Zoals https://deskwork-linker.example
+	Take this message off {matter}	Dit bericht uit {matter} halen
+	Taken off {matter}.	Uit {matter} gehaald.
+	The linker hasn't got this message	De linker heeft dit bericht niet
+	Unknown sender · needs review	Onbekende afzender · nakijken
+	User	Gebruiker
+	Who signs in to the linker; empty, deskwork	Wie bij de linker inlogt; leeg: deskwork
+	filed by hand	met de hand opgeborgen
+	filed by hand by {who}	met de hand opgeborgen door {who}
+	filed by its app	opgeborgen door de eigen app
+	linked	gekoppeld
+	linked by Legwork	gekoppeld door Legwork
+	matched by address	gekoppeld via adres
+	matched by sender address	gekoppeld via adres van afzender
+	matter number in the subject	dossiernummer in het onderwerp
+	same conversation	zelfde gesprek

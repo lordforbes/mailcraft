@@ -2541,3 +2541,38 @@ count	occurrences	kez
 	Your prompts	İstemleriniz
 	the text changed while the AI server worked on it, so it was left as it is	yapay zekâ sunucusu üzerinde çalışırken metin değişti, bu yüzden olduğu gibi bırakıldı
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	Hangi dilde, o dilin yazımıyla yazdığı; örneğin British English ya da Deutsch. Başka bir dildeki postalar o dilde yanıtlanır.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	Sistem anahtar zincirinde bir parola saklı. Değiştirmek için başka birini yazın.
+	Couldn't file to {matter}: {error}	{matter} dosyasına kaldırılamadı: {error}
+	Couldn't take it off {matter}: {error}	{matter} dosyasından çıkarılamadı: {error}
+	File to matter	Dosyaya kaldır
+	File to {matter}	{matter} dosyasına kaldır
+	Filed to {matter}. Its conversation follows.	{matter} dosyasına kaldırıldı. Yazışması da onu izliyor.
+	Forget the linker and its password	Bağlayıcıyı ve parolasını unut
+	Forget the password	Parolayı unut
+	It's kept in the system keychain.	Sistem anahtar zincirinde saklanır.
+	Known contact · not on a matter yet	Bilinen kişi · henüz bir dosyada değil
+	Linker address	Bağlayıcının adresi
+	Looking up matters…	Dosyalar aranıyor…
+	Matter number, such as M-1042	Dosya numarası, örneğin M-1042
+	Matters	Dosyalar
+	Matters unavailable: {error}	Dosyalar kullanılamıyor: {error}
+	No matters match	Eşleşen dosya yok
+	Privileged	Gizli
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Deskwork bağlayıcısıyla her iletinin büronun hangi dosyalarında olduğunu gösterir ve iletileri dosyalara kaldırır. JMAP hesapları için. Bir ileti gösterilene kadar hiçbir şey sorulmaz ve bağlayıcı yalnızca iletinin kimliğini ve dosyayı alır.
+	Such as https://deskwork-linker.example	Örneğin https://deskwork-linker.example
+	Take this message off {matter}	Bu iletiyi {matter} dosyasından çıkar
+	Taken off {matter}.	{matter} dosyasından çıkarıldı.
+	The linker hasn't got this message	Bağlayıcıda bu ileti yok
+	Unknown sender · needs review	Bilinmeyen gönderen · incelenmeli
+	User	Kullanıcı
+	Who signs in to the linker; empty, deskwork	Bağlayıcıda kimin oturum açacağı; boşsa deskwork
+	filed by hand	elle kaldırıldı
+	filed by hand by {who}	{who} tarafından elle kaldırıldı
+	filed by its app	kendi uygulaması kaldırdı
+	linked	bağlantılı
+	linked by Legwork	Legwork bağladı
+	matched by address	adresle eşleşti
+	matched by sender address	gönderen adresiyle eşleşti
+	matter number in the subject	konuda dosya numarası
+	same conversation	aynı yazışma

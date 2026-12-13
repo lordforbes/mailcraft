@@ -2546,3 +2546,38 @@ count	occurrences	次
 	Your prompts	你的提示词
 	the text changed while the AI server worked on it, so it was left as it is	在 AI 服务器处理期间文本已更改，因此保持原样
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	它使用的语言及其拼写,例如 British English 或 Deutsch。其他语言的邮件会用那种语言回复。
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	系统钥匙串中保存了密码。输入新密码可更改。
+	Couldn't file to {matter}: {error}	无法归档到 {matter}: {error}
+	Couldn't take it off {matter}: {error}	无法从 {matter} 移出: {error}
+	File to matter	归档到案件
+	File to {matter}	归档到 {matter}
+	Filed to {matter}. Its conversation follows.	已归档到 {matter}。其对话也随之归档。
+	Forget the linker and its password	忘记链接器及其密码
+	Forget the password	忘记密码
+	It's kept in the system keychain.	保存在系统钥匙串中。
+	Known contact · not on a matter yet	已知联系人 · 尚未归入案件
+	Linker address	链接器地址
+	Looking up matters…	正在查找案件…
+	Matter number, such as M-1042	案件编号,例如 M-1042
+	Matters	案件
+	Matters unavailable: {error}	案件不可用: {error}
+	No matters match	没有匹配的案件
+	Privileged	保密
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	通过 Deskwork 链接器显示每封邮件属于事务所的哪些案件,并将邮件归档到案件。适用于 JMAP 账户。在显示邮件之前不会询问任何内容,链接器只获得邮件的 ID 和案件。
+	Such as https://deskwork-linker.example	例如 https://deskwork-linker.example
+	Take this message off {matter}	将此邮件从 {matter} 移出
+	Taken off {matter}.	已从 {matter} 移出。
+	The linker hasn't got this message	链接器中没有这封邮件
+	Unknown sender · needs review	未知发件人 · 需要复核
+	User	用户
+	Who signs in to the linker; empty, deskwork	登录链接器的用户;留空为 deskwork
+	filed by hand	手动归档
+	filed by hand by {who}	由 {who} 手动归档
+	filed by its app	由其应用归档
+	linked	已链接
+	linked by Legwork	由 Legwork 链接
+	matched by address	按地址匹配
+	matched by sender address	按发件人地址匹配
+	matter number in the subject	主题中的案件编号
+	same conversation	同一对话

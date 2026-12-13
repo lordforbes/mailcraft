@@ -2554,3 +2554,38 @@ count	occurrences	wystąpieniach
 	Your prompts	Twoje polecenia
 	the text changed while the AI server worked on it, so it was left as it is	tekst zmienił się, gdy serwer AI nad nim pracował, więc pozostawiono go bez zmian
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	W czym pisze, z jego pisownią, na przykład British English lub Deutsch. Na pocztę w innym języku odpowiada w tym języku.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	Hasło jest zapisane w pęku kluczy systemu. Wpisz inne, aby je zmienić.
+	Couldn't file to {matter}: {error}	Nie udało się dołączyć do {matter}: {error}
+	Couldn't take it off {matter}: {error}	Nie udało się odłączyć od {matter}: {error}
+	File to matter	Dołącz do sprawy
+	File to {matter}	Dołącz do {matter}
+	Filed to {matter}. Its conversation follows.	Dołączono do {matter}. Rozmowa podąża za nią.
+	Forget the linker and its password	Zapomnij łącznik i jego hasło
+	Forget the password	Zapomnij hasło
+	It's kept in the system keychain.	Jest zapisane w pęku kluczy systemu.
+	Known contact · not on a matter yet	Znany kontakt · jeszcze bez sprawy
+	Linker address	Adres łącznika
+	Looking up matters…	Szukanie spraw…
+	Matter number, such as M-1042	Numer sprawy, na przykład M-1042
+	Matters	Sprawy
+	Matters unavailable: {error}	Sprawy niedostępne: {error}
+	No matters match	Żadna sprawa nie pasuje
+	Privileged	Poufna
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Pokazuje, do których spraw kancelarii należy każda wiadomość, i dołącza wiadomości do spraw, przez łącznik Deskwork. Dla kont JMAP. Nic nie jest wysyłane, dopóki wiadomość nie zostanie pokazana, a łącznik dostaje tylko identyfikator wiadomości i sprawę.
+	Such as https://deskwork-linker.example	Na przykład https://deskwork-linker.example
+	Take this message off {matter}	Odłącz tę wiadomość od {matter}
+	Taken off {matter}.	Odłączono od {matter}.
+	The linker hasn't got this message	Łącznik nie ma tej wiadomości
+	Unknown sender · needs review	Nieznany nadawca · do sprawdzenia
+	User	Użytkownik
+	Who signs in to the linker; empty, deskwork	Kto loguje się do łącznika; puste: deskwork
+	filed by hand	dołączona ręcznie
+	filed by hand by {who}	dołączona ręcznie przez {who}
+	filed by its app	dołączona przez swoją aplikację
+	linked	powiązana
+	linked by Legwork	powiązana przez Legwork
+	matched by address	dopasowana po adresie
+	matched by sender address	dopasowana po adresie nadawcy
+	matter number in the subject	numer sprawy w temacie
+	same conversation	ta sama rozmowa

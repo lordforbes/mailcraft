@@ -2540,3 +2540,38 @@ count	occurrences	apariții
 	Your prompts	Solicitările dvs.
 	the text changed while the AI server worked on it, so it was left as it is	textul s-a schimbat în timp ce serverul IA lucra la el, așa că a rămas neschimbat
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	Limba în care scrie, cu ortografia ei, de exemplu British English sau Deutsch. La e-mailurile în altă limbă răspunde în limba aceea.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	O parolă este păstrată în breloc. Tastați alta pentru a o schimba.
+	Couldn't file to {matter}: {error}	Nu s-a putut îndosaria la {matter}: {error}
+	Couldn't take it off {matter}: {error}	Nu s-a putut scoate din {matter}: {error}
+	File to matter	Îndosariază la dosar
+	File to {matter}	Îndosariază la {matter}
+	Filed to {matter}. Its conversation follows.	Îndosariat la {matter}. Conversația îl urmează.
+	Forget the linker and its password	Uită legătorul și parola lui
+	Forget the password	Uită parola
+	It's kept in the system keychain.	Este păstrată în brelocul sistemului.
+	Known contact · not on a matter yet	Contact cunoscut · încă fără dosar
+	Linker address	Adresa legătorului
+	Looking up matters…	Se caută dosarele…
+	Matter number, such as M-1042	Numărul dosarului, de exemplu M-1042
+	Matters	Dosare
+	Matters unavailable: {error}	Dosare indisponibile: {error}
+	No matters match	Niciun dosar nu se potrivește
+	Privileged	Confidențial
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Arată în ce dosare ale firmei se află fiecare mesaj și îndosariază mesaje, cu legătorul Deskwork. Pentru conturi JMAP. Nu se întreabă nimic până nu se afișează un mesaj, iar legătorul primește doar id-ul mesajului și dosarul.
+	Such as https://deskwork-linker.example	De exemplu https://deskwork-linker.example
+	Take this message off {matter}	Scoate acest mesaj din {matter}
+	Taken off {matter}.	Scos din {matter}.
+	The linker hasn't got this message	Legătorul nu are acest mesaj
+	Unknown sender · needs review	Expeditor necunoscut · de verificat
+	User	Utilizator
+	Who signs in to the linker; empty, deskwork	Cine se conectează la legător; gol: deskwork
+	filed by hand	îndosariat manual
+	filed by hand by {who}	îndosariat manual de {who}
+	filed by its app	îndosariat de aplicația sa
+	linked	legat
+	linked by Legwork	legat de Legwork
+	matched by address	potrivit după adresă
+	matched by sender address	potrivit după adresa expeditorului
+	matter number in the subject	numărul dosarului în subiect
+	same conversation	aceeași conversație

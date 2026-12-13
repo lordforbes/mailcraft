@@ -5,6 +5,7 @@
 use super::*;
 
 mod conversation_folded;
+mod matters;
 
 /// The sample's Inbox, a frame drawn, `cmds` run first.
 fn shown(name: &str, cmds: &[(&str, serde_json::Value)]) -> (MailApp, egui::Context) {

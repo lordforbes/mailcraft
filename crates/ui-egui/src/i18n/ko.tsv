@@ -2540,3 +2540,38 @@ count	occurrences	회
 	Your prompts	내 프롬프트
 	the text changed while the AI server worked on it, so it was left as it is	AI 서버가 작업하는 동안 텍스트가 바뀌어 그대로 두었습니다
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	작성하는 언어와 그 철자(예: British English 또는 Deutsch). 다른 언어로 된 메일에는 그 언어로 답합니다.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	암호가 시스템 키체인에 저장되어 있습니다. 바꾸려면 다른 암호를 입력하세요.
+	Couldn't file to {matter}: {error}	{matter}에 정리하지 못했습니다: {error}
+	Couldn't take it off {matter}: {error}	{matter}에서 빼지 못했습니다: {error}
+	File to matter	사건에 정리
+	File to {matter}	{matter}에 정리
+	Filed to {matter}. Its conversation follows.	{matter}에 정리했습니다. 대화도 함께 옮겨집니다.
+	Forget the linker and its password	링커와 암호 지우기
+	Forget the password	암호 지우기
+	It's kept in the system keychain.	시스템 키체인에 저장됩니다.
+	Known contact · not on a matter yet	아는 연락처 · 아직 사건 없음
+	Linker address	링커 주소
+	Looking up matters…	사건을 찾는 중…
+	Matter number, such as M-1042	사건 번호(예: M-1042)
+	Matters	사건
+	Matters unavailable: {error}	사건을 불러올 수 없음: {error}
+	No matters match	일치하는 사건이 없습니다
+	Privileged	비밀
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Deskwork 링커로 각 메시지가 사무소의 어느 사건에 속하는지 보여 주고 메시지를 사건에 정리합니다. JMAP 계정용입니다. 메시지가 표시되기 전에는 아무것도 묻지 않으며, 링커는 메시지 ID와 사건만 받습니다.
+	Such as https://deskwork-linker.example	예: https://deskwork-linker.example
+	Take this message off {matter}	이 메시지를 {matter}에서 빼기
+	Taken off {matter}.	{matter}에서 뺐습니다.
+	The linker hasn't got this message	링커에 이 메시지가 없습니다
+	Unknown sender · needs review	모르는 보낸 사람 · 검토 필요
+	User	사용자
+	Who signs in to the linker; empty, deskwork	링커에 로그인하는 사람, 비워 두면 deskwork
+	filed by hand	직접 정리함
+	filed by hand by {who}	{who}이(가) 직접 정리함
+	filed by its app	앱이 정리함
+	linked	연결됨
+	linked by Legwork	Legwork가 연결함
+	matched by address	주소로 일치
+	matched by sender address	보낸 사람 주소로 일치
+	matter number in the subject	제목의 사건 번호
+	same conversation	같은 대화

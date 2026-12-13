@@ -4,6 +4,8 @@ use super::*;
 
 mod assistant;
 pub(crate) use assistant::assistant_panel;
+mod matters;
+pub(crate) use matters::matters_row;
 mod marked;
 pub(crate) use marked::{Marked, marked, marked_job, subject_marks, text_marks};
 mod picture_menu;

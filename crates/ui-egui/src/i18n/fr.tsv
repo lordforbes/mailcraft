@@ -2541,3 +2541,38 @@ count	occurrences	occurrences
 	Your prompts	Vos invites
 	the text changed while the AI server worked on it, so it was left as it is	le texte a changé pendant que le serveur d'IA y travaillait, il a donc été laissé tel quel
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	La langue dans laquelle elle écrit, avec son orthographe, comme British English ou Deutsch. Un message dans une autre langue reçoit une réponse dans cette langue.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	Un mot de passe est conservé dans le trousseau du système. Tapez-en un autre pour le changer.
+	Couldn't file to {matter}: {error}	Impossible de classer dans {matter} : {error}
+	Couldn't take it off {matter}: {error}	Impossible de retirer du dossier {matter} : {error}
+	File to matter	Classer dans un dossier
+	File to {matter}	Classer dans {matter}
+	Filed to {matter}. Its conversation follows.	Classé dans {matter}. Sa conversation suit.
+	Forget the linker and its password	Oublier le lieur et son mot de passe
+	Forget the password	Oublier le mot de passe
+	It's kept in the system keychain.	Il est conservé dans le trousseau du système.
+	Known contact · not on a matter yet	Contact connu · pas encore dans un dossier
+	Linker address	Adresse du lieur
+	Looking up matters…	Recherche des dossiers…
+	Matter number, such as M-1042	Numéro de dossier, comme M-1042
+	Matters	Dossiers
+	Matters unavailable: {error}	Dossiers indisponibles : {error}
+	No matters match	Aucun dossier ne correspond
+	Privileged	Confidentiel
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Montre dans quels dossiers du cabinet se trouve chaque message, et classe les messages dans des dossiers, avec le lieur Deskwork. Pour les comptes JMAP. Rien n'est demandé tant qu'un message n'est pas affiché, et le lieur ne reçoit que l'identifiant du message et le dossier.
+	Such as https://deskwork-linker.example	Comme https://deskwork-linker.example
+	Take this message off {matter}	Retirer ce message du dossier {matter}
+	Taken off {matter}.	Retiré du dossier {matter}.
+	The linker hasn't got this message	Le lieur n'a pas ce message
+	Unknown sender · needs review	Expéditeur inconnu · à examiner
+	User	Utilisateur
+	Who signs in to the linker; empty, deskwork	Qui se connecte au lieur ; vide : deskwork
+	filed by hand	classé à la main
+	filed by hand by {who}	classé à la main par {who}
+	filed by its app	classé par son application
+	linked	lié
+	linked by Legwork	lié par Legwork
+	matched by address	rapproché par adresse
+	matched by sender address	rapproché par l'adresse de l'expéditeur
+	matter number in the subject	numéro de dossier dans l'objet
+	same conversation	même conversation

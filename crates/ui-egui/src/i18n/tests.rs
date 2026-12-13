@@ -458,8 +458,10 @@ fn labels_are_in_sentence_case() {
         "Sample mailbox",
         "Open & Export",
     ];
-    const WORDS: [&str; 16] = [
+    const WORDS: [&str; 17] = [
         "MailCraft",
+        // Deskwork's agent, whose links Matters names.
+        "Legwork",
         "Outlook",
         "Microsoft",
         "Windows",

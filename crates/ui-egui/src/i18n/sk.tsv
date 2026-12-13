@@ -2555,3 +2555,38 @@ count	occurrences	opakovaní
 	Your prompts	Vaše výzvy
 	the text changed while the AI server worked on it, so it was left as it is	text sa zmenil, kým na ňom server AI pracoval, preto zostal nezmenený
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	V čom píše, s jeho pravopisom, napríklad British English alebo Deutsch. Na poštu v inom jazyku odpovedá v tom jazyku.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	Heslo je uložené v kľúčenke systému. Ak ho chcete zmeniť, zadajte iné.
+	Couldn't file to {matter}: {error}	Nepodarilo sa založiť do {matter}: {error}
+	Couldn't take it off {matter}: {error}	Nepodarilo sa vybrať z {matter}: {error}
+	File to matter	Založiť do spisu
+	File to {matter}	Založiť do {matter}
+	Filed to {matter}. Its conversation follows.	Založené do {matter}. Konverzácia ide s ním.
+	Forget the linker and its password	Zabudnúť spájač a jeho heslo
+	Forget the password	Zabudnúť heslo
+	It's kept in the system keychain.	Je uložené v kľúčenke systému.
+	Known contact · not on a matter yet	Známy kontakt · zatiaľ v žiadnom spise
+	Linker address	Adresa spájača
+	Looking up matters…	Hľadajú sa spisy…
+	Matter number, such as M-1042	Číslo spisu, napríklad M-1042
+	Matters	Spisy
+	Matters unavailable: {error}	Spisy nie sú k dispozícii: {error}
+	No matters match	Žiadny spis sa nezhoduje
+	Privileged	Dôverné
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Ukazuje, v ktorých spisoch kancelárie je každá správa, a zakladá správy do spisov pomocou spájača Deskwork. Pre účty JMAP. Nič sa nepýta, kým sa správa nezobrazí, a spájač dostane iba id správy a spis.
+	Such as https://deskwork-linker.example	Napríklad https://deskwork-linker.example
+	Take this message off {matter}	Vybrať túto správu z {matter}
+	Taken off {matter}.	Vybrané z {matter}.
+	The linker hasn't got this message	Spájač túto správu nemá
+	Unknown sender · needs review	Neznámy odosielateľ · na kontrolu
+	User	Používateľ
+	Who signs in to the linker; empty, deskwork	Kto sa prihlasuje do spájača; prázdne: deskwork
+	filed by hand	založené ručne
+	filed by hand by {who}	založil ručne {who}
+	filed by its app	založené jeho aplikáciou
+	linked	prepojené
+	linked by Legwork	prepojené cez Legwork
+	matched by address	zhoda podľa adresy
+	matched by sender address	zhoda podľa adresy odosielateľa
+	matter number in the subject	číslo spisu v predmete
+	same conversation	tá istá konverzácia

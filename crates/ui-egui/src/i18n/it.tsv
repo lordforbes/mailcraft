@@ -2540,3 +2540,38 @@ count	occurrences	ripetizioni
 	Your prompts	I tuoi prompt
 	the text changed while the AI server worked on it, so it was left as it is	il testo è cambiato mentre il server IA ci lavorava, quindi è stato lasciato com'era
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	La lingua in cui scrive, con la sua ortografia, come British English o Deutsch. Alla posta in un'altra lingua risponde in quella lingua.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	Una password è conservata nel portachiavi di sistema. Digitane un'altra per cambiarla.
+	Couldn't file to {matter}: {error}	Impossibile archiviare in {matter}: {error}
+	Couldn't take it off {matter}: {error}	Impossibile togliere da {matter}: {error}
+	File to matter	Archivia nella pratica
+	File to {matter}	Archivia in {matter}
+	Filed to {matter}. Its conversation follows.	Archiviato in {matter}. La sua conversazione lo segue.
+	Forget the linker and its password	Dimentica il collegatore e la sua password
+	Forget the password	Dimentica la password
+	It's kept in the system keychain.	È conservata nel portachiavi di sistema.
+	Known contact · not on a matter yet	Contatto noto · non ancora in una pratica
+	Linker address	Indirizzo del collegatore
+	Looking up matters…	Ricerca delle pratiche…
+	Matter number, such as M-1042	Numero di pratica, come M-1042
+	Matters	Pratiche
+	Matters unavailable: {error}	Pratiche non disponibili: {error}
+	No matters match	Nessuna pratica corrisponde
+	Privileged	Riservata
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Mostra in quali pratiche dello studio si trova ogni messaggio e archivia i messaggi nelle pratiche, con il collegatore di Deskwork. Per account JMAP. Non si chiede nulla finché un messaggio non viene mostrato, e il collegatore riceve solo l'id del messaggio e la pratica.
+	Such as https://deskwork-linker.example	Come https://deskwork-linker.example
+	Take this message off {matter}	Togli questo messaggio da {matter}
+	Taken off {matter}.	Tolto da {matter}.
+	The linker hasn't got this message	Il collegatore non ha questo messaggio
+	Unknown sender · needs review	Mittente sconosciuto · da verificare
+	User	Utente
+	Who signs in to the linker; empty, deskwork	Chi accede al collegatore; vuoto: deskwork
+	filed by hand	archiviato a mano
+	filed by hand by {who}	archiviato a mano da {who}
+	filed by its app	archiviato dalla sua app
+	linked	collegato
+	linked by Legwork	collegato da Legwork
+	matched by address	abbinato per indirizzo
+	matched by sender address	abbinato per indirizzo del mittente
+	matter number in the subject	numero di pratica nell'oggetto
+	same conversation	stessa conversazione

@@ -2541,3 +2541,38 @@ count	occurrences	repeticiones
 	Your prompts	Tus indicaciones
 	the text changed while the AI server worked on it, so it was left as it is	el texto cambió mientras el servidor de IA trabajaba en él, así que se ha dejado como estaba
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	En qué escribe, con su ortografía, como British English o Deutsch. El correo en otro idioma se responde en ese idioma.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	Hay una contraseña guardada en el llavero del sistema. Escriba otra para cambiarla.
+	Couldn't file to {matter}: {error}	No se pudo archivar en {matter}: {error}
+	Couldn't take it off {matter}: {error}	No se pudo quitar de {matter}: {error}
+	File to matter	Archivar en expediente
+	File to {matter}	Archivar en {matter}
+	Filed to {matter}. Its conversation follows.	Archivado en {matter}. Su conversación lo sigue.
+	Forget the linker and its password	Olvidar el enlazador y su contraseña
+	Forget the password	Olvidar la contraseña
+	It's kept in the system keychain.	Se guarda en el llavero del sistema.
+	Known contact · not on a matter yet	Contacto conocido · aún sin expediente
+	Linker address	Dirección del enlazador
+	Looking up matters…	Buscando expedientes…
+	Matter number, such as M-1042	Número de expediente, como M-1042
+	Matters	Expedientes
+	Matters unavailable: {error}	Expedientes no disponibles: {error}
+	No matters match	Ningún expediente coincide
+	Privileged	Confidencial
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Muestra en qué expedientes del despacho está cada mensaje y archiva mensajes en expedientes, con el enlazador de Deskwork. Para cuentas JMAP. No se pregunta nada hasta que se muestra un mensaje, y el enlazador solo recibe el id del mensaje y el expediente.
+	Such as https://deskwork-linker.example	Como https://deskwork-linker.example
+	Take this message off {matter}	Quitar este mensaje de {matter}
+	Taken off {matter}.	Quitado de {matter}.
+	The linker hasn't got this message	El enlazador no tiene este mensaje
+	Unknown sender · needs review	Remitente desconocido · revisar
+	User	Usuario
+	Who signs in to the linker; empty, deskwork	Quién inicia sesión en el enlazador; vacío: deskwork
+	filed by hand	archivado a mano
+	filed by hand by {who}	archivado a mano por {who}
+	filed by its app	archivado por su aplicación
+	linked	vinculado
+	linked by Legwork	vinculado por Legwork
+	matched by address	coincide por dirección
+	matched by sender address	coincide por la dirección del remitente
+	matter number in the subject	número de expediente en el asunto
+	same conversation	misma conversación

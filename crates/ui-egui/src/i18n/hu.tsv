@@ -2541,3 +2541,38 @@ count	occurrences	előfordulás
 	Your prompts	Saját utasítások
 	the text changed while the AI server worked on it, so it was left as it is	a szöveg megváltozott, miközben az MI-kiszolgáló dolgozott rajta, ezért változatlanul maradt
 	What it writes in, with its spelling, such as British English or Deutsch. Mail in another language is answered in that language.	Amilyen nyelven ír, annak helyesírásával, például British English vagy Deutsch. A más nyelvű levelekre azon a nyelven válaszol.
+# Matters (Deskwork).
+	A password is kept in the system keychain. Type another to change it.	Egy jelszó a rendszer kulcskarikáján van. Írjon be másikat a módosításhoz.
+	Couldn't file to {matter}: {error}	Nem sikerült iktatni ide: {matter}: {error}
+	Couldn't take it off {matter}: {error}	Nem sikerült kivenni innen: {matter}: {error}
+	File to matter	Ügyhöz iktatás
+	File to {matter}	Iktatás ide: {matter}
+	Filed to {matter}. Its conversation follows.	Iktatva ide: {matter}. A beszélgetés követi.
+	Forget the linker and its password	Az összekapcsoló és jelszava elfelejtése
+	Forget the password	A jelszó elfelejtése
+	It's kept in the system keychain.	A rendszer kulcskarikáján tárolódik.
+	Known contact · not on a matter yet	Ismert kapcsolat · még nincs ügyben
+	Linker address	Az összekapcsoló címe
+	Looking up matters…	Ügyek keresése…
+	Matter number, such as M-1042	Ügyszám, például M-1042
+	Matters	Ügyek
+	Matters unavailable: {error}	Az ügyek nem érhetők el: {error}
+	No matters match	Nincs egyező ügy
+	Privileged	Bizalmas
+	Show which of the firm's matters each message is on, and file messages to matters, with the Deskwork linker. For JMAP accounts. Nothing is asked until a message is shown, and the linker gets only the message's id and the matter.	Megmutatja, mely ügyeiben van a cégnek az egyes üzenet, és ügyekhez iktatja az üzeneteket a Deskwork összekapcsolóval. JMAP-fiókokhoz. Semmit sem kérdez, amíg egy üzenet meg nem jelenik, és az összekapcsoló csak az üzenet azonosítóját és az ügyet kapja meg.
+	Such as https://deskwork-linker.example	Például https://deskwork-linker.example
+	Take this message off {matter}	Az üzenet kivétele innen: {matter}
+	Taken off {matter}.	Kivéve innen: {matter}.
+	The linker hasn't got this message	Az összekapcsolónál nincs meg ez az üzenet
+	Unknown sender · needs review	Ismeretlen feladó · ellenőrizendő
+	User	Felhasználó
+	Who signs in to the linker; empty, deskwork	Ki jelentkezik be az összekapcsolóba; üresen: deskwork
+	filed by hand	kézzel iktatva
+	filed by hand by {who}	kézzel iktatta: {who}
+	filed by its app	a saját alkalmazása iktatta
+	linked	összekapcsolva
+	linked by Legwork	a Legwork kapcsolta össze
+	matched by address	cím alapján egyezik
+	matched by sender address	a feladó címe alapján egyezik
+	matter number in the subject	ügyszám a tárgyban
+	same conversation	ugyanaz a beszélgetés
