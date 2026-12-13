@@ -1,6 +1,7 @@
 //! Matters (Deskwork): which of the firm's matters a message is on, said by the Deskwork linker,
 //! and filing it to one by hand. Only for JMAP accounts (the linker knows their messages by the
-//! server's ids), and only once a linker is set up in File › Options › Matters. Nothing is asked
+//! server's ids, or by `Message-ID` for a Stalwart server), and only once a linker is set up in
+//! File › Options › Matters: an IMAP account's mail, a person's own, is never asked about. Nothing is asked
 //! until a message is shown.
 
 use mailcraft_model::matters::{self, Linker};
@@ -19,6 +20,12 @@ impl Session {
     /// The account's messages can have matters: it's a JMAP account.
     fn has_matters(&self, key: &MessageKey) -> bool {
         self.account(&key.account).is_some_and(|a| a.config.jmap.as_deref().is_some_and(|j| !j.trim().is_empty()))
+    }
+
+    /// The message's `Message-ID` (without angle brackets), when it has one: what the linker
+    /// knows a Stalwart server's message by.
+    fn message_id_of(&self, key: &MessageKey) -> Option<String> {
+        self.summary(key).map(|s| s.message_id.trim().to_string()).filter(|m| !m.is_empty() && m.len() <= 500)
     }
 
     /// What's known of a message's matters.
@@ -50,7 +57,8 @@ impl Session {
         for account in accounts {
             let keys: Vec<MessageKey> = wanted.iter().filter(|k| k.account == account).take(matters::LOOKUP_MAX).cloned().collect();
             self.matters.asking.extend(keys.iter().cloned());
-            self.jobs.push(Job::MattersLookup { linker: linker.clone(), account, keys });
+            let message_ids = keys.iter().filter_map(|k| self.message_id_of(k).map(|m| (k.clone(), m))).collect();
+            self.jobs.push(Job::MattersLookup { linker: linker.clone(), account, keys, message_ids });
         }
         wanted.len()
     }
@@ -73,7 +81,8 @@ impl Session {
             return Ok(());
         }
         self.matters.said = None;
-        self.jobs.push(Job::FileToMatter { linker, key: key.clone(), matter, by, file });
+        let message_id = self.message_id_of(key).unwrap_or_default();
+        self.jobs.push(Job::FileToMatter { linker, key: key.clone(), message_id, matter, by, file });
         Ok(())
     }
 

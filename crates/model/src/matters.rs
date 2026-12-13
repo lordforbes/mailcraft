@@ -1,8 +1,9 @@
 //! Matters (Deskwork): which of a firm's matters each message is on, from the Deskwork linker,
-//! and filing a message to one by hand. The linker indexes a JMAP server's messages by their
-//! `Email.id`, so this works for JMAP accounts at a server whose mail reaches the linker
-//! (Mailflare's). What's here is pure: the linker's addresses and what its answers say; the
-//! requests are made by `mailcraft-net`.
+//! and filing a message to one by hand. The linker knows a message by where it came from
+//! ([`Source`]): a Mailflare server's messages by their JMAP `Email.id`, a Stalwart server's by
+//! their `Message-ID`. MailCraft asks for both, so a JMAP account at either works without a
+//! setting. What's here is pure: the linker's addresses and what its answers say; the requests
+//! are made by `mailcraft-net`.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -16,8 +17,24 @@ pub struct Linker {
     pub user: String,
 }
 
-/// The linker's name for the mail its messages come from.
-pub const SOURCE: &str = "mailflare";
+/// Where the linker's record of a message came from, and so what it knows the message by.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Source {
+    /// A Mailflare server's webhook: the message's JMAP `Email.id`.
+    Mailflare,
+    /// The Deskwork shell following a Stalwart server: the `Message-ID`, without angle brackets.
+    Stalwart,
+}
+
+impl Source {
+    /// The linker's name for it.
+    pub fn name(self) -> &'static str {
+        match self {
+            Source::Mailflare => "mailflare",
+            Source::Stalwart => "stalwart",
+        }
+    }
+}
 /// The most messages one lookup asks about (the linker's own limit).
 pub const LOOKUP_MAX: usize = 100;
 /// The user name when none is set (the linker's development sign-in).
@@ -37,10 +54,10 @@ impl Linker {
         if u.is_empty() { DEFAULT_USER } else { u }
     }
 
-    /// The matters each of these messages (their JMAP ids) is on.
-    pub fn lookup_url(&self, ids: &[String]) -> String {
+    /// The matters each of these messages (known to the linker from `source` by these ids) is on.
+    pub fn lookup_url(&self, source: Source, ids: &[String]) -> String {
         let ids: Vec<String> = ids.iter().map(|i| percent_encode(i)).collect();
-        format!("{}/lookup?source={SOURCE}&ids={}", self.base(), ids.join(","))
+        format!("{}/lookup?source={}&ids={}", self.base(), source.name(), ids.join(","))
     }
 
     /// The matter numbers to file to, narrowed to those containing `q`.
@@ -200,8 +217,22 @@ pub fn read_matters(body: &[u8]) -> Result<Vec<MatterRef>, String> {
 }
 
 /// What a filing (or taking off) sends: the message, the matter and who did it.
-pub fn link_body(id: &str, matter: &str, by: &str) -> Vec<u8> {
-    serde_json::json!({"source": SOURCE, "sourceId": id, "matter": matter, "by": by}).to_string().into_bytes()
+pub fn link_body(source: Source, id: &str, matter: &str, by: &str) -> Vec<u8> {
+    serde_json::json!({"source": source.name(), "sourceId": id, "matter": matter, "by": by}).to_string().into_bytes()
+}
+
+/// The linker hasn't got the message by the name it was asked by (it may have it by another).
+pub fn unknown_item(status: u16, body: &[u8]) -> bool {
+    status == 404
+        && serde_json::from_slice::<Value>(body)
+            .ok()
+            .and_then(|v| v.get("error").and_then(Value::as_str).map(|c| c == "item_not_found"))
+            .unwrap_or(false)
+}
+
+/// Of what the linker said for a message by two names, the one where it knows the message.
+pub fn either(first: Filing, second: Filing) -> Filing {
+    if first.known || !second.known { first } else { second }
 }
 
 /// A refusal of the linker's in words: its error code, or the status.

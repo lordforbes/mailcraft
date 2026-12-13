@@ -1,12 +1,14 @@
 //! The Deskwork linker (File › Options › Matters): which matters a JMAP account's messages are
-//! on, filing one by hand, and the matter numbers to file to. Its password is kept in the
-//! system keychain; it goes only over HTTPS, or plain HTTP on this computer's network.
+//! on, filing one by hand, and the matter numbers to file to. A message is asked about by its
+//! server id (a Mailflare server's mail) and by its `Message-ID` (a Stalwart server's). Its
+//! password is kept in the system keychain; it goes only over HTTPS, or plain HTTP on this
+//! computer's network.
 
 use std::time::Duration;
 
 use mailcraft_model::AccountConfig;
 use mailcraft_model::MessageKey;
-use mailcraft_model::matters::{self, Filing, Linker, MatterRef};
+use mailcraft_model::matters::{self, Filing, Linker, MatterRef, Source};
 use mailcraft_store::Store;
 
 use crate::http::{self, Request, Url};
@@ -36,11 +38,12 @@ fn send(req: &Request) -> Result<http::Response, String> {
     if resp.ok() { Ok(resp) } else { Err(matters::refusal(resp.status, &resp.body)) }
 }
 
-/// Which matters each of these messages is on, by the server's ids (asked 100 at a time).
-pub fn lookup(linker: &Linker, password: Option<&str>, ids: &[String]) -> Result<Vec<(String, Filing)>, String> {
+/// Which matters each of these messages is on, by what the linker knows them by from `source`
+/// (asked 100 at a time).
+pub fn lookup(linker: &Linker, password: Option<&str>, source: Source, ids: &[String]) -> Result<Vec<(String, Filing)>, String> {
     let mut out = Vec::with_capacity(ids.len());
     for chunk in ids.chunks(matters::LOOKUP_MAX) {
-        let req = signed(linker, password, Request::get(&linker.lookup_url(chunk), MAX_ANSWER))?;
+        let req = signed(linker, password, Request::get(&linker.lookup_url(source, chunk), MAX_ANSWER))?;
         out.extend(matters::read_lookup(&send(&req)?.body)?);
     }
     Ok(out)
@@ -52,13 +55,26 @@ pub fn list(linker: &Linker, password: Option<&str>, q: &str) -> Result<Vec<Matt
     matters::read_matters(&send(&req)?.body)
 }
 
-/// File the message (its server id) to the matter by hand, or take it off.
-pub fn file(linker: &Linker, password: Option<&str>, id: &str, matter: &str, by: &str, on: bool) -> Result<(), String> {
-    let mut req = Request::post(&linker.links_url(), "application/json", matters::link_body(id, matter, by), MAX_ANSWER);
-    if !on {
-        req.method = "DELETE".into();
+/// File the message to the matter by hand, or take it off, by the first of `names` (where it came
+/// from, and its id there) that the linker has: a linker that hasn't got it by one name is asked
+/// by the next.
+pub fn file(linker: &Linker, password: Option<&str>, names: &[(Source, &str)], matter: &str, by: &str, on: bool) -> Result<(), String> {
+    let mut last = "this message isn't on the server yet".to_string();
+    for (i, (source, id)) in names.iter().enumerate() {
+        let mut req = Request::post(&linker.links_url(), "application/json", matters::link_body(*source, id, matter, by), MAX_ANSWER);
+        if !on {
+            req.method = "DELETE".into();
+        }
+        let resp = http::send_waiting(&signed(linker, password, req)?, WAIT).map_err(|e| format!("the linker couldn't be reached: {e}"))?;
+        if resp.ok() {
+            return Ok(());
+        }
+        last = matters::refusal(resp.status, &resp.body);
+        if !(matters::unknown_item(resp.status, &resp.body) && i + 1 < names.len()) {
+            break;
+        }
     }
-    send(&signed(linker, password, req)?).map(|_| ())
+    Err(last)
 }
 
 /// The server's ids for these messages of a JMAP account (those it has given numbers to).

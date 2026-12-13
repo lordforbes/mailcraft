@@ -116,3 +116,24 @@ fn the_matters_to_file_to_are_asked_for_once_per_query() {
     let r = s.run("matters.list", &json!({"q": "10"})).unwrap();
     assert_eq!((r["listing"].as_bool(), r["matters"][0]["ref"].as_str()), (Some(false), Some("M-1042")));
 }
+
+#[test]
+fn the_linker_is_asked_by_message_id_too_for_a_stalwart_servers_mail() {
+    let (mut s, key) = jmap_sample("matters-msgid");
+    let mid = s.summary(&key).map(|m| m.message_id.clone()).unwrap_or_default();
+    assert!(!mid.is_empty(), "the sample message has a Message-ID");
+    s.run("matters.setLinker", &json!({"url": "https://linker.example"})).unwrap();
+    s.take_jobs();
+    s.run("matters.lookup", &json!({"key": key.to_id()})).unwrap();
+    let ids: Vec<(MessageKey, String)> = s
+        .take_jobs()
+        .into_iter()
+        .find_map(|j| match j {
+            Job::MattersLookup { message_ids, .. } => Some(message_ids),
+            _ => None,
+        })
+        .unwrap();
+    assert_eq!(ids, vec![(key.clone(), mid.clone())]);
+    s.run("matters.file", &json!({"key": key.to_id(), "matter": "M-1042"})).unwrap();
+    assert!(s.take_jobs().iter().any(|j| matches!(j, Job::FileToMatter { message_id, .. } if *message_id == mid)));
+}

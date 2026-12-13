@@ -9,7 +9,14 @@ fn the_linkers_addresses() {
     let l = linker(" https://linker.example/ ");
     assert!(l.is_set() && !linker("  ").is_set());
     assert_eq!(l.user(), "deskwork");
-    assert_eq!(l.lookup_url(&["msg_1".into(), "a b,c".into()]), "https://linker.example/lookup?source=mailflare&ids=msg_1,a%20b%2Cc");
+    assert_eq!(
+        l.lookup_url(Source::Mailflare, &["msg_1".into(), "a b,c".into()]),
+        "https://linker.example/lookup?source=mailflare&ids=msg_1,a%20b%2Cc"
+    );
+    assert_eq!(
+        l.lookup_url(Source::Stalwart, &["6b1f.c4@lab.example".into()]),
+        "https://linker.example/lookup?source=stalwart&ids=6b1f.c4%40lab.example"
+    );
     assert_eq!(l.matters_url(""), "https://linker.example/matters");
     assert_eq!(l.matters_url(" 104&x "), "https://linker.example/matters?q=104%26x");
     assert_eq!(l.links_url(), "https://linker.example/links");
@@ -55,9 +62,22 @@ fn junk_from_the_linker_is_left_out() {
 
 #[test]
 fn filing_sends_the_message_the_matter_and_who() {
-    let v: Value = serde_json::from_slice(&link_body("msg_1", "M-1042", "riley@studio.example")).unwrap();
+    let v: Value = serde_json::from_slice(&link_body(Source::Mailflare, "msg_1", "M-1042", "riley@studio.example")).unwrap();
     assert_eq!(v, serde_json::json!({"source": "mailflare", "sourceId": "msg_1", "matter": "M-1042", "by": "riley@studio.example"}));
     assert_eq!(refusal(401, b""), "the linker refused the password");
     assert!(refusal(404, br#"{"error":"item_not_found"}"#).contains("hasn't got this message yet"));
     assert_eq!(refusal(500, br#"{"error":"internal"}"#), "the linker answered 500 (internal)");
+}
+
+#[test]
+fn a_message_known_by_one_name_or_the_other() {
+    let known = Filing { known: true, contact: false, matters: Vec::new() };
+    let unknown = Filing::default();
+    assert!(either(unknown.clone(), known.clone()).known && either(known.clone(), unknown.clone()).known && !either(unknown.clone(), unknown).known);
+    assert!(unknown_item(404, br#"{"error":"item_not_found"}"#));
+    assert!(
+        !unknown_item(404, br#"{"error":"no_manual_link"}"#) && !unknown_item(500, br#"{"error":"item_not_found"}"#) && !unknown_item(404, b"<html>")
+    );
+    let v: Value = serde_json::from_slice(&link_body(Source::Stalwart, "a@b.example", "M-1042", "r@s.example")).unwrap();
+    assert_eq!((v["source"].as_str(), v["sourceId"].as_str()), (Some("stalwart"), Some("a@b.example")));
 }
