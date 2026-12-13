@@ -13,6 +13,7 @@ pub mod dates;
 pub mod encoding;
 pub mod job;
 pub mod mailto;
+pub mod matters;
 pub mod messages;
 pub mod pim;
 pub mod search;

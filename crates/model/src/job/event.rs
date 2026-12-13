@@ -92,6 +92,26 @@ pub enum Event {
         text: Option<String>,
         error: Option<String>,
     },
+    /// The linker's answer to [`crate::Job::MattersLookup`]: what it knows of each message it
+    /// was asked about (`asked`), or why it couldn't say.
+    MattersFound {
+        asked: Vec<MessageKey>,
+        found: Vec<(MessageKey, crate::matters::Filing)>,
+        error: Option<String>,
+    },
+    /// A message filed to a matter (or taken off it), or why it wasn't.
+    MatterFiled {
+        key: MessageKey,
+        matter: String,
+        file: bool,
+        error: Option<String>,
+    },
+    /// The matters to file to, for what was typed (`q`), or why there are none.
+    MattersListed {
+        q: String,
+        matters: Vec<crate::matters::MatterRef>,
+        error: Option<String>,
+    },
     /// MailCraft's recent releases (newest first), or why they couldn't be had.
     Releases {
         releases: Vec<Release>,

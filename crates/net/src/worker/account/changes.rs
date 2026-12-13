@@ -208,6 +208,10 @@ impl Worker {
             | Job::CheckUpdates
             | Job::Ai { .. }
             | Job::AiKey { .. }
+            | Job::MattersLookup { .. }
+            | Job::FileToMatter { .. }
+            | Job::ListMatters { .. }
+            | Job::LinkerPassword { .. }
             | Job::StopSearch => {}
             Job::Start { .. }
             | Job::SmtpPassword { .. }

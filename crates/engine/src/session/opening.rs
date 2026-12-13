@@ -7,6 +7,8 @@ pub(crate) const UNREADABLE: &str = "this message could not be read";
 
 mod assistant;
 pub use assistant::{AiAsk, AiOutcome, AiState, AiTask};
+mod matters;
+pub use matters::{FilingOutcome, MattersState, MattersView};
 mod files;
 pub(crate) use files::OpenedFile;
 mod pictures;

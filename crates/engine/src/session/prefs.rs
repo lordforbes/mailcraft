@@ -9,10 +9,12 @@ mod ignored;
 mod look;
 
 pub use ai::{AiPrefs, AiPrompt};
+mod matters;
 pub use columns::{COLUMN_WIDTH, ListColumn, ListColumns};
 pub use ignored::IgnoredIds;
 pub use look::{ACCENTS, NORMAL_TEXT, TEXT_SIZE_RANGE, TEXT_SIZES, accent_code, accent_rgb, text_size_step};
 use look::{checked_text_size, is_normal_text, normal_text};
+pub use matters::MattersPrefs;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -203,6 +205,9 @@ pub struct Prefs {
     /// The assistant's server and prompts (File › Options › AI).
     #[serde(skip_serializing_if = "AiPrefs::is_unset")]
     pub ai: AiPrefs,
+    /// Matters (File › Options › Matters): the Deskwork linker.
+    #[serde(skip_serializing_if = "MattersPrefs::is_unset")]
+    pub matters: MattersPrefs,
     /// The weekday the calendar's weeks start on (issue #444, Outlook's First day of week): 0
     /// Monday … 6 Sunday. The months, the week views, the date pickers and "this week" (the
     /// message list's, the To-Do Bar's and a search's) go from it.
@@ -607,6 +612,7 @@ impl Default for Prefs {
             calendar_months: 1,
             calendar_week_numbers: false,
             ai: Default::default(),
+            matters: Default::default(),
             first_day: 0,
             work_time: mailcraft_model::pim::work_hours::WorkPeriod::default(),
             day_hours: BTreeMap::new(),

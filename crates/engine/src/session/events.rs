@@ -219,6 +219,7 @@ impl Session {
                 };
             }
             e @ Event::AiAnswered { .. } => self.ai_event(e),
+            e @ (Event::MattersFound { .. } | Event::MatterFiled { .. } | Event::MattersListed { .. }) => self.matters_event(e),
             Event::Fetched { url, data, error } => {
                 let p = match (data, error) {
                     (Some(d), _) => Picture::Ready(Arc::new(d)),

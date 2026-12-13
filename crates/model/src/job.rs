@@ -222,6 +222,17 @@ pub enum Job {
     Ai { ticket: u64, server: crate::ai::AiServer, chat: crate::ai::AiChat },
     /// Keep the AI server's key in the system keychain, or forget it (`None`).
     AiKey { key: Option<Secret> },
+    /// Ask the Deskwork linker which matters these messages of a JMAP account are on; answered
+    /// by [`Event::MattersFound`]. The network layer turns the keys into the server's ids.
+    MattersLookup { linker: crate::matters::Linker, account: String, keys: Vec<MessageKey> },
+    /// File a JMAP account's message to a matter by hand (`file`), or take it off; answered by
+    /// [`Event::MatterFiled`]. `by`: the person filing it (the account's address).
+    FileToMatter { linker: crate::matters::Linker, key: MessageKey, matter: String, by: String, file: bool },
+    /// The matter numbers to file to, narrowed to those containing `q`; answered by
+    /// [`Event::MattersListed`].
+    ListMatters { linker: crate::matters::Linker, q: String },
+    /// Keep the linker's password in the system keychain, or forget it (`None`).
+    LinkerPassword { password: Option<Secret> },
     /// Ask the account's server which addresses its mail is sent from (issue #81: a JMAP
     /// server keeps them, as identities). Answered by [`Event::IdentitiesFound`].
     FindIdentities { account: String },
@@ -451,6 +462,10 @@ impl Job {
             | Job::CheckUpdates
             | Job::Ai { .. }
             | Job::AiKey { .. }
+            | Job::MattersLookup { .. }
+            | Job::FileToMatter { .. }
+            | Job::ListMatters { .. }
+            | Job::LinkerPassword { .. }
             | Job::StopSearch
             | Job::CheckRevocation { .. }
             | Job::FindHeldKeys { .. } => "",

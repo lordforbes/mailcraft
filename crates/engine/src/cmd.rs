@@ -136,6 +136,7 @@ pub fn registry() -> Registry {
     all.extend(signatures::commands());
     all.extend(templates::commands());
     all.extend(ai::commands());
+    all.extend(ai::matters::commands());
     Registry::new(all)
 }
 

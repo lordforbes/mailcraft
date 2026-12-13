@@ -248,6 +248,7 @@ mod assistant;
 mod calendar;
 mod directory;
 mod mail;
+mod matters;
 mod opening;
 mod organisation;
 mod organize;

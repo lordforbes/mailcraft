@@ -157,6 +157,7 @@ impl Session {
             org: crate::policy::Effective::default(),
             update: UpdateCheck::NotAsked,
             ai: Default::default(),
+            matters: Default::default(),
         };
         if let Some(store) = s.store.clone() {
             match store.load_doc(RULES_DOC) {

@@ -3,6 +3,7 @@
 
 use super::*;
 
+mod matters;
 pub(super) mod threads;
 #[cfg(test)]
 pub(super) use threads::NO_THREADS;
@@ -41,6 +42,10 @@ impl Pool {
             Job::CheckUpdates => self.check_updates(),
             Job::Ai { ticket, server, chat } => self.ask_ai(ticket, server, chat),
             Job::AiKey { key } => self.keep_ai_key(key),
+            Job::MattersLookup { linker, account, keys } => self.look_up_matters(linker, account, keys),
+            Job::FileToMatter { linker, key, matter, by, file } => self.file_to_matter(linker, key, matter, by, file),
+            Job::ListMatters { linker, q } => self.list_matters(linker, q),
+            Job::LinkerPassword { password } => self.keep_linker_password(password),
             Job::SignIn { account } => self.sign_in(account),
             Job::AllowDirectory { account } => self.allow_directory(account),
             Job::Discover { email, rules } => self.discover(email, rules),

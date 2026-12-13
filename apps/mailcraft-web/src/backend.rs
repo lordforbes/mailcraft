@@ -622,6 +622,7 @@ const MAX_CALENDAR: usize = 20 << 20;
 const DESKTOP_PST: &str = "opening Outlook data files needs the desktop app";
 /// Why the assistant doesn't answer here.
 const DESKTOP_AI: &str = "the assistant needs the desktop app";
+const DESKTOP_MATTERS: &str = "matters need the desktop app";
 /// Why message files aren't read here.
 const DESKTOP_FILES: &str = "reading message files from the computer needs the desktop app";
 
@@ -738,7 +739,11 @@ impl Backend for WebBackend {
             // The assistant asks its server from the desktop app (a page can't reach one on this
             // computer, and keeps no key).
             Job::Ai { ticket, .. } => emit(sh, Event::AiAnswered { ticket, text: None, error: Some(DESKTOP_AI.into()) }),
-            Job::AiKey { .. } => {}
+            Job::AiKey { .. } | Job::LinkerPassword { .. } => {}
+            // The linker is asked from the desktop app too, which keeps its password.
+            Job::MattersLookup { keys, .. } => emit(sh, Event::MattersFound { asked: keys, found: Vec::new(), error: Some(DESKTOP_MATTERS.into()) }),
+            Job::FileToMatter { key, matter, file, .. } => emit(sh, Event::MatterFiled { key, matter, file, error: Some(DESKTOP_MATTERS.into()) }),
+            Job::ListMatters { q, .. } => emit(sh, Event::MattersListed { q, matters: Vec::new(), error: Some(DESKTOP_MATTERS.into()) }),
             j @ (Job::Index { .. } | Job::StopIndex { .. }) => indexing::job(sh, j),
             other => {
                 if let Job::SearchServer { search, .. } = &other {

@@ -8,6 +8,9 @@ use crate::AiPrompt;
 
 use super::*;
 
+/// The Deskwork linker's, beside the assistant's: both ask a server of the firm's about mail.
+pub(super) mod matters;
+
 pub(super) fn commands() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("ai.settings", "AI settings", "File › Options › AI", |s, _| {

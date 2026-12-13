@@ -24,6 +24,7 @@ mod exchange;
 #[cfg(test)]
 mod fakes;
 pub mod http;
+pub mod matters;
 pub mod oauth;
 mod protocols;
 pub mod stream;
