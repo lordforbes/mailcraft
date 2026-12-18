@@ -28,11 +28,21 @@ use crate::{NetError, Result};
 /// signed or that version won't install it (versions before it hold a download to its SHA-256
 /// alone). Two may be listed while one key takes over from another. How the key was made and how
 /// releases are signed with it: `docs/updates.md`.
-pub const KEYS: &[&str] = &[
-    // The project's key (made 2026-11-27); its secret half is the release workflow's
-    // `MAILCRAFT_UPDATE_KEY`.
-    "RWQ8EKag3Naj3gC0lqpZDefK16t00l/3VO185Ey2T3i/gvy8TRqbJnye",
-];
+/// A copy built for an organisation that publishes its own builds (`MAILCRAFT_UPDATE_REPO`) trusts
+/// that organisation's key instead (`MAILCRAFT_UPDATE_PUBKEY`, the same form).
+pub const KEYS: &[&str] = keys_or(&BUILT_IN_KEY, &PROJECT_KEYS);
+
+/// The project's key (made 2026-11-27); its secret half is the release workflow's
+/// `MAILCRAFT_UPDATE_KEY`.
+const PROJECT_KEYS: [&str; 1] = ["RWQ8EKag3Naj3gC0lqpZDefK16t00l/3VO185Ey2T3i/gvy8TRqbJnye"];
+
+/// An organisation's key built in, or empty.
+const BUILT_IN_KEY: [&str; 1] = [super::built_in_or(option_env!("MAILCRAFT_UPDATE_PUBKEY"), "")];
+
+/// The key built in alone, unless it is empty.
+pub const fn keys_or(built_in: &'static [&'static str; 1], default: &'static [&'static str]) -> &'static [&'static str] {
+    if built_in[0].is_empty() { default } else { built_in }
+}
 
 /// The largest signature file read (minisign's are about 300 bytes).
 pub(super) const MAX_SIG: usize = 4 << 10;
@@ -135,6 +145,14 @@ fn signs(key: &Key, sig: &Sig, data: &[u8]) -> bool {
 #[cfg(test)]
 pub(super) mod tests {
     use super::*;
+
+    #[test]
+    fn an_organisation_build_trusts_its_own_key_instead() {
+        const OWN: &str = "RWQ8EKag3Naj3gC0lqpZDefK16t00l/3VO185Ey2T3i/gvy8TRqbJnye";
+        assert_eq!(keys_or(&["RWSorganisationkey"], &[OWN]), &["RWSorganisationkey"]);
+        assert_eq!(keys_or(&[""], &[OWN]), &[OWN]);
+        assert!(!KEYS.is_empty());
+    }
 
     // Made for these tests with rsign2 (minisign's format), from two throwaway keys: A signs
     // `SUMS` for `v0.43.0-test.5` (`SIG`) and for `v0.42.0-test.4` (`SIG_OLD_TAG`); B signs it

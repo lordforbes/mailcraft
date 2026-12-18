@@ -135,3 +135,15 @@ A release can be checked by hand: `minisign -V -p mailcraft.pub -m SHA256SUMS.tx
 
 Code-signed builds, staged rollouts and delta downloads are still missing. See
 [known gaps](gaps.md#2-signed-updates-and-releases).
+
+## A copy built for an organisation
+
+An organisation that builds and publishes its own copies (with its own settings built in) sets two
+values when it builds, so its copies are offered only its own releases:
+
+- `MAILCRAFT_UPDATE_REPO`: the GitHub repository its releases are in (`owner/name`); the releases
+  follow MailCraft's own tags (`v0.46.0`, `v0.47.0-test.1`) and file names.
+- `MAILCRAFT_UPDATE_PUBKEY`: its own minisign public key (the second line of the `.pub` file); its
+  releases' `SHA256SUMS.txt` are signed with the secret half, as MailCraft's are.
+
+Without them, a build is offered MailCraft's own releases and trusts the project's key.

@@ -21,8 +21,18 @@ mod download;
 pub mod signed;
 pub use download::{Progress, content_range, download_installer, file_name, part_path, sha256_file};
 
-/// Where MailCraft is published.
-pub const REPO: &str = "ZIDAN44/mailcraft";
+/// Where MailCraft is published: the project's own releases, or, in a copy built for an
+/// organisation with `MAILCRAFT_UPDATE_REPO` set (`owner/name`), that organisation's, so its copies
+/// are offered only its own builds.
+pub const REPO: &str = built_in_or(option_env!("MAILCRAFT_UPDATE_REPO"), "ZIDAN44/mailcraft");
+
+/// A value built in (`option_env!`), unless it is missing or empty.
+pub const fn built_in_or(built_in: Option<&'static str>, default: &'static str) -> &'static str {
+    match built_in {
+        Some(v) if !v.is_empty() => v,
+        _ => default,
+    }
+}
 
 /// Where releases are listed and their files come from: MailCraft's GitHub releases, or a copy of
 /// them served on this computer, for trying the updater out (debug builds only, see
@@ -344,6 +354,15 @@ pub fn parse_from(feed: &Feed, body: &str, suffix: Option<&str>) -> Result<Vec<R
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_organisation_build_names_its_own_releases() {
+        assert_eq!(built_in_or(Some("lordforbes/deskwork-suite"), "ZIDAN44/mailcraft"), "lordforbes/deskwork-suite");
+        // Not set, or set empty: the project's own.
+        assert_eq!(built_in_or(None, "ZIDAN44/mailcraft"), "ZIDAN44/mailcraft");
+        assert_eq!(built_in_or(Some(""), "ZIDAN44/mailcraft"), "ZIDAN44/mailcraft");
+        assert!(REPO.contains('/'), "{REPO}");
+    }
 
     #[test]
     fn tags_are_versions_and_test_builds() {
