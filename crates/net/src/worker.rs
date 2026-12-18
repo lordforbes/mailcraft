@@ -68,6 +68,9 @@ struct Handle {
     /// the tests only, counted in every build.
     #[cfg_attr(not(test), allow(dead_code))]
     waits: Arc<AtomicUsize>,
+    /// The account's sign-in, shared with its connections: a Deskwork account's lends the
+    /// linker its token (`routing/matters.rs`).
+    auth: Arc<Mutex<Auth>>,
 }
 
 impl Handle {
@@ -77,7 +80,7 @@ impl Handle {
         let quick_link = w.quick.clone();
         let quick = quick_link.lock().ok().and_then(|q| q.clone());
         let (no_password, busy, cancel) = (w.no_password.clone(), w.busy.clone(), w.cancel.clone());
-        Handle { tx, quick, no_password, busy, cancel, quick_link, stop: w.stop.clone(), waits: w.waits.clone() }
+        Handle { tx, quick, no_password, busy, cancel, quick_link, stop: w.stop.clone(), waits: w.waits.clone(), auth: w.auth.clone() }
     }
 }
 

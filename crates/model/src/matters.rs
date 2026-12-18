@@ -10,11 +10,15 @@ use serde_json::Value;
 
 use crate::mailto::percent_encode;
 
-/// Where the linker is and who signs in to it (its password is in the system keychain).
+/// Where the linker is and who signs in to it: `user` with the password in the system keychain,
+/// or, with `account`, that Deskwork account's sign-in.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Linker {
     pub url: String,
     pub user: String,
+    /// The Deskwork account whose sign-in the linker takes (its id).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub account: Option<String>,
 }
 
 /// Where the linker's record of a message came from, and so what it knows the message by.
@@ -140,6 +144,9 @@ pub struct OnMatter {
     pub by: Option<String>,
     /// Filed by hand, so it can be taken off again.
     pub by_hand: bool,
+    /// The matter's title, when the linker said it (the Deskwork shell does).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
 }
 
 /// What the linker knows of a message.
@@ -158,6 +165,21 @@ pub struct MatterRef {
     #[serde(rename = "ref")]
     pub reference: String,
     pub privileged: bool,
+    /// Its title, when the linker said it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+}
+
+/// The longest title kept, in characters.
+pub const TITLE_MAX: usize = 200;
+
+/// A matter's title from an answer: a string with something in it, cut to [`TITLE_MAX`]
+/// characters, its line breaks and other control characters as spaces.
+fn title_of(m: &Value) -> Option<String> {
+    let t = m.get("title").and_then(Value::as_str)?;
+    let t: String = t.chars().map(|c| if c.is_control() { ' ' } else { c }).take(TITLE_MAX).collect();
+    let t = t.trim();
+    (!t.is_empty()).then(|| t.to_string())
 }
 
 /// The linker's answer to a lookup, by JMAP id; ids it didn't answer for are left out.
@@ -187,6 +209,7 @@ pub fn read_lookup(body: &[u8]) -> Result<Vec<(String, Filing)>, String> {
                             how: How::of(&how),
                             by,
                             by_hand: how.iter().any(|h| h == "manual"),
+                            title: title_of(m),
                         })
                     })
                     .collect()
@@ -211,7 +234,7 @@ pub fn read_matters(body: &[u8]) -> Result<Vec<MatterRef>, String> {
         .take(500)
         .filter_map(|m| {
             let reference = m.get("ref").and_then(Value::as_str).filter(|r| is_matter_ref(r))?.to_string();
-            Some(MatterRef { reference, privileged: m.get("privileged").and_then(Value::as_bool).unwrap_or(false) })
+            Some(MatterRef { reference, privileged: m.get("privileged").and_then(Value::as_bool).unwrap_or(false), title: title_of(m) })
         })
         .collect())
 }

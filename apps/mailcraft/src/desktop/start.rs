@@ -19,6 +19,7 @@ pub(crate) struct Made {
 pub(crate) fn session(store: Option<Store>, Made { clock, portable, build_sha }: Made) -> Session {
     let mut session = Session::open(store, clock);
     session.oauth_available = mailcraft_net::oauth::available();
+    session.deskwork = mailcraft_net::oauth::deskwork_site();
     // S/MIME signers are trusted through the roots this computer trusts.
     session.set_trust_roots(mailcraft_net::trust_roots());
     session.set_card_modules(mailcraft_net::card_modules());

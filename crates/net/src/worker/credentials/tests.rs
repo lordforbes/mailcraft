@@ -109,3 +109,26 @@ fn keeping_a_sign_in_is_chosen_before_it_is_given() {
     let events = said(&pool);
     assert!(!events.iter().any(|e| matches!(e, mailcraft_model::Event::Remembered { .. })), "{events:?}");
 }
+
+/// Found in review: a Deskwork account's refresh token read from the keychain as its thread
+/// started overwrote the newer one the linker had renewed it to meanwhile (`routing/matters.rs`
+/// shares the account's sign-in), so the account's next renewal used one already spent. One
+/// already held stays; one just given still replaces it.
+#[test]
+fn a_sign_in_renewed_meanwhile_isnt_overwritten_by_the_keychains_older_one() {
+    let store = Store::memory();
+    let pool = Pool::new(store.clone(), Arc::new(MemoryCredentials::default()));
+    let acc = AccountConfig { id: "a1".into(), oauth: Some("deskwork".into()), ..Default::default() };
+    let creds = Arc::new(MemoryCredentials::default());
+    creds.set(&acc, "r1").unwrap();
+    let mut w = Worker::new(acc.clone(), Auth::shared("r2"), store.clone(), pool.sink.clone(), SyncOptions::default());
+    w.creds = Some(creds.clone());
+    w.keychain = Some(None);
+    assert!(w.settle_password());
+    assert_eq!(w.auth.lock().unwrap().secret, "r2", "the renewed one stays");
+    let mut w = Worker::new(acc, Auth::shared("r2"), store, pool.sink.clone(), SyncOptions::default());
+    w.creds = Some(creds);
+    w.keychain = Some(Some("r3".into()));
+    assert!(w.settle_password());
+    assert_eq!(w.auth.lock().unwrap().secret, "r3", "a sign-in just given replaces it");
+}

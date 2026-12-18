@@ -117,6 +117,7 @@ impl Session {
             discovered: HashMap::new(),
             held: HashMap::new(),
             oauth_available: Vec::new(),
+            deskwork: None,
             portable: false,
             jmap_only: false,
             print_fonts: None,

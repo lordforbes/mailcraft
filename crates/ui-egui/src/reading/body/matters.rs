@@ -79,7 +79,15 @@ fn how(m: &OnMatter) -> String {
     }
 }
 
-/// One matter: its number and how, a lock when it's privileged, and × to take off one filed by
+/// A matter's number, and its title after it when the linker said one.
+fn titled(reference: &str, title: Option<&str>) -> String {
+    match title {
+        Some(t) => format!("{reference} · {t}"),
+        None => reference.to_string(),
+    }
+}
+
+/// One matter: its number (and title) and how, a lock when it's privileged, and × to take off one filed by
 /// hand.
 fn chip(s: &Session, t: &Tokens, ui: &mut Ui, key: &MessageKey, m: &OnMatter, acts: &mut Vec<Action>) {
     let fill = if m.privileged { t.warn.gamma_multiply(0.16) } else { t.accent.gamma_multiply(0.16) };
@@ -91,7 +99,7 @@ fn chip(s: &Session, t: &Tokens, ui: &mut Ui, key: &MessageKey, m: &OnMatter, ac
                 icons::paint(ui.painter(), r, Icon::Lock, t.text);
                 resp.on_hover_text(tl!("Privileged"));
             }
-            ui.label(RichText::new(&m.reference).size(crate::sizes::CAPTION).strong());
+            ui.label(RichText::new(titled(&m.reference, m.title.as_deref())).size(crate::sizes::CAPTION).strong());
             ui.label(RichText::new(format!("· {}", how(m))).size(crate::sizes::CAPTION).color(t.dim));
             if m.by_hand {
                 if s.matters_filing(key, &m.reference) {
@@ -136,7 +144,8 @@ fn file_button(s: &Session, t: &Tokens, ui: &mut Ui, key: &MessageKey, taken: &[
         let shown: Vec<_> = m.list.iter().filter(|x| !taken.contains(&x.reference)).take(12).collect();
         egui::ScrollArea::vertical().max_height(260.0).show(ui, |ui| {
             for x in &shown {
-                let label = if x.privileged { format!("{} · {}", x.reference, tl!("Privileged")) } else { x.reference.clone() };
+                let name = titled(&x.reference, x.title.as_deref());
+                let label = if x.privileged { format!("{name} · {}", tl!("Privileged")) } else { name };
                 if ui.add(egui::Button::new(label).frame(false)).clicked() {
                     chosen = Some(x.reference.clone());
                 }

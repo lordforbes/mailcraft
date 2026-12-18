@@ -534,6 +534,9 @@ pub struct Session {
     held: HashMap<String, Job>,
     /// OAuth providers this copy can sign in with (set by the app).
     pub oauth_available: Vec<String>,
+    /// Where Deskwork's mail, calendars and contacts are, when this copy signs in with it (set
+    /// by the app, with `deskwork` among [`Session::oauth_available`]).
+    pub deskwork: Option<mailcraft_model::DeskworkSite>,
     /// Running portable (set by the app): everything is kept beside it, passwords only in memory.
     pub portable: bool,
     /// Only JMAP accounts can be added (the browser, which can't open IMAP or SMTP connections).

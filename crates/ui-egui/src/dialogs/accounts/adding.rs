@@ -54,6 +54,12 @@ pub(super) fn add_account(ui: &mut Ui, f: &mut AccountForm, s: &Session, t: &Tok
     if let Some(p) = browser_note(ui, f, t, consumer, provider) {
         submit_signed_in(f, p, acts);
     }
+    // Deskwork, the firm's own workspace: its mail, calendars and contacts in one sign-in.
+    if let Some(site) = deskwork_offer(f, s)
+        && sign_in_row(ui, f, t, "Deskwork")
+    {
+        submit_deskwork(f, site, acts);
+    }
     // A Google address signing in with a password: an app password, before it's refused.
     if f.kind.imap_or_pop() && mailcraft_engine::model::google_mail(&f.email, &f.imap_host) {
         super::google_app_password(ui, t, acts, false);
@@ -440,16 +446,39 @@ fn browser_note(ui: &mut Ui, f: &AccountForm, t: &Tokens, consumer: bool, provid
     }
     // The main button signs in through the browser when it's the only way; here it's the other.
     let p = provider.filter(|_| f.kind != AccountKind::Graph && !consumer)?;
-    ui.add_space(6.0);
     let name = if p == "google" { "Google" } else { "Microsoft" };
+    sign_in_row(ui, f, t, name).then_some(p)
+}
+
+/// "Sign in with `name`" under the password, outlined (Connect is the dialog's main button),
+/// once there's an address: whether it was clicked.
+fn sign_in_row(ui: &mut Ui, f: &AccountForm, t: &Tokens, name: &str) -> bool {
+    ui.add_space(6.0);
     let mut clicked = false;
-    // Outlined: Connect is the dialog's main button (both were filled in the app colour).
     ui.horizontal(|ui| {
         let label = tf!("Sign in with {provider}", provider = name);
         clicked = widgets::outline_button(ui, crate::icons::Icon::Person, &label, t, !f.email.trim().is_empty()).clicked();
         ui.label(RichText::new(tl!("in your browser: no password stored")).color(t.faint).small());
     });
-    clicked.then_some(p)
+    clicked
+}
+
+/// Where Deskwork's mail is, when this copy signs in with it and a mail account is being added
+/// (not calendars alone, nor in the browser).
+fn deskwork_offer<'s>(f: &AccountForm, s: &'s Session) -> Option<&'s mailcraft_engine::model::DeskworkSite> {
+    let set_up = s.oauth_available.iter().any(|p| p == "deskwork");
+    s.deskwork.as_ref().filter(|_| set_up && !s.jmap_only && !f.calendar_only)
+}
+
+/// `account.add` for a Deskwork account: its mail over JMAP and its calendars and contacts over
+/// DAV, all signed in to through the browser, with no password.
+fn submit_deskwork(f: &mut AccountForm, site: &mailcraft_engine::model::DeskworkSite, acts: &mut Vec<Action>) {
+    f.error = None;
+    let mut params = json!({"email": f.email.trim(), "oauth": "deskwork", "jmap": site.jmap, "caldav": site.caldav, "carddav": site.carddav});
+    if !f.name.trim().is_empty() {
+        params["name"] = json!(f.name.trim());
+    }
+    acts.push(Action::Submit("account.add", params));
 }
 
 /// `account.add` signing in through the browser with `provider`: no password, nor a way to sign

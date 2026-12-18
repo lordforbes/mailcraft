@@ -31,7 +31,7 @@ fn lookups(s: &mut Session) -> Vec<(String, Vec<MessageKey>)> {
 }
 
 fn on(reference: &str, how: How, by_hand: bool) -> OnMatter {
-    OnMatter { reference: reference.into(), privileged: false, how, by: by_hand.then(|| "riley@studio.example".into()), by_hand }
+    OnMatter { reference: reference.into(), privileged: false, how, by: by_hand.then(|| "riley@studio.example".into()), by_hand, title: None }
 }
 
 #[test]
@@ -111,7 +111,7 @@ fn the_matters_to_file_to_are_asked_for_once_per_query() {
     assert_eq!(s.take_jobs().iter().filter(|j| matches!(j, Job::ListMatters { .. })).count(), 1);
     s.apply(Event::MattersListed { q: "1".into(), matters: Vec::new(), error: None });
     assert!(s.matters.listing, "an answer to an older query is left");
-    let m = vec![MatterRef { reference: "M-1042".into(), privileged: false }];
+    let m = vec![MatterRef { reference: "M-1042".into(), privileged: false, title: None }];
     s.apply(Event::MattersListed { q: "10".into(), matters: m.clone(), error: None });
     let r = s.run("matters.list", &json!({"q": "10"})).unwrap();
     assert_eq!((r["listing"].as_bool(), r["matters"][0]["ref"].as_str()), (Some(false), Some("M-1042")));
@@ -136,4 +136,28 @@ fn the_linker_is_asked_by_message_id_too_for_a_stalwart_servers_mail() {
     assert_eq!(ids, vec![(key.clone(), mid.clone())]);
     s.run("matters.file", &json!({"key": key.to_id(), "matter": "M-1042"})).unwrap();
     assert!(s.take_jobs().iter().any(|j| matches!(j, Job::FileToMatter { message_id, .. } if *message_id == mid)));
+}
+
+/// The linker can take a Deskwork account's sign-in instead of a password: only a Deskwork
+/// account's, and the jobs say whose.
+#[test]
+fn the_linker_signs_in_with_a_deskwork_account() {
+    let (mut s, key) = jmap_sample("matters-deskwork");
+    let err = s.run("matters.setLinker", &json!({"url": "https://linker.example", "account": key.account})).unwrap_err();
+    assert!(err.to_string().contains("Deskwork"), "not a Deskwork account: {err}");
+    let a = s.accounts.iter_mut().find(|a| a.config.id == key.account).unwrap();
+    a.config.oauth = Some("deskwork".into());
+    let r = s.run("matters.setLinker", &json!({"url": "https://linker.example", "account": key.account})).unwrap();
+    assert_eq!(r["account"].as_str(), Some(key.account.as_str()));
+    assert_eq!(s.prefs.matters.linker().account.as_deref(), Some(key.account.as_str()));
+    s.take_jobs();
+    s.run("matters.lookup", &json!({"key": key.to_id()})).unwrap();
+    let jobs = s.take_jobs();
+    assert!(
+        jobs.iter().any(|j| matches!(j, Job::MattersLookup { linker, .. } if linker.account.as_deref() == Some(key.account.as_str()))),
+        "{jobs:?}"
+    );
+    // Left out, or empty: the user and password again.
+    s.run("matters.setLinker", &json!({"url": "https://linker.example", "account": ""})).unwrap();
+    assert_eq!(s.prefs.matters.linker().account, None);
 }

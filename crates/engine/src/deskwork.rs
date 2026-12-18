@@ -108,9 +108,15 @@ impl Session {
         self.matters.said.as_ref().filter(|(k, _)| k == key).map(|(_, s)| s)
     }
 
-    /// The linker's address and sign-in; its password to the keychain (`Some("")` forgets it).
+    /// The linker's address and sign-in; its password to the keychain (`Some("")` forgets it), or
+    /// the Deskwork account whose sign-in it takes (`account`; empty: the user and password).
     /// What it said before is forgotten, so shown messages are asked about again.
-    pub fn matters_set_linker(&mut self, url: &str, user: &str, password: Option<&str>) {
+    pub fn matters_set_linker(&mut self, url: &str, user: &str, password: Option<&str>, account: &str) -> Result<(), CmdError> {
+        let account = account.trim();
+        if !account.is_empty() && !self.account(account).is_some_and(|a| a.config.oauth.as_deref() == Some("deskwork")) {
+            return Err(CmdError::Params("`account`: a Deskwork account's id (one that signs in with Deskwork)".into()));
+        }
+        self.prefs.matters.account = account.to_string();
         self.prefs.matters.url = url.trim().to_string();
         self.prefs.matters.user = user.trim().to_string();
         if let Some(pw) = password {
@@ -119,6 +125,7 @@ impl Session {
             self.jobs.push(Job::LinkerPassword { password: (!pw.is_empty()).then(|| mailcraft_model::job::Secret(pw.to_string())) });
         }
         self.matters = Default::default();
+        Ok(())
     }
 
     pub(crate) fn matters_event(&mut self, e: Event) {

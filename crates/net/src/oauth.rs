@@ -1,5 +1,5 @@
 //! OAuth 2.0 sign-in for providers that no longer take passwords over IMAP and SMTP (Gmail,
-//! Microsoft 365).
+//! Microsoft 365), and for Deskwork, the firm's own workspace (`oauth/deskwork.rs`).
 //!
 //! The authorization-code flow for native apps (RFC 8252): the system browser opens the
 //! provider's sign-in page, which redirects to a one-shot listener on `127.0.0.1`; the code is
@@ -22,6 +22,9 @@ use serde_json::Value;
 
 use crate::http::{Request, form, pct};
 use crate::{NetError, Result};
+
+mod deskwork;
+pub use deskwork::site as deskwork_site;
 
 /// An OAuth provider's endpoints and the app's registration with it.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -121,6 +124,7 @@ fn provider_of(id: &str, email: &str) -> Option<Provider> {
             client_secret: setting("MAILCRAFT_GOOGLE_CLIENT_SECRET", option_env!("MAILCRAFT_GOOGLE_CLIENT_SECRET")),
         }),
         "microsoft" => microsoft_for(ORGANISATION_APPS.get().map_or(&[], Vec::as_slice), email),
+        "deskwork" => deskwork::provider(),
         other => test_provider(other),
     }
 }
@@ -185,7 +189,7 @@ const GRAPH_SHARED_SCOPE: &str = "https://graph.microsoft.com/Mail.ReadWrite.Sha
 
 /// The providers with a registration, so sign-in can be offered.
 pub fn available() -> Vec<String> {
-    ["google", "microsoft"].into_iter().filter(|id| provider(id).is_some()).map(str::to_string).collect()
+    ["google", "microsoft", "deskwork"].into_iter().filter(|id| provider(id).is_some()).map(str::to_string).collect()
 }
 
 /// Base64url without padding (RFC 4648 §5), as PKCE wants.

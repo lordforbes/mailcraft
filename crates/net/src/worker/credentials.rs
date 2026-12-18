@@ -108,6 +108,7 @@ impl super::Worker {
     pub(super) fn settle_password(&mut self) -> bool {
         let Some(given) = self.keychain.take() else { return true };
         let Some(creds) = self.creds.clone() else { return true };
+        let from_keychain = given.is_none();
         let password = match given {
             Some(p) => {
                 if let Err(e) = creds.set(&self.acc, &p) {
@@ -131,7 +132,13 @@ impl super::Worker {
                 }
             },
         };
-        super::Auth::held(&self.auth).secret = password;
+        let mut auth = super::Auth::held(&self.auth);
+        // A sign-in renewed meanwhile (the linker shares a Deskwork account's, and may have
+        // read and renewed it first) is newer than the keychain's as it was read: it stays.
+        if !(from_keychain && self.acc.oauth.is_some() && !auth.secret.is_empty()) {
+            auth.secret = password;
+        }
+        drop(auth);
         if let Some(start) = self.quick_start.take() {
             start();
         }

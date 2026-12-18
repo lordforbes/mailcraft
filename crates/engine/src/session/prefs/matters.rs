@@ -1,5 +1,5 @@
-//! Matters' settings (File › Options › Matters): the Deskwork linker's address and sign-in. Its
-//! password is kept in the system keychain, never here.
+//! Matters' settings (File › Options › Matters): the Deskwork linker's address and sign-in: a
+//! user and password (kept in the system keychain, never here) or a Deskwork account's.
 
 use mailcraft_model::matters::Linker;
 use serde::{Deserialize, Serialize};
@@ -12,6 +12,9 @@ pub struct MattersPrefs {
     /// Who signs in to it (empty: `deskwork`, its development sign-in).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub user: String,
+    /// The Deskwork account whose sign-in the linker takes (its id; empty: the user and password).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub account: String,
     /// A password was given (kept in the keychain, where the window can't read it back).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub has_password: bool,
@@ -24,6 +27,7 @@ impl MattersPrefs {
     }
 
     pub fn linker(&self) -> Linker {
-        Linker { url: self.url.trim().to_string(), user: self.user.trim().to_string() }
+        let account = Some(self.account.trim().to_string()).filter(|a| !a.is_empty());
+        Linker { url: self.url.trim().to_string(), user: self.user.trim().to_string(), account }
     }
 }

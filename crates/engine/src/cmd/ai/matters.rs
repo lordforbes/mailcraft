@@ -28,10 +28,12 @@ fn view_json(view: &MattersView<'_>) -> Value {
 pub(crate) fn commands() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("matters.setLinker", "Set the Deskwork linker", "File › Options › Matters", |s, v| {
-            s.matters_set_linker(p::str(v, "url").unwrap_or_default(), p::str(v, "user").unwrap_or_default(), p::str(v, "password"));
-            Ok(json!({"set": s.prefs.matters.linker().is_set(), "hasPassword": s.prefs.matters.has_password}))
+            let (url, user, account) = (p::str(v, "url").unwrap_or_default(), p::str(v, "user").unwrap_or_default(), p::str(v, "account").unwrap_or_default());
+            s.matters_set_linker(url, user, p::str(v, "password"), account)?;
+            let m = &s.prefs.matters;
+            Ok(json!({"set": m.linker().is_set(), "hasPassword": m.has_password, "account": m.linker().account}))
         })
-        .params(r#"{"url": string (its address; "" for none), "user"?: string (who signs in; "" for deskwork), "password"?: string (kept in the system keychain; "" forgets it)}"#),
+        .params(r#"{"url": string (its address; "" for none), "user"?: string (who signs in; "" for deskwork), "password"?: string (kept in the system keychain; "" forgets it), "account"?: string (a Deskwork account's id: the linker takes its sign-in instead of the user and password; "" for none)}"#),
         CommandSpec::new("matters.lookup", "Look up matters", "Reading pane › Matters", |s, v| {
             let mut keys: Vec<MessageKey> = match v.get("keys").and_then(Value::as_array) {
                 Some(ids) => ids.iter().filter_map(Value::as_str).filter_map(MessageKey::from_id).collect(),

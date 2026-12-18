@@ -1,7 +1,7 @@
 use super::*;
 
 fn linker(url: &str) -> Linker {
-    Linker { url: url.into(), user: String::new() }
+    Linker { url: url.into(), user: String::new(), account: None }
 }
 
 #[test]
@@ -42,7 +42,10 @@ fn a_lookup_says_each_messages_matters_and_the_strongest_reason() {
     let get = |id: &str| r.iter().find(|(i, _)| i == id).unwrap().1.clone();
     let one = get("msg_1");
     assert!(one.known && one.contact);
-    assert_eq!(one.matters, vec![OnMatter { reference: "M-1042".into(), privileged: false, how: How::Person, by: None, by_hand: false }]);
+    assert_eq!(
+        one.matters,
+        vec![OnMatter { reference: "M-1042".into(), privileged: false, how: How::Person, by: None, by_hand: false, title: None }]
+    );
     let two = get("msg_2");
     assert_eq!((two.matters[0].how, two.matters[0].by_hand, two.matters[0].by.as_deref()), (How::Manual, true, Some("chris@firm.example")));
     assert!(two.matters[0].privileged);
@@ -55,9 +58,18 @@ fn a_lookup_says_each_messages_matters_and_the_strongest_reason() {
 fn junk_from_the_linker_is_left_out() {
     let body = br#"{"results":{"msg_1":{"item":5,"matters":[{"privileged":true},{"ref":"M-1042","how":"tag"},7]}}}"#;
     let r = read_lookup(body).unwrap();
-    assert_eq!(r[0].1.matters, vec![OnMatter { reference: "M-1042".into(), privileged: false, how: How::Linked, by: None, by_hand: false }]);
+    assert_eq!(
+        r[0].1.matters,
+        vec![OnMatter { reference: "M-1042".into(), privileged: false, how: How::Linked, by: None, by_hand: false, title: None }]
+    );
     let ms = read_matters(br#"{"matters":[{"ref":"M-1188","privileged":true},{"ref":"<script>"},{"ref":"M-1042"}]}"#).unwrap();
-    assert_eq!(ms, vec![MatterRef { reference: "M-1188".into(), privileged: true }, MatterRef { reference: "M-1042".into(), privileged: false }]);
+    assert_eq!(
+        ms,
+        vec![
+            MatterRef { reference: "M-1188".into(), privileged: true, title: None },
+            MatterRef { reference: "M-1042".into(), privileged: false, title: None }
+        ]
+    );
 }
 
 #[test]
@@ -80,4 +92,19 @@ fn a_message_known_by_one_name_or_the_other() {
     );
     let v: Value = serde_json::from_slice(&link_body(Source::Stalwart, "a@b.example", "M-1042", "r@s.example")).unwrap();
     assert_eq!((v["source"].as_str(), v["sourceId"].as_str()), (Some("stalwart"), Some("a@b.example")));
+}
+
+/// The Deskwork shell adds each matter's title (from Twenty) to both answers; an older linker,
+/// or Twenty away, gives none, and junk is cut short or left out.
+#[test]
+fn matters_read_titles() {
+    let ms = read_matters(br#"{"matters":[{"ref":"M-1042","privileged":false,"title":"Test Harper - will"},{"ref":"M-1043","privileged":true},{"ref":"M-1044","title":"  "}]}"#).unwrap();
+    let titles: Vec<Option<&str>> = ms.iter().map(|m| m.title.as_deref()).collect();
+    assert_eq!(titles, vec![Some("Test Harper - will"), None, None]);
+    let body = br#"{"results":{"msg_1":{"item":"it_1","matters":[{"ref":"M-1042","how":["tag"],"title":"Test Harper - will"},{"ref":"M-1043","how":["tag"],"title":42}]}}}"#;
+    let r = read_lookup(body).unwrap();
+    let titles: Vec<Option<&str>> = r[0].1.matters.iter().map(|m| m.title.as_deref()).collect();
+    assert_eq!(titles, vec![Some("Test Harper - will"), None]);
+    let long = format!(r#"{{"matters":[{{"ref":"M-1042","title":"{}"}}]}}"#, "x".repeat(5000));
+    assert_eq!(read_matters(long.as_bytes()).unwrap()[0].title.as_deref().map(str::len), Some(TITLE_MAX));
 }

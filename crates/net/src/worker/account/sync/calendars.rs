@@ -32,11 +32,11 @@ impl Worker {
             self.ews_pass(rx, None);
             return;
         }
-        // Google's calendars take its access token (issue #262); another OAuth account's token is
-        // for mail only, so its calendars, as an EWS account's, need a sign-in of their own.
+        // Google's and Deskwork's calendars take the account's access token (issue #262); another
+        // OAuth account's token is for mail only, so its calendars, as an EWS account's, need a sign-in of their own.
         let own = self.acc.dav.as_ref().is_some_and(|d| d.username.is_some());
-        let google = self.acc.oauth.as_deref() == Some("google");
-        if !google && (self.acc.oauth.is_some() || self.acc.ews.is_some()) && !own {
+        let token = token_dav_hosts(&self.acc).is_some();
+        if !token && (self.acc.oauth.is_some() || self.acc.ews.is_some()) && !own {
             return;
         }
         if let Err(e) = self.dav_pass() {
@@ -171,10 +171,12 @@ impl Worker {
     /// A client for the account's calendar server, signed in as its settings say: as the mail
     /// server is, with the calendar server's own user name and password, or with an OAuth Bearer token.
     pub(in crate::worker) fn dav_client(&mut self) -> Result<crate::dav::Dav> {
-        // Google: the mail's access token (refreshed as for mail), to Google's servers alone.
-        if self.acc.oauth.as_deref() == Some("google") && self.acc.dav.as_ref().and_then(|d| d.username.as_ref()).is_none() {
+        // Google and Deskwork: the mail's access token (refreshed as for mail), to their DAV
+        // servers alone.
+        if let Some(hosts) = token_dav_hosts(&self.acc) {
             let token = self.secret()?;
-            return Ok(crate::dav::Dav::bearer(&token, GOOGLE_DAV));
+            let hosts: Vec<&str> = hosts.iter().map(String::as_str).collect();
+            return Ok(crate::dav::Dav::bearer(&token, &hosts));
         }
         // Password auth: the DAV username's password, or the mail password.
         let given = self.acc.dav.clone().unwrap_or_default();
@@ -332,6 +334,41 @@ fn waiting_for_engine(taken_in: u64, sent: (u64, Option<Instant>), now: Instant)
     sent.1.is_some_and(|at| taken_in < sent.0 && now.saturating_duration_since(at) < WAIT_FOR_ENGINE)
 }
 
+/// Where the account's sign-in token may go for its calendars and contacts, when it signs in to
+/// them with it: Google's CalDAV and CardDAV servers for Google, the host of the DAV addresses
+/// Deskwork gave (over https) for Deskwork. `None`: another provider's token, which is for mail
+/// alone, or a DAV sign-in of its own.
+fn token_dav_hosts(acc: &mailcraft_model::AccountConfig) -> Option<Vec<String>> {
+    if acc.dav.as_ref().is_some_and(|d| d.username.is_some()) {
+        return None;
+    }
+    match acc.oauth.as_deref()? {
+        "google" => Some(GOOGLE_DAV.iter().map(|h| h.to_string()).collect()),
+        "deskwork" => {
+            let dav = acc.dav.as_ref()?;
+            let mut hosts: Vec<String> = Vec::new();
+            for url in [&dav.caldav, &dav.carddav].into_iter().filter(|u| !u.trim().is_empty()) {
+                let host = https_host(url)?;
+                if !hosts.contains(&host) {
+                    hosts.push(host);
+                }
+            }
+            (!hosts.is_empty()).then_some(hosts)
+        }
+        _ => None,
+    }
+}
+
+/// The host of an https address, lower case, without a port or a user; `None` for any other.
+fn https_host(url: &str) -> Option<String> {
+    let url = url.trim();
+    let rest = url.get(..8).filter(|s| s.eq_ignore_ascii_case("https://")).and_then(|_| url.get(8..))?;
+    let authority = rest.split(['/', '?', '#']).next().unwrap_or_default();
+    let host = authority.rsplit_once('@').map_or(authority, |(_, h)| h);
+    let host = host.split(':').next().unwrap_or_default().to_ascii_lowercase();
+    (!host.is_empty()).then_some(host)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -347,5 +384,32 @@ mod tests {
         assert!(!waiting_for_engine(5, (5, Some(now)), now), "taken in");
         assert!(!waiting_for_engine(9, (5, Some(now)), now), "a later one taken in");
         assert!(!waiting_for_engine(4, (5, Some(now)), now + WAIT_FOR_ENGINE), "not taken in after a while: it goes on");
+    }
+
+    /// Where an account's sign-in token may go for its calendars and contacts: Google's servers
+    /// for Google, the Deskwork DAV server's host alone for Deskwork, nowhere for others or with
+    /// a DAV sign-in of its own.
+    #[test]
+    fn dav_token_goes_only_to_the_accounts_dav_host() {
+        let acc = |oauth: Option<&str>, caldav: &str, own: bool| mailcraft_model::AccountConfig {
+            oauth: oauth.map(str::to_string),
+            dav: (!caldav.is_empty() || own).then(|| mailcraft_model::DavSettings {
+                caldav: caldav.into(),
+                carddav: caldav.replace("cal/", "card/"),
+                username: own.then(|| "someone".into()),
+            }),
+            ..Default::default()
+        };
+        assert_eq!(token_dav_hosts(&acc(Some("google"), "", false)), Some(GOOGLE_DAV.iter().map(|h| h.to_string()).collect()));
+        assert_eq!(
+            token_dav_hosts(&acc(Some("deskwork"), "https://Mail.Lab.Example:443/dav/cal/", false)),
+            Some(vec!["mail.lab.example".to_string()])
+        );
+        // Not over https, no DAV server, another provider's token, or a DAV sign-in of its own: none.
+        assert_eq!(token_dav_hosts(&acc(Some("deskwork"), "http://mail.lab.example/dav/cal/", false)), None);
+        assert_eq!(token_dav_hosts(&acc(Some("deskwork"), "", false)), None);
+        assert_eq!(token_dav_hosts(&acc(Some("microsoft"), "https://mail.lab.example/dav/cal/", false)), None);
+        assert_eq!(token_dav_hosts(&acc(Some("deskwork"), "https://mail.lab.example/dav/cal/", true)), None);
+        assert_eq!(token_dav_hosts(&acc(None, "https://mail.lab.example/dav/cal/", false)), None);
     }
 }
