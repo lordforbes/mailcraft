@@ -161,3 +161,35 @@ fn the_linker_signs_in_with_a_deskwork_account() {
     s.run("matters.setLinker", &json!({"url": "https://linker.example", "account": ""})).unwrap();
     assert_eq!(s.prefs.matters.linker().account, None);
 }
+
+/// A Deskwork account takes the address its sign-in gives: the address typed before signing in
+/// was only a hint, and a mistake in it (or signing in as someone else in the browser) would
+/// otherwise leave the account under an address that isn't its mailbox.
+#[test]
+fn a_deskwork_account_takes_its_address_from_the_sign_in() {
+    let store = temp("deskwork-address");
+    let mut s = Session::open(Some(store.clone()), mailcraft_model::dates::Clock::new(NOW, 0));
+    s.oauth_available = vec!["deskwork".into(), "microsoft".into()];
+    let site = json!({"jmap": "https://mail.firm.example/jmap/session", "caldav": "https://mail.firm.example/dav/cal/", "carddav": "https://mail.firm.example/dav/card/"});
+    let mut p = site.clone();
+    p["email"] = json!("sam.patle@firm.example");
+    p["oauth"] = json!("deskwork");
+    let id = s.run("account.add", &p).unwrap()["account"].as_str().unwrap().to_string();
+    s.take_jobs();
+    s.apply(Event::SignedIn { account: id.clone(), user: Some(" S.Patel@Firm.example ".into()) });
+    let a = s.account(&id).unwrap();
+    assert_eq!((a.config.email.as_str(), a.config.oauth_user.as_deref()), ("s.patel@firm.example", None));
+    assert!(matches!(s.take_jobs().as_slice(), [Job::Start { account, .. }] if account.email == "s.patel@firm.example"));
+    assert!(s.notices.last().unwrap().text.contains("s.patel@firm.example"), "said");
+    // Kept on disk.
+    let again = Session::open(Some(store), mailcraft_model::dates::Clock::new(NOW, 0));
+    assert_eq!(again.account(&id).unwrap().config.email, "s.patel@firm.example");
+    // A sign-in that names no address, or something that isn't one, changes nothing.
+    s.apply(Event::SignedIn { account: id.clone(), user: Some("sam".into()) });
+    assert_eq!(s.account(&id).unwrap().config.email, "s.patel@firm.example");
+    // Other providers keep the typed address (their mailbox can differ from the sign-in name).
+    s.apply(Event::SignedIn { account: id.clone(), user: None });
+    let ms = s.run("account.add", &json!({"email": "zoe@hotmail.com", "oauth": "microsoft"})).unwrap()["account"].as_str().unwrap().to_string();
+    s.apply(Event::SignedIn { account: ms.clone(), user: Some("zoe@outlook.example".into()) });
+    assert_eq!(s.account(&ms).unwrap().config.email, "zoe@hotmail.com");
+}
