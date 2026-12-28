@@ -450,8 +450,18 @@ impl Session {
         // when the mailbox won't open under that, and named when it still won't.
         let user = user.map(|u| u.trim().to_string()).filter(|u| !u.is_empty() && u.len() < 320);
         if let Some(a) = self.account_mut(account) {
+            // Deskwork: the mailbox is the signed-in person's own, so the account takes the
+            // address the sign-in gives (the one typed first was only the sign-in's hint).
+            let mut moved = false;
+            if a.config.oauth.as_deref() == Some("deskwork")
+                && let Some(u) = user.as_deref().map(str::to_ascii_lowercase).filter(|u| looks_like_address(u))
+                && !u.eq_ignore_ascii_case(&a.config.email)
+            {
+                a.config.email = u;
+                moved = true;
+            }
             let other = user.filter(|u| !u.eq_ignore_ascii_case(&a.config.email));
-            let changed = a.config.oauth_user != other;
+            let changed = moved || a.config.oauth_user != other;
             a.config.oauth_user = other.clone();
             let config = a.config.clone();
             let who = config.email.clone();
@@ -475,5 +485,16 @@ impl Session {
                 None => self.notice(format!("{who} is signed in"), false),
             }
         }
+    }
+}
+
+/// Something shaped like an email address (one @, a dot in the domain, no spaces): enough to
+/// take a sign-in's name as an account's address.
+fn looks_like_address(s: &str) -> bool {
+    match s.split_once('@') {
+        Some((local, domain)) => {
+            !local.is_empty() && !domain.contains('@') && domain.contains('.') && !domain.starts_with('.') && !domain.ends_with('.') && !s.chars().any(char::is_whitespace)
+        }
+        None => false,
     }
 }
